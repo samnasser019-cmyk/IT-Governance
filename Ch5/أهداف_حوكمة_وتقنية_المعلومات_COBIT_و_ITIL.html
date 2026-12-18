@@ -1,0 +1,2686 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="charter">
+  <title>أطر حوكمة تكنولوجيا المعلومات: COBIT 2019 وISO/IEC 38500 وITIL 4</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="../assets/favicon-64.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png">
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Charter) */
+      --background: #f7f4ec;
+      --surface-container-low: #fffdf8;
+      --surface-container: #ece5d4;
+      --surface-container-high: #e3dac4;
+
+      /* Ink */
+      --on-surface: #1c1f26;
+      --on-surface-variant: #4f5360;
+
+      /* Rules */
+      --outline: #b08d57;
+      --outline-variant: #d9cfb8;
+
+      /* Accents */
+      --primary: #14213d;
+      --on-primary: #f7f4ec;
+      --primary-container: #e3e6ee;
+      --on-primary-container: #14213d;
+      --secondary: #2d5a4a;
+      --tertiary: #8a6a35;
+      --error: #9b2c2c;
+      --on-error: #f7f4ec;
+
+      /* Derived palette tokens */
+      --hero-lede: color-mix(in srgb, var(--on-primary) 82%, var(--primary));
+      --hero-brass-text: color-mix(in srgb, var(--outline) 78%, var(--on-primary));
+      --primary-hover: color-mix(in srgb, var(--primary) 86%, var(--on-surface));
+      --secondary-soft: color-mix(in srgb, var(--secondary) 11%, var(--surface-container-low));
+      --tertiary-soft: color-mix(in srgb, var(--tertiary) 10%, var(--surface-container-low));
+      --error-soft: color-mix(in srgb, var(--error) 10%, var(--surface-container-low));
+      --navy-soft: color-mix(in srgb, var(--primary) 7%, var(--surface-container-low));
+
+      /* Data series */
+      --data-1: #14213d;
+      --data-2: #8a6a35;
+      --data-3: #2d5a4a;
+      --data-4: #5b7aa0;
+      --data-context: #c2bba9;
+
+      /* Fonts (Arabic RTL + Charter Serif/Sans/Mono) */
+      --font-headline: 'Amiri', 'Libre Caslon Text', serif;
+      --font-body: 'IBM Plex Sans Arabic', 'Inter', sans-serif;
+      --font-label: 'IBM Plex Sans Arabic', 'IBM Plex Mono', sans-serif;
+      --font-mono: 'IBM Plex Mono', 'IBM Plex Sans Arabic', monospace;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.125rem;
+      --rounded-full: 0.125rem;
+
+      /* Style effects */
+      --brass-rule: 2px solid var(--outline);
+      --brass-heavy: 3px solid var(--outline);
+      --hairline: 1px solid var(--outline-variant);
+      --leaf-underline: 0 1px 0 var(--outline-variant);
+
+      /* Shared semantic & focus tokens */
+      --positive: #2d5a4a;
+      --warning: #8a6a35;
+      --focus: #14213d;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.35rem, 1.5rem + 3vw, 3.65rem);
+      --headline-size: clamp(1.75rem, 1.25rem + 1.6vw, 2.45rem);
+      --subhead-size: clamp(1.2rem, 1.05rem + 0.55vw, 1.45rem);
+      --body-size: clamp(1.03rem, 0.98rem + 0.22vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1200px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography helpers */
+    h1, h2, h3, h4 {
+      margin: 0;
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      letter-spacing: 0;
+    }
+    p {
+      margin: 0;
+      max-width: 68ch;
+    }
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--tertiary);
+      display: inline-block;
+      margin-bottom: var(--space-xs);
+    }
+    .mono-code {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums lining-nums;
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+    }
+    .num-tabular {
+      font-variant-numeric: tabular-nums lining-nums;
+    }
+
+    /* 1. Navy Title Band (Charter signature) */
+    .title-band {
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-2xl) var(--space-lg) var(--space-xl);
+      border-bottom: var(--brass-heavy);
+    }
+    .title-band-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .title-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--hero-brass-text);
+      padding-bottom: var(--space-xs);
+      border-bottom: 1px solid var(--outline);
+      display: inline-block;
+      width: fit-content;
+    }
+    .title-band h1 {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--display-size);
+      line-height: 1.18;
+      color: var(--on-primary);
+      max-width: 24ch;
+    }
+    .title-band .lede {
+      color: var(--hero-lede);
+      font-size: clamp(1.05rem, 1rem + 0.3vw, 1.2rem);
+      line-height: 1.7;
+      max-width: 68ch;
+      padding-top: var(--space-sm);
+      border-top: 1px solid color-mix(in srgb, var(--outline) 45%, transparent);
+    }
+
+    /* Key statement figures bar overlapping below title */
+    .figures-strip {
+      max-width: 1200px;
+      margin: var(--space-xl) auto 0;
+      padding: 0 var(--space-lg);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .figure-card {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .figure-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+    .figure-value {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: clamp(1.85rem, 1.5rem + 1vw, 2.5rem);
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums lining-nums;
+      color: var(--on-surface);
+    }
+    .figure-delta {
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      font-weight: 600;
+      margin-top: var(--space-xs);
+    }
+    .figure-delta--positive {
+      color: var(--secondary);
+    }
+
+    /* Inline chapter navigation bar */
+    .chapter-nav {
+      max-width: 1200px;
+      margin: var(--space-lg) auto 0;
+      padding: 0 var(--space-lg);
+    }
+    .chapter-nav-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm) var(--space-lg);
+      list-style: none;
+      margin: 0;
+      padding: var(--space-sm) 0;
+      border-top: var(--hairline);
+      border-bottom: var(--hairline);
+    }
+    .chapter-nav-link {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--primary);
+      text-decoration: none;
+      padding: var(--space-xs) 0;
+      border-bottom: 2px solid transparent;
+      transition: border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+    }
+    .chapter-nav-link:hover {
+      border-bottom-color: var(--outline);
+    }
+
+    /* Section Head (Brass top rule + pale hairline bottom) */
+    .section-block {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .section-head {
+      border-top: var(--brass-rule);
+      padding-top: var(--space-md);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .section-head h2 {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--headline-size);
+      line-height: 1.22;
+      color: var(--on-surface);
+    }
+    .section-deck {
+      font-size: var(--body-size);
+      color: var(--on-surface-variant);
+      max-width: 68ch;
+    }
+
+    /* Asymmetric Editorial Grid */
+    .editorial-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .prose-stack {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .prose-stack h3 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      color: var(--primary);
+      margin-top: var(--space-sm);
+    }
+
+    /* Leaf panel & structured cards */
+    .leaf-panel {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      border-bottom: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .leaf-panel h3 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      color: var(--on-surface);
+    }
+
+    .cream-band {
+      background: var(--surface-container);
+      border-top: var(--hairline);
+      border-bottom: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    /* Stamp tags (Charter: squared, 1px brass outline, dark-brass text) */
+    .stamp-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      border: 1px solid var(--outline);
+      color: var(--tertiary);
+      background: transparent;
+      border-radius: var(--rounded);
+      padding: 0.15rem 0.55rem;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      width: fit-content;
+    }
+    .stamp-tag--gov {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: var(--primary-container);
+    }
+    .stamp-tag--mgmt {
+      border-color: var(--secondary);
+      color: var(--secondary);
+      background: var(--secondary-soft);
+    }
+
+    /* Buttons (Charter: 2px corners, no shadow) */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-weight: 500;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      border: 1px solid var(--primary);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+    .btn-secondary {
+      background: transparent;
+      color: var(--primary);
+    }
+    .btn-secondary:hover {
+      background: var(--primary-container);
+    }
+    .btn-filter {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      font-weight: 500;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .btn-filter:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .btn-filter.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Interactive Layer Schematic */
+    .arch-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: stretch;
+    }
+    .arch-stack {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .arch-tier {
+      width: 100%;
+      text-align: right;
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-right: 4px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      cursor: pointer;
+      display: grid;
+      gap: var(--space-xs);
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .arch-tier:hover {
+      background: var(--surface-container);
+    }
+    .arch-tier.is-active {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      border-right: 4px solid var(--primary);
+    }
+    .arch-tier-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+    .arch-tier-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: var(--on-surface);
+    }
+    .arch-tier-sub {
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Charter Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      border-bottom: var(--hairline);
+    }
+    table.charter-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: right;
+      font-size: 0.95rem;
+    }
+    table.charter-table thead th {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      padding: var(--space-md) var(--space-md);
+      border-bottom: var(--brass-rule);
+      white-space: nowrap;
+    }
+    table.charter-table tbody td {
+      padding: var(--space-md) var(--space-md);
+      border-bottom: var(--hairline);
+      vertical-align: top;
+      color: var(--on-surface);
+    }
+    table.charter-table tbody tr:hover {
+      background: var(--navy-soft);
+    }
+    table.charter-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Chart Container */
+    .chart-panel {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .chart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-sm);
+    }
+    .chart-header h3 {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: 1.45rem;
+    }
+    .chart-canvas-wrap {
+      position: relative;
+      min-height: 330px;
+      height: 330px;
+      width: 100%;
+    }
+
+    /* ISO 38500 Cycle + 6 Principles */
+    .iso-cycle-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .iso-step-btn {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-top: 3px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      text-align: right;
+      cursor: pointer;
+      display: grid;
+      gap: var(--space-xs);
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .iso-step-btn:hover {
+      background: var(--surface-container);
+    }
+    .iso-step-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      border-top-color: var(--outline);
+    }
+    .iso-step-btn.is-active .iso-step-en,
+    .iso-step-btn.is-active .iso-step-ar,
+    .iso-step-btn.is-active .iso-step-desc {
+      color: var(--on-primary);
+    }
+    .iso-step-en {
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      font-weight: 600;
+    }
+    .iso-step-ar {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.3rem;
+      color: var(--on-surface);
+    }
+    .iso-step-desc {
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+    }
+
+    .card-wrapper { container-type: inline-size; }
+    .principles-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .principle-card {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-top: 2px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      text-align: right;
+      cursor: pointer;
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .principle-card:hover {
+      background: var(--surface-container);
+    }
+    .principle-card.is-active {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      border-top-color: var(--primary);
+    }
+
+    /* Controls & Inputs (Visible labels above inputs) */
+    .filter-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: end;
+      justify-content: space-between;
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      border-bottom: var(--hairline);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .input-group {
+      display: grid;
+      gap: var(--space-xs);
+      min-width: min(260px, 100%);
+    }
+    .input-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+    .charter-input, .charter-select {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      padding: 0.55rem 0.75rem;
+      min-height: 44px;
+      width: 100%;
+    }
+    .charter-select {
+      padding-left: 2rem;
+    }
+    .charter-input:focus, .charter-select:focus {
+      border-color: var(--primary);
+      outline: 2px solid var(--focus);
+      outline-offset: 1px;
+    }
+
+    /* COBIT & ITIL Cards Grid */
+    .explorer-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 600;
+    }
+    .objectives-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .obj-card {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-top: 2px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+    }
+    .obj-card--gov {
+      border-top: 3px solid var(--primary);
+      background: var(--navy-soft);
+    }
+    .obj-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .obj-code {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: 0.875rem;
+      color: var(--primary);
+    }
+    .obj-ar {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--on-surface);
+      line-height: 1.45;
+    }
+    .obj-en {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      direction: ltr;
+      text-align: right;
+      unicode-bidi: isolate;
+    }
+
+    /* Advisor Tool Section */
+    .advisor-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .advisor-form {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      border-bottom: var(--hairline);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .advisor-output {
+      background: var(--surface-container-low);
+      border-top: var(--brass-heavy);
+      box-shadow: var(--leaf-underline);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .advisor-list {
+      margin: 0;
+      padding-right: 1.25rem;
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    /* Pitfalls Ledger */
+    .pitfalls-grid {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .pitfall-row {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-right: 4px solid var(--error);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .pitfall-bad {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .pitfall-fix {
+      display: grid;
+      gap: var(--space-xs);
+      padding-right: var(--space-md);
+      border-right: 2px solid var(--secondary);
+    }
+    .label-error {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--error);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .label-remedy {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--secondary);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    /* Roadmap 6-Phase Stepper */
+    .roadmap-tabs {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .roadmap-step-btn {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-top: 3px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      text-align: right;
+      cursor: pointer;
+      display: grid;
+      gap: var(--space-xs);
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .roadmap-step-btn:hover {
+      background: var(--surface-container);
+    }
+    .roadmap-step-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      border-top-color: var(--outline);
+    }
+    .roadmap-step-btn.is-active .step-num,
+    .roadmap-step-btn.is-active .step-name {
+      color: var(--on-primary);
+    }
+    .step-num {
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      font-weight: 600;
+    }
+    .step-name {
+      font-weight: 600;
+      font-size: 0.875rem;
+      color: var(--on-surface);
+      line-height: 1.35;
+    }
+    .roadmap-detail {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      border-bottom: var(--hairline);
+      padding: var(--space-lg);
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .roadmap-summary-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .roadmap-mini {
+      background: var(--surface-container);
+      border-top: 2px solid var(--outline);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    /* Empty state */
+    .empty-state {
+      background: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-xl);
+      text-align: center;
+      display: grid;
+      gap: var(--space-sm);
+      justify-items: center;
+    }
+
+    /* Footer */
+    .charter-footer {
+      border-top: var(--brass-rule);
+      padding-top: var(--space-lg);
+      color: var(--on-surface-variant);
+      font-size: 0.9rem;
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    /* Scroll reveal */
+    .reveal-section {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal-section.is-pending {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+
+    /* Responsive container & viewport breakpoints */
+    @container (max-width: 480px) {
+      .pitfall-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .editorial-split,
+      .arch-grid,
+      .advisor-layout,
+      .roadmap-detail,
+      .pitfall-row {
+        grid-template-columns: 1fr;
+      }
+      .roadmap-tabs {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .iso-cycle-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-xl);
+      }
+      .title-band {
+        padding: var(--space-xl) var(--space-md) var(--space-lg);
+      }
+      .figures-strip,
+      .chapter-nav {
+        padding: 0 var(--space-md);
+      }
+      .roadmap-tabs {
+        grid-template-columns: 1fr;
+      }
+      .pitfall-fix {
+        padding-right: 0;
+        border-right: none;
+        padding-top: var(--space-sm);
+        border-top: 2px solid var(--secondary);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+<style id="itg-portal-nav-style">
+  #itg-portal-nav {
+    position: sticky;
+    top: 0;
+    z-index: 9999;
+    background: #0d1629;
+    color: #f7f4ec;
+    border-bottom: 2px solid #b08d57;
+    font-family: 'IBM Plex Sans Arabic', 'Inter', system-ui, sans-serif;
+    font-size: 0.85rem;
+    line-height: 1.4;
+    direction: rtl;
+    box-shadow: 0 2px 10px rgba(13, 22, 41, 0.22);
+  }
+  #itg-portal-nav * {
+    box-sizing: border-box;
+  }
+  #itg-portal-nav .itg-nav-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0.5rem 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem;
+    flex-wrap: wrap;
+  }
+  #itg-portal-nav .itg-nav-group {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+  }
+  #itg-portal-nav a.itg-nav-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.32rem 0.7rem;
+    border-radius: 2px;
+    border: 1px solid rgba(176, 141, 87, 0.45);
+    background: rgba(255, 253, 248, 0.06);
+    color: #f7f4ec !important;
+    text-decoration: none !important;
+    font-weight: 500;
+    white-space: nowrap;
+    transition: background 140ms ease, border-color 140ms ease, color 140ms ease;
+  }
+  #itg-portal-nav a.itg-nav-btn:hover {
+    background: rgba(176, 141, 87, 0.22);
+    border-color: #e6d5b8;
+    color: #ffffff !important;
+  }
+  #itg-portal-nav a.itg-nav-btn.itg-nav-home {
+    background: #b08d57;
+    color: #0d1629 !important;
+    border-color: #b08d57;
+    font-weight: 700;
+  }
+  #itg-portal-nav a.itg-nav-btn.itg-nav-home:hover {
+    background: #c8a46b;
+    border-color: #c8a46b;
+    color: #0d1629 !important;
+  }
+  #itg-portal-nav a.itg-nav-btn.itg-nav-pill {
+    padding: 0.26rem 0.56rem;
+    font-size: 0.8rem;
+    border-color: rgba(247, 244, 236, 0.2);
+    background: transparent;
+  }
+  #itg-portal-nav a.itg-nav-btn.itg-nav-pill.is-active {
+    background: #f7f4ec;
+    color: #0d1629 !important;
+    border-color: #f7f4ec;
+    font-weight: 700;
+  }
+  #itg-portal-nav .itg-nav-sep {
+    width: 1px;
+    height: 18px;
+    background: rgba(176, 141, 87, 0.35);
+    margin: 0 0.15rem;
+  }
+  @media (max-width: 760px) {
+    #itg-portal-nav .itg-nav-inner {
+      padding: 0.45rem 0.65rem;
+      gap: 0.45rem;
+    }
+    #itg-portal-nav .itg-nav-sep,
+    #itg-portal-nav .itg-nav-hide-sm {
+      display: none;
+    }
+    #itg-portal-nav a.itg-nav-btn {
+      padding: 0.28rem 0.55rem;
+      font-size: 0.78rem;
+    }
+  }
+  @media print {
+    #itg-portal-nav { display: none !important; }
+  }
+</style>
+<style id="itg-pdf-modal-style">
+  #itg-pdf-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    background: rgba(13, 22, 41, 0.78);
+    backdrop-filter: blur(2px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    direction: rtl;
+    font-family: 'IBM Plex Sans Arabic', 'Inter', system-ui, sans-serif;
+  }
+  #itg-pdf-modal-backdrop * { box-sizing: border-box; }
+  #itg-pdf-modal-backdrop.is-open { display: flex; }
+  #itg-pdf-modal-backdrop .itg-pdf-modal {
+    width: min(1160px, 98vw);
+    height: min(92vh, 960px);
+    background: #fffdf8;
+    border: 2px solid #b08d57;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.42);
+    overflow: hidden;
+  }
+  #itg-pdf-modal-backdrop .itg-pdf-head {
+    background: #0d1629;
+    color: #f7f4ec;
+    border-bottom: 2px solid #b08d57;
+    padding: 0.65rem 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+  #itg-pdf-modal-backdrop .itg-pdf-title {
+    margin: 0;
+    font-family: 'Amiri', 'Libre Caslon Text', serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #fffdf8;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  #itg-pdf-modal-backdrop .itg-pdf-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    flex-wrap: wrap;
+  }
+  #itg-pdf-modal-backdrop .itg-pdf-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.34rem 0.72rem;
+    font-family: inherit;
+    font-size: 0.82rem;
+    font-weight: 600;
+    border-radius: 2px;
+    border: 1px solid rgba(176, 141, 87, 0.55);
+    background: rgba(255, 253, 248, 0.08);
+    color: #f7f4ec !important;
+    text-decoration: none !important;
+    cursor: pointer;
+    transition: background 140ms ease, border-color 140ms ease;
+  }
+  #itg-pdf-modal-backdrop .itg-pdf-btn:hover {
+    background: rgba(176, 141, 87, 0.25);
+    border-color: #e6d5b8;
+  }
+  #itg-pdf-modal-backdrop .itg-pdf-btn-gold {
+    background: #b08d57;
+    color: #0d1629 !important;
+    border-color: #b08d57;
+  }
+  #itg-pdf-modal-backdrop .itg-pdf-btn-gold:hover {
+    background: #c8a46b;
+  }
+  #itg-pdf-modal-backdrop .itg-pdf-frame {
+    width: 100%;
+    flex: 1;
+    border: 0;
+    background: #fff;
+  }
+  #itg-pdf-modal-backdrop .itg-pdf-foot {
+    padding: 0.42rem 0.9rem;
+    background: #ece5d4;
+    border-top: 1px solid #d9cfb8;
+    font-size: 0.78rem;
+    color: #4f5360;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+  #itg-pdf-modal-backdrop .itg-pdf-foot a {
+    color: #14213d;
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: #b08d57;
+  }
+  body.itg-pdf-open { overflow: hidden !important; }
+  @media print {
+    #itg-pdf-modal-backdrop { display: none !important; }
+  }
+</style>
+</head>
+<body>
+<nav id="itg-portal-nav" aria-label="التنقل بين فصول المقرر">
+  <div class="itg-nav-inner">
+    <div class="itg-nav-group">
+      <a class="itg-nav-btn itg-nav-home" href="../index.html">⌂ الرئيسية</a>
+      <span class="itg-nav-sep" aria-hidden="true"></span>
+      <div class="itg-nav-group" role="list" aria-label="الفصول">
+        <a class="itg-nav-btn itg-nav-pill" href="../Ch1/%D8%A7%D9%84%D8%AD%D9%88%D9%83%D9%85%D8%A9_%D8%A7%D9%84%D9%85%D8%A4%D8%B3%D8%B3%D9%8A%D8%A9__%D8%A7%D9%84%D9%85%D9%81%D9%87%D9%88%D9%85%D8%8C_%D8%A7%D9%84%D8%A3%D8%B7%D8%B1%D8%A7%D9%81%D8%8C_%D8%A7%D9%84%D9%85%D8%A8%D8%A7%D8%AF%D8%A6%D8%8C_%D9%88%D8%A7%D9%84%D8%A3%D9%86%D9%88%D8%A7%D8%B9.html" title="الفصل 1: الحوكمة المؤسسية">1</a>
+        <a class="itg-nav-btn itg-nav-pill" href="../Ch2/%D9%85%D9%82%D8%AF%D9%85%D8%A9_%D9%81%D9%8A_%D8%AD%D9%88%D9%83%D9%85%D8%A9_%D8%AA%D9%82%D9%86%D9%8A%D8%A9_%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA.html" title="الفصل 2: مقدمة في حوكمة IT">2</a>
+        <a class="itg-nav-btn itg-nav-pill" href="../Ch3/%D8%AD%D9%88%D9%83%D9%85%D8%A9_%D8%AA%D9%82%D9%86%D9%8A%D8%A9_%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA_%D8%A7%D9%84%D9%85%D8%A4%D8%B3%D8%B3%D9%8A%D8%A9.html" title="الفصل 3: الحوكمة المؤسسية لـ IT">3</a>
+        <a class="itg-nav-btn itg-nav-pill" href="../Ch4/%D8%AD%D9%88%D9%83%D9%85%D8%A9_%D8%AA%D9%83%D9%86%D9%88%D9%84%D9%88%D8%AC%D9%8A%D8%A7_%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA_%D8%A7%D9%84%D9%85%D8%A4%D8%B3%D8%B3%D9%8A%D8%A9_(EGIT).html" title="الفصل 4: حوكمة EGIT">4</a>
+        <a class="itg-nav-btn itg-nav-pill is-active" href="../Ch5/%D8%A3%D9%87%D8%AF%D8%A7%D9%81_%D8%AD%D9%88%D9%83%D9%85%D8%A9_%D9%88%D8%AA%D9%82%D9%86%D9%8A%D8%A9_%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA_COBIT_%D9%88_ITIL.html" title="الفصل 5: COBIT و ITIL" aria-current="page">5</a>
+        <a class="itg-nav-btn itg-nav-pill" href="../Ch6/%D8%A7%D9%84%D8%B9%D9%86%D8%A7%D8%B5%D8%B1_%D8%A7%D9%84%D8%A3%D8%B3%D8%A7%D8%B3%D9%8A%D8%A9_%D9%84%D8%AD%D9%88%D9%83%D9%85%D8%A9_%D8%AA%D9%82%D9%86%D9%8A%D8%A9_%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA.html" title="الفصل 6: الركائز الأساسية">6</a>
+      </div>
+    </div>
+    <div class="itg-nav-group">
+      <a class="itg-nav-btn" href="../Ch4/%D8%AD%D9%88%D9%83%D9%85%D8%A9_%D8%AA%D9%83%D9%86%D9%88%D9%84%D9%88%D8%AC%D9%8A%D8%A7_%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA_%D8%A7%D9%84%D9%85%D8%A4%D8%B3%D8%B3%D9%8A%D8%A9_(EGIT).html" title="السابق: حوكمة EGIT">‹ السابق</a>
+      <a class="itg-nav-btn" href="../Ch6/%D8%A7%D9%84%D8%B9%D9%86%D8%A7%D8%B5%D8%B1_%D8%A7%D9%84%D8%A3%D8%B3%D8%A7%D8%B3%D9%8A%D8%A9_%D9%84%D8%AD%D9%88%D9%83%D9%85%D8%A9_%D8%AA%D9%82%D9%86%D9%8A%D8%A9_%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA.html" title="التالي: الركائز الأساسية">التالي ›</a>
+      <span class="itg-nav-sep" aria-hidden="true"></span>
+      <a class="itg-nav-btn" href="../Ch5/ITG%20LEC05%20-%20s.pdf" target="_blank" rel="noopener" title="فتح ملف PDF للمحاضرة">PDF</a>
+      <a class="itg-nav-btn itg-nav-hide-sm" href="../Ch5/ITG%20LEC05%20-%20s.pdf" download title="تنزيل ملف PDF للمحاضرة">↓ تنزيل PDF</a>
+      <a class="itg-nav-btn itg-nav-hide-sm" href="../Ch5/ITG%20LEC05%20-%20COBIT%20%2B%20ITIL.pdf" download title="تنزيل ملخص COBIT + ITIL">↓ ملخص PDF</a>
+      <a class="itg-nav-btn itg-nav-hide-sm" href="%D8%A3%D9%87%D8%AF%D8%A7%D9%81_%D8%AD%D9%88%D9%83%D9%85%D8%A9_%D9%88%D8%AA%D9%82%D9%86%D9%8A%D8%A9_%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA_COBIT_%D9%88_ITIL.html" download title="تنزيل هذه الصفحة">↓ الصفحة</a>
+    </div>
+  </div>
+</nav>
+
+
+  <!-- Opening Navy Title Band (Charter) -->
+  <header class="title-band">
+    <div class="title-band-inner">
+      <span class="title-kicker">دليل تنفيذي مرجعي في حوكمة وإدارة تقنية المعلومات</span>
+      <h1>أطر حوكمة تكنولوجيا المعلومات: من التوجيه القيادي إلى كفاءة التشغيل</h1>
+      <p class="lede">
+        تُمكّن أطر حوكمة تقنية المعلومات المؤسسات من ترجمة استراتيجياتها الرقمية إلى ممارسات منضبطة ومتسقة، تضمن تعظيم القيمة من الاستثمارات التقنية، وضبط المخاطر، ورفع جودة الخدمات التشغيلية. يستعرض هذا الدليل المنظومة الثلاثية المتكاملة: معيار <bdi dir="ltr">ISO/IEC 38500</bdi> الموجه للقيادات العليا، وإطار <bdi dir="ltr">COBIT 2019</bdi> الشامل بأهدافه الأربعين، وإطار <bdi dir="ltr">ITIL 4</bdi> بممارساته الأربع والثلاثين، مع منهجية اختيار الإطار الأنسب وخارطة طريق التطبيق الفعلي.
+      </p>
+    </div>
+  </header>
+
+  <!-- Statement Figures Strip -->
+  <section class="figures-strip" aria-label="الأرقام المرجعية الأساسية">
+    <div class="figure-card">
+      <span class="figure-label">النماذج الأساسية المتكاملة</span>
+      <span class="figure-value num-tabular">3</span>
+      <span class="figure-delta">التوجيه القيادي · الشمول المؤسسي · كفاءة الخدمة</span>
+    </div>
+    <div class="figure-card">
+      <span class="figure-label">أهداف الحوكمة والإدارة — <bdi dir="ltr">COBIT 2019</bdi></span>
+      <span class="figure-value num-tabular">40</span>
+      <span class="figure-delta figure-delta--positive">5 أهداف حوكمة (<bdi dir="ltr">EDM</bdi>) + 35 هدفاً إدارياً</span>
+    </div>
+    <div class="figure-card">
+      <span class="figure-label">الممارسات الإدارية — <bdi dir="ltr">ITIL 4</bdi></span>
+      <span class="figure-value num-tabular">34</span>
+      <span class="figure-delta">14 عامة · 17 خدمة · 3 تقنية</span>
+    </div>
+    <div class="figure-card">
+      <span class="figure-label">مراحل خارطة طريق التطبيق</span>
+      <span class="figure-value num-tabular">6</span>
+      <span class="figure-delta figure-delta--positive">من تقييم الوضع الحالي حتى مراجعة النتائج</span>
+    </div>
+  </section>
+
+  <!-- Chapter Navigation -->
+  <nav class="chapter-nav" aria-label="أقسام الدليل">
+    <ul class="chapter-nav-list">
+      <li><a class="chapter-nav-link" href="#vital-role">الدور الحيوي والتكامل</a></li>
+      <li><a class="chapter-nav-link" href="#comparison">مقارنة الأطر الثلاثة</a></li>
+      <li><a class="chapter-nav-link" href="#iso-38500">معيار <bdi dir="ltr">ISO/IEC 38500</bdi></a></li>
+      <li><a class="chapter-nav-link" href="#cobit-2019">أهداف <bdi dir="ltr">COBIT 2019</bdi> (40)</a></li>
+      <li><a class="chapter-nav-link" href="#itil-4">ممارسات <bdi dir="ltr">ITIL 4</bdi> (34)</a></li>
+      <li><a class="chapter-nav-link" href="#selection-guide">اختيار النموذج المناسب</a></li>
+      <li><a class="chapter-nav-link" href="#pitfalls">تجنب الأخطاء الشائعة</a></li>
+      <li><a class="chapter-nav-link" href="#roadmap">خارطة طريق التطبيق</a></li>
+    </ul>
+  </nav>
+
+  <main class="page-grid">
+
+    <!-- Section 1: Vital Role & Governance vs Management -->
+    <section id="vital-role" class="section-block reveal-section">
+      <div class="section-head">
+        <span class="kicker">الفصل الأول · الأساس الاستراتيجي</span>
+        <h2>لماذا تحتاج المؤسسات إلى أطر حوكمة تكنولوجيا المعلومات؟</h2>
+        <p class="section-deck">
+          عند غياب إطار حوكمة منظم، تتحول المشاريع التقنية إلى مبادرات متفرقة تستنزف الميزانيات دون أثر واضح على أهداف العمل. توفر أطر الحوكمة هيكلية قرار واضحة تربط بين توجيه مجلس الإدارة، والإدارة التنفيذية، والتشغيل اليومي.
+        </p>
+      </div>
+
+      <div class="editorial-split">
+        <div class="prose-stack">
+          <p>
+            تعمل حوكمة تكنولوجيا المعلومات بوصفها منظومة القواعد والهياكل والعمليات التي تضمن أن تدعم التقنية أهداف المؤسسة وتُوسّع قدرتها التنافسية بدلاً من العمل بمعزل عنها. فهي تجيب عن أربعة أسئلة مصيرية في كل استثمار تقني: هل نفعل الأشياء الصحيحة (المواءمة الاستراتيجية)، وهل ننفذها بالطريقة الصحيحة (الكفاءة والموثوقية)، وهل ننجزها بأمان وانضباط (تحسين المخاطر والامتثال)، وهل نجني المنافع المرجوة فعلاً (تحقيق القيمة)؟
+          </p>
+          <h3>الفصل المؤسسي بين «الحوكمة» و«الإدارة»</h3>
+          <p>
+            ترتكز المرجعيات الحديثة على التمييز الصارم بين مسارين متكاملين: <strong>الحوكمة (<bdi dir="ltr">Governance</bdi>)</strong> التي تتولاها القيادة العليا ومجلس الإدارة لتقييم احتياجات أصحاب المصلحة، وتوجيه الأولويات والسياسات، ومراقبة الأداء والامتثال؛ و<strong>الإدارة (<bdi dir="ltr">Management</bdi>)</strong> التي تتولاها الإدارة التنفيذية والفرق التقنية للتخطيط والبناء والتشغيل والمراقبة بما يحقق التوجيه الصادر عن القيادة.
+          </p>
+        </div>
+
+        <aside class="leaf-panel" aria-label="الركائز الأربع للقيمة المؤسسية">
+          <span class="stamp-tag">جوهر القيمة المؤسسية</span>
+          <h3>النتائج المباشرة لتطبيق الحوكمة المنظمة</h3>
+          <p><strong>1. المواءمة الاستراتيجية:</strong> ربط كل مشروع تقني وميزانية تشغيلية بأهداف العمل القابلة للقياس.</p>
+          <p><strong>2. تحسين المخاطر والامتثال:</strong> ضبط مخاطر الأمن السيبراني، والبيانات، والالتزام بالمتطلبات التشريعية والرقابية.</p>
+          <p><strong>3. تعظيم كفاءة الموارد:</strong> توجيه الكفاءات البشرية والبنية التحتية نحو المبادرات الأعلى عائداً.</p>
+          <p><strong>4. اتساق القرارات:</strong> استبدال الاجتهادات الفردية بسياسات موحدة ومساءلة شفافة عبر الإدارات.</p>
+        </aside>
+      </div>
+
+      <!-- Interactive 3-Layer Integration Architecture -->
+      <div class="cream-band">
+        <div>
+          <span class="stamp-tag">معمارية التكامل الثلاثي — تفاعلي</span>
+          <h3 style="margin-top: var(--space-xs); font-family: var(--font-headline); font-weight: 700; font-size: var(--subhead-size);">كيف تتكامل النماذج الثلاثة داخل المؤسسة دون تعارض؟</h3>
+          <p style="color: var(--on-surface-variant); margin-top: var(--space-xs);">اختر أي طبقة من الطبقات التنظيمية الثلاث للاطلاع على نطاقها، والجهة المسؤولة عنها، وكيفية تبادلها المدخلات والمخرجات مع الطبقتين الأخريين.</p>
+        </div>
+
+        <div class="arch-grid">
+          <div class="arch-stack" role="tablist" aria-label="طبقات الحوكمة الثلاث">
+            <button type="button" class="arch-tier is-active" id="arch-btn-iso" onclick="selectArchLayer('iso')" role="tab" aria-selected="true">
+              <div class="arch-tier-header">
+                <span class="arch-tier-title">1. الطبقة التوجيهية العليا — <bdi dir="ltr">ISO/IEC 38500</bdi></span>
+                <span class="stamp-tag stamp-tag--gov">مجلس الإدارة والقيادة</span>
+              </div>
+              <span class="arch-tier-sub">وضع المبادئ العليا، وتقييم الاستراتيجيات، وإصدار التوجيهات، ومراقبة التطابق.</span>
+            </button>
+
+            <button type="button" class="arch-tier" id="arch-btn-cobit" onclick="selectArchLayer('cobit')" role="tab" aria-selected="false">
+              <div class="arch-tier-header">
+                <span class="arch-tier-title">2. طبقة الحوكمة والإدارة الشاملة — <bdi dir="ltr">COBIT 2019</bdi></span>
+                <span class="stamp-tag">الجسر المؤسسي (40 هدفاً)</span>
+              </div>
+              <span class="arch-tier-sub">ترجمة توجيهات القيادة إلى أهداف حوكمة وإدارة، وهياكل رقابة، وضوابط شاملة.</span>
+            </button>
+
+            <button type="button" class="arch-tier" id="arch-btn-itil" onclick="selectArchLayer('itil')" role="tab" aria-selected="false">
+              <div class="arch-tier-header">
+                <span class="arch-tier-title">3. الطبقة التشغيلية للخدمات — <bdi dir="ltr">ITIL 4</bdi></span>
+                <span class="stamp-tag stamp-tag--mgmt">التشغيل والخدمات (34 ممارسة)</span>
+              </div>
+              <span class="arch-tier-sub">تنفيذ العمليات اليومية، وإدارة الحوادث والتغييرات، ورفع جودة الخدمة للعملاء.</span>
+            </button>
+          </div>
+
+          <div class="leaf-panel" id="arch-detail-panel" aria-live="polite">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Comparison + Visual Distribution -->
+    <section id="comparison" class="section-block reveal-section">
+      <div class="section-head">
+        <span class="kicker">الفصل الثاني · المقارنة البنيوية</span>
+        <h2>مقارنة شاملة بين النماذج الثلاثة الأساسية</h2>
+        <p class="section-deck">
+          لا يُعد أي من هذه الأطر بديلاً مطلقاً عن الآخر؛ فكل نموذج صُمّم ليغطي مستوى تنظيمياً محدداً، ويُقاس نضج المؤسسة بقدرتها على توظيف كل إطار في مكانه الصحيح.
+        </p>
+      </div>
+
+      <div class="table-wrap">
+        <table class="charter-table">
+          <thead>
+            <tr>
+              <th>معيار المقارنة</th>
+              <th><bdi dir="ltr">ISO/IEC 38500</bdi></th>
+              <th><bdi dir="ltr">COBIT 2019</bdi></th>
+              <th><bdi dir="ltr">ITIL 4</bdi></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>الدور الأساسي</strong></td>
+              <td>معيار دولي لتوجيه قيادة المؤسسة في حوكمة التقنية على مستوى المبادئ.</td>
+              <td>إطار شامل يربط أهداف الأعمال بحوكمة وإدارة تقنية المعلومات عبر المؤسسة.</td>
+              <td>إطار مرجعي متخصص في إدارة خدمات تقنية المعلومات (<bdi dir="ltr">ITSM</bdi>) ورفع كفاءة التشغيل.</td>
+            </tr>
+            <tr>
+              <td><strong>الفئة المستهدفة</strong></td>
+              <td>مجالس الإدارة، الرؤساء التنفيذيون، والهيئات الحاكمة.</td>
+              <td>قيادات الحوكمة، مدراء تقنية المعلومات، فرق التدقيق والمخاطر والامتثال.</td>
+              <td>مدراء الخدمات التقنية، فرق التشغيل، مكتب الخدمة، ومهندسو البنية التحتية.</td>
+            </tr>
+            <tr>
+              <td><strong>البنية والمكونات</strong></td>
+              <td>نموذج ثلاثي (<bdi dir="ltr">Evaluate–Direct–Monitor</bdi>) و6 مبادئ توجيهية.</td>
+              <td>5 مجالات تضم 40 هدفاً للحوكمة (<bdi dir="ltr">EDM</bdi>) والإدارة (<bdi dir="ltr">APO, BAI, DSS, MEA</bdi>).</td>
+              <td>نظام قيمة الخدمة (<bdi dir="ltr">SVS</bdi>) و34 ممارسة إدارية موزعة على 3 فئات.</td>
+            </tr>
+            <tr>
+              <td><strong>التركيز التنفيذي</strong></td>
+              <td>المساءلة، القرارات الاستراتيجية، السلوك البشري، والامتثال العام.</td>
+              <td>تحقيق المنافع، تحسين المخاطر والموارد، وبناء نظام رقابة وتقييم متكامل.</td>
+              <td>تصميم الخدمات، ضبط التغيير، معالجة الحوادث والمشاكل، والتحسين المستمر.</td>
+            </tr>
+            <tr>
+              <td><strong>علاقة التكامل</strong></td>
+              <td>يحدد «لماذا وماذا» تتوقع القيادة العليا من التكنولوجيا.</td>
+              <td>يحدد «ماذا وكيف» تُدار الأهداف والضوابط المؤسسية لتحقيق ذلك.</td>
+              <td>ينفذ «كيف» تُقدّم الخدمات اليومية بكفاءة واستمرارية عالية.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Charter Chart: Structural Distribution -->
+      <div class="chart-panel">
+        <div class="chart-header">
+          <div>
+            <span class="kicker">التوزيع البنيوي للنماذج التفصيلية</span>
+            <h3>توزع أهداف <bdi dir="ltr">COBIT 2019</bdi> الأربعين وممارسات <bdi dir="ltr">ITIL 4</bdi> الأربع والثلاثين</h3>
+          </div>
+          <div class="filter-pills" role="group" aria-label="عرض المخطط">
+            <button type="button" class="btn-filter is-active" id="chart-mode-both" onclick="setChartMode('both')">المقارنة الكلية</button>
+            <button type="button" class="btn-filter" id="chart-mode-cobit" onclick="setChartMode('cobit')">تفصيل <bdi dir="ltr">COBIT 2019</bdi></button>
+            <button type="button" class="btn-filter" id="chart-mode-itil" onclick="setChartMode('itil')">تفصيل <bdi dir="ltr">ITIL 4</bdi></button>
+          </div>
+        </div>
+        <div class="chart-canvas-wrap">
+          <canvas id="frameworksChart" aria-label="مخطط توزيع أهداف COBIT 2019 وممارسات ITIL 4"></canvas>
+        </div>
+        <p style="font-size: var(--label-size); color: var(--on-surface-variant);">
+          المصدر: جدول أهداف الحوكمة والإدارة الأربعين في <bdi dir="ltr">COBIT 2019</bdi> وقائمة الممارسات الإدارية الأربع والثلاثين في <bdi dir="ltr">ITIL 4</bdi>.
+        </p>
+      </div>
+    </section>
+
+    <!-- Section 3: ISO/IEC 38500 -->
+    <section id="iso-38500" class="section-block reveal-section">
+      <div class="section-head">
+        <span class="kicker">الفصل الثالث · المعيار التوجيهي للقيادات العليا</span>
+        <h2>معيار <bdi dir="ltr">ISO/IEC 38500</bdi>: حوكمة تقنية المعلومات في قاعة مجلس الإدارة</h2>
+        <p class="section-deck">
+          يخاطب معيار <bdi dir="ltr">ISO/IEC 38500</bdi> أعضاء مجالس الإدارة والقيادات العليا مباشرة بلغة قيادية مبسطة؛ فلا يطلب منهم الدخول في التفاصيل التقنية، بل يزودهم بدورة حكم واضحة وستة مبادئ تضمن الاستخدام الفعال والكفء والمقبول للتكنولوجيا.
+        </p>
+      </div>
+
+      <!-- Interactive EDM Loop -->
+      <div class="prose-stack">
+        <h3>أولاً: مهام الهيئة الحاكمة (<bdi dir="ltr">Evaluate — Direct — Monitor</bdi>)</h3>
+        <div class="iso-cycle-row" role="tablist" aria-label="دورة ISO 38500">
+          <button type="button" class="iso-step-btn is-active" id="iso-cycle-evaluate" onclick="selectIsoCycle('evaluate')" role="tab" aria-selected="true">
+            <span class="iso-step-en">01 · EVALUATE</span>
+            <span class="iso-step-ar">التقييم</span>
+            <span class="iso-step-desc">فحص الاستخدام الحالي والمستقبلي للتقنية وتقدير الفرص والمخاطر.</span>
+          </button>
+          <button type="button" class="iso-step-btn" id="iso-cycle-direct" onclick="selectIsoCycle('direct')" role="tab" aria-selected="false">
+            <span class="iso-step-en">02 · DIRECT</span>
+            <span class="iso-step-ar">التوجيه</span>
+            <span class="iso-step-desc">تخصيص المسؤوليات وإقرار السياسات والاستراتيجيات والخطط.</span>
+          </button>
+          <button type="button" class="iso-step-btn" id="iso-cycle-monitor" onclick="selectIsoCycle('monitor')" role="tab" aria-selected="false">
+            <span class="iso-step-en">03 · MONITOR</span>
+            <span class="iso-step-ar">المراقبة</span>
+            <span class="iso-step-desc">متابعة الأداء مقابل الخطط والتأكد من الامتثال للسياسات المعتمدة.</span>
+          </button>
+        </div>
+
+        <div class="leaf-panel" id="iso-cycle-detail" aria-live="polite">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Interactive 6 Principles -->
+      <div class="prose-stack card-wrapper">
+        <h3>ثانياً: المبادئ الستة لحوكمة تكنولوجيا المعلومات وفق <bdi dir="ltr">ISO/IEC 38500</bdi></h3>
+        <p style="color: var(--on-surface-variant);">انقر على أي مبدأ لاستعراض معناه التنفيذي والسؤال الرقابي الذي يجب أن تطرحه القيادة العليا لضمان تطبيقه.</p>
+
+        <div class="editorial-split">
+          <div class="principles-grid" id="iso-principles-grid">
+            <!-- Populated by JS -->
+          </div>
+          <aside class="leaf-panel" id="iso-principle-detail" aria-live="polite">
+            <!-- Populated by JS -->
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: COBIT 2019 (All 40 Objectives) -->
+    <section id="cobit-2019" class="section-block reveal-section">
+      <div class="section-head">
+        <span class="kicker">الفصل الرابع · الإطار المؤسسي الشامل</span>
+        <h2>إطار <bdi dir="ltr">COBIT 2019</bdi>: مستكشف أهداف الحوكمة والإدارة الأربعين</h2>
+        <p class="section-deck">
+          يُنظّم <bdi dir="ltr">COBIT 2019</bdi> منظومة العمل التقني في خمسة مجالات رئيسية تضم <strong>40 هدفاً</strong>: خمسة أهداف في مجال الحوكمة (<bdi dir="ltr">EDM</bdi>) و35 هدفاً موزعة على أربعة مجالات للإدارة (<bdi dir="ltr">APO</bdi> و<bdi dir="ltr">BAI</bdi> و<bdi dir="ltr">DSS</bdi> و<bdi dir="ltr">MEA</bdi>). استعرض القائمة الكاملة أدناه بالفلترة أو البحث المباشر.
+        </p>
+      </div>
+
+      <!-- Domain Summary Table matching Source -->
+      <div class="table-wrap">
+        <table class="charter-table">
+          <thead>
+            <tr>
+              <th>المجال الرئيسي</th>
+              <th>النوع</th>
+              <th>العدد</th>
+              <th>التركيز الإداري أو الحاكم</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong class="mono-code">EDM</strong> — التقييم، التوجيه، المراقبة (<bdi dir="ltr">Evaluate, Direct, Monitor</bdi>)</td>
+              <td><span class="stamp-tag stamp-tag--gov">حوكمة (<bdi dir="ltr">Governance</bdi>)</span></td>
+              <td class="num-tabular"><strong>5</strong></td>
+              <td>تقييم الخيارات الاستراتيجية، توجيه الإدارة العليا، ومراقبة تحقيق الأهداف والضوابط.</td>
+            </tr>
+            <tr>
+              <td><strong class="mono-code">APO</strong> — المواءمة، التخطيط، التنظيم (<bdi dir="ltr">Align, Plan, Organize</bdi>)</td>
+              <td><span class="stamp-tag stamp-tag--mgmt">إدارة (<bdi dir="ltr">Management</bdi>)</span></td>
+              <td class="num-tabular"><strong>14</strong></td>
+              <td>الهندسة المؤسسية، المحفظة، الميزانية، الموردين، الجودة، المخاطر، الأمن، والبيانات.</td>
+            </tr>
+            <tr>
+              <td><strong class="mono-code">BAI</strong> — البناء، الاستحواذ، التنفيذ (<bdi dir="ltr">Build, Acquire, Implement</bdi>)</td>
+              <td><span class="stamp-tag stamp-tag--mgmt">إدارة (<bdi dir="ltr">Management</bdi>)</span></td>
+              <td class="num-tabular"><strong>11</strong></td>
+              <td>تعريف المتطلبات، بناء الحلول، إدارة التغييرات التقنية والتنظيمية، الأصول، والمشاريع.</td>
+            </tr>
+            <tr>
+              <td><strong class="mono-code">DSS</strong> — التسليم، الخدمة، الدعم (<bdi dir="ltr">Deliver, Service, Support</bdi>)</td>
+              <td><span class="stamp-tag stamp-tag--mgmt">إدارة (<bdi dir="ltr">Management</bdi>)</span></td>
+              <td class="num-tabular"><strong>6</strong></td>
+              <td>العمليات اليومية، الحوادث وطلبات الخدمة، المشاكل، الاستمرارية، وخدمات الأمن.</td>
+            </tr>
+            <tr>
+              <td><strong class="mono-code">MEA</strong> — المراقبة، التقييم، القياس (<bdi dir="ltr">Monitor, Evaluate, Assess</bdi>)</td>
+              <td><span class="stamp-tag stamp-tag--mgmt">إدارة (<bdi dir="ltr">Management</bdi>)</span></td>
+              <td class="num-tabular"><strong>4</strong></td>
+              <td>مراقبة الأداء والامتثال، نظام الرقابة الداخلية، الامتثال الخارجي، والضمان.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Interactive Filter & Search Toolbar -->
+      <div class="filter-toolbar">
+        <div class="filter-pills" role="group" aria-label="تصفية أهداف COBIT 2019 حسب المجال">
+          <button type="button" class="btn-filter is-active" id="cobit-filter-ALL" onclick="filterCobit('ALL')">الكل (40)</button>
+          <button type="button" class="btn-filter" id="cobit-filter-EDM" onclick="filterCobit('EDM')"><bdi dir="ltr">EDM</bdi> · حوكمة (5)</button>
+          <button type="button" class="btn-filter" id="cobit-filter-APO" onclick="filterCobit('APO')"><bdi dir="ltr">APO</bdi> · التخطيط (14)</button>
+          <button type="button" class="btn-filter" id="cobit-filter-BAI" onclick="filterCobit('BAI')"><bdi dir="ltr">BAI</bdi> · التنفيذ (11)</button>
+          <button type="button" class="btn-filter" id="cobit-filter-DSS" onclick="filterCobit('DSS')"><bdi dir="ltr">DSS</bdi> · التسليم (6)</button>
+          <button type="button" class="btn-filter" id="cobit-filter-MEA" onclick="filterCobit('MEA')"><bdi dir="ltr">MEA</bdi> · المراقبة (4)</button>
+        </div>
+
+        <div class="input-group">
+          <label class="input-label" for="cobit-search">ابحث بالرمز أو المسمى (مثال: <bdi dir="ltr">APO13</bdi> أو المخاطر):</label>
+          <input type="text" id="cobit-search" class="charter-input" oninput="searchCobit(this.value)" placeholder="اكتب رمز الهدف أو كلمة مفتاحية...">
+        </div>
+      </div>
+
+      <div class="explorer-meta">
+        <span id="cobit-count-label">يعرض 40 هدفاً من أصل 40 هدفاً في COBIT 2019</span>
+        <span>الأهداف ذات الإطار الأزرق الداكن تنتمي لمجال الحوكمة (<bdi dir="ltr">EDM</bdi>)</span>
+      </div>
+
+      <div class="objectives-grid" id="cobit-grid">
+        <!-- All 40 COBIT objectives rendered by JS -->
+      </div>
+    </section>
+
+    <!-- Section 5: ITIL 4 (All 34 Management Practices) -->
+    <section id="itil-4" class="section-block reveal-section">
+      <div class="section-head">
+        <span class="kicker">الفصل الخامس · كفاءة الخدمات التشغيلية</span>
+        <h2>إطار <bdi dir="ltr">ITIL 4</bdi>: الممارسات الإدارية الأربع والثلاثون (<bdi dir="ltr">34 Management Practices</bdi>)</h2>
+        <p class="section-deck">
+          تنتمي الممارسات الإدارية الأربع والثلاثون بالكامل وبشكل حصري إلى إطار <bdi dir="ltr">ITIL 4</bdi>، وهي مقسمة إلى ثلاث فئات متكاملة ترفع كفاءة الخدمات التشغيلية وتضمن تقديم قيمة مستمرة للعملاء والمستفيدين.
+        </p>
+      </div>
+
+      <!-- 3 Category overview cards -->
+      <div class="principles-grid">
+        <div class="figure-card">
+          <span class="figure-label">الفئة الأولى · <bdi dir="ltr">General Management</bdi></span>
+          <span class="figure-value num-tabular">14</span>
+          <span class="figure-delta">الإدارة العامة — تركز على كيفية إدارة المؤسسة ككل</span>
+        </div>
+        <div class="figure-card">
+          <span class="figure-label">الفئة الثانية · <bdi dir="ltr">Service Management</bdi></span>
+          <span class="figure-value num-tabular">17</span>
+          <span class="figure-delta figure-delta--positive">إدارة الخدمات — تركز على تقديم الخدمات للعملاء وإدارة دورة حياتها</span>
+        </div>
+        <div class="figure-card">
+          <span class="figure-label">الفئة الثالثة · <bdi dir="ltr">Technical Management</bdi></span>
+          <span class="figure-value num-tabular">3</span>
+          <span class="figure-delta">الإدارة التقنية — تركز على الجانب التقني والهندسي لبناء الخدمات</span>
+        </div>
+      </div>
+
+      <div class="filter-toolbar">
+        <div class="filter-pills" role="group" aria-label="تصفية ممارسات ITIL 4">
+          <button type="button" class="btn-filter is-active" id="itil-filter-ALL" onclick="filterItil('ALL')">الكل (34)</button>
+          <button type="button" class="btn-filter" id="itil-filter-General" onclick="filterItil('General')">الإدارة العامة (14)</button>
+          <button type="button" class="btn-filter" id="itil-filter-Service" onclick="filterItil('Service')">إدارة الخدمات (17)</button>
+          <button type="button" class="btn-filter" id="itil-filter-Technical" onclick="filterItil('Technical')">الإدارة التقنية (3)</button>
+        </div>
+
+        <div class="input-group">
+          <label class="input-label" for="itil-search">ابحث في ممارسات <bdi dir="ltr">ITIL 4</bdi> (بالعربية أو الإنجليزية):</label>
+          <input type="text" id="itil-search" class="charter-input" oninput="searchItil(this.value)" placeholder="مثال: الحوادث، Change Control، التوافر...">
+        </div>
+      </div>
+
+      <div class="explorer-meta">
+        <span id="itil-count-label">يعرض 34 ممارسة إدارية من أصل 34 ممارسة في ITIL 4</span>
+        <span>جميع الممارسات تنتمي حصرياً لإطار <bdi dir="ltr">ITIL 4</bdi></span>
+      </div>
+
+      <div class="objectives-grid" id="itil-grid">
+        <!-- All 34 ITIL practices rendered by JS -->
+      </div>
+    </section>
+
+    <!-- Section 6: Practical Steps for Choosing the Right Model + Interactive Advisor -->
+    <section id="selection-guide" class="section-block reveal-section">
+      <div class="section-head">
+        <span class="kicker">الفصل السادس · منهجية الاختيار العملي</span>
+        <h2>الخطوات العملية لاختيار نموذج الحوكمة المناسب لمؤسستك</h2>
+        <p class="section-deck">
+          لا يوجد إطار «مقاس واحد يناسب الجميع». يعتمد الاختيار السليم على تشخيص التحدي الرئيسي للمؤسسة، وحجمها، ودرجة خضوعها للتنظيم والامتثال، ثم بناء مزيج متوازن دون تحميل الفرق أعباء إضافية غير مبررة.
+        </p>
+      </div>
+
+      <!-- 5 Practical Steps -->
+      <div class="principles-grid">
+        <div class="leaf-panel">
+          <span class="stamp-tag">الخطوة 01</span>
+          <h3>تحديد الأولوية والدافع الاستراتيجي</h3>
+          <p>حدد ما إذا كانت المشكلة الجوهرية تكمن في فجوة التوجيه بين مجلس الإدارة والتقنية (<bdi dir="ltr">ISO 38500</bdi>)، أم غياب الضوابط والرقابة والامتثال (<bdi dir="ltr">COBIT</bdi>)، أم بطء الاستجابة وضعف استقرار الخدمات التشغيلية (<bdi dir="ltr">ITIL</bdi>).</p>
+        </div>
+        <div class="leaf-panel">
+          <span class="stamp-tag">الخطوة 02</span>
+          <h3>تقييم حجم المؤسسة وتعقيدها</h3>
+          <p>تحتاج المؤسسات الكبرى والقطاعات المنظمة إلى منظومة رقابية متكاملة مثل <bdi dir="ltr">COBIT 2019</bdi>، بينما تستفيد المؤسسات الأصغر من البدء بممارسات محددة من <bdi dir="ltr">ITIL 4</bdi> ومبادئ <bdi dir="ltr">ISO 38500</bdi>.</p>
+        </div>
+        <div class="leaf-panel">
+          <span class="stamp-tag">الخطوة 03</span>
+          <h3>فحص المتطلبات الرقابية والامتثال</h3>
+          <p>إذا كانت المؤسسة خاضعة لتدقيق خارجي صارم أو لوائح أمنية ومالية، يصبح <bdi dir="ltr">COBIT</bdi> خياراً جوهرياً لما يوفره من أهداف رقابية (<bdi dir="ltr">MEA02, MEA03, APO12, APO13</bdi>).</p>
+        </div>
+        <div class="leaf-panel">
+          <span class="stamp-tag">الخطوة 04</span>
+          <h3>قياس النضج الحالي والموارد المتاحة</h3>
+          <p>قيّم جاهزية الكوادر، والميزانية، والثقافة التنظيمية قبل الالتزام بإطار واسع؛ فالتطبيق الناجح لا يعتمد على طموح الوثائق بل على قدرة الفرق على استيعابها وتشغيلها.</p>
+        </div>
+        <div class="leaf-panel">
+          <span class="stamp-tag">الخطوة 05</span>
+          <h3>اعتماد النهج الهجين المتدرج</h3>
+          <p>صمّم مزيجاً متكاملاً يأخذ من كل إطار ما تحتاجه المرحلة الحالية؛ مثل اعتماد مبادئ <bdi dir="ltr">ISO 38500</bdi> للقيادة، وتطبيق 5–8 أهداف ذات أولوية من <bdi dir="ltr">COBIT</bdi> مع ممارسات الدعم الأساسية من <bdi dir="ltr">ITIL</bdi>.</p>
+        </div>
+      </div>
+
+      <!-- Interactive Selection Advisor -->
+      <div class="advisor-layout">
+        <form class="advisor-form" onsubmit="return false;" aria-label="مستشار اختيار إطار الحوكمة">
+          <div>
+            <span class="stamp-tag">أداة تفاعلية · مستشار الاختيار</span>
+            <h3 style="font-family: var(--font-headline); font-weight: 700; font-size: var(--subhead-size); margin-top: var(--space-xs);">حدّد معطيات مؤسستك لاستعراض التوصية المخصصة</h3>
+          </div>
+
+          <div class="input-group">
+            <label class="input-label" for="adv-priority">1. التحدي أو الأولوية الاستراتيجية الرئيسية:</label>
+            <select id="adv-priority" class="charter-select" onchange="updateAdvisor()">
+              <option value="operations">رفع كفاءة الخدمات التشغيلية وتقليل الأعطال والشكاوى</option>
+              <option value="control">بناء منظومة شاملة للحوكمة والرقابة والامتثال المؤسسي</option>
+              <option value="board">تنظيم العلاقة بين مجلس الإدارة والاستثمارات التقنية</option>
+              <option value="integrated" selected>تحول رقمي شامل يتطلب تكامل القيادة والرقابة والتشغيل</option>
+            </select>
+          </div>
+
+          <div class="input-group">
+            <label class="input-label" for="adv-size">2. حجم المؤسسة ودرجة التنظيم الرقابي:</label>
+            <select id="adv-size" class="charter-select" onchange="updateAdvisor()">
+              <option value="sme">مؤسسة صغيرة أو متوسطة (مرونة عالية، موارد محدودة)</option>
+              <option value="enterprise" selected>مؤسسة كبيرة متعددة الإدارات أو قطاع منظم (بنوك، حكومة، صحة)</option>
+            </select>
+          </div>
+
+          <div class="input-group">
+            <label class="input-label" for="adv-maturity">3. مستوى النضج الحالي في العمليات والضوابط:</label>
+            <select id="adv-maturity" class="charter-select" onchange="updateAdvisor()">
+              <option value="initial">تأسيسي — إجراءات غير موثقة واعتماد على الجهود الفردية</option>
+              <option value="developing" selected>نامٍ — توجد عمليات تشغيلية ولكن تفتقر للتكامل والقياس</option>
+              <option value="mature">متقدم — عمليات مستقرة ونسعى لتعظيم القيمة والتحسين المستمر</option>
+            </select>
+          </div>
+        </form>
+
+        <div class="advisor-output" id="advisor-output" aria-live="polite">
+          <!-- Populated dynamically on load and input change -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 7: Common Pitfalls -->
+    <section id="pitfalls" class="section-block reveal-section card-wrapper">
+      <div class="section-head">
+        <span class="kicker">الفصل السابع · الدروس الميدانية</span>
+        <h2>تجنب الأخطاء الشائعة أثناء التطبيق الفعلي</h2>
+        <p class="section-deck">
+          تفشل كثير من مبادرات الحوكمة لا لضعف الإطار النظري، بل بسبب أخطاء تنفيذية متكررة تحول الحوكمة من أداة تمكين إلى عبء بيروقراطي. فيما يلي أبرز خمسة أخطاء عملية وكيفية تفاديها.
+        </p>
+      </div>
+
+      <div class="pitfalls-grid">
+        <article class="pitfall-row">
+          <div class="pitfall-bad">
+            <span class="label-error"><i data-lucide="alert-triangle" style="width:16px;height:16px;" aria-hidden="true"></i> الخطأ الأول: التطبيق الحرفي المفرط (متلازمة «تطبيق الكل»)</span>
+            <p>محاولة تفعيل كافة أهداف <bdi dir="ltr">COBIT</bdi> الأربعين أو ممارسات <bdi dir="ltr">ITIL</bdi> الأربع والثلاثين دفعة واحدة كقائمة فحص جامدة، ما يُنهك الفرق ويولد مستندات لا تُقرأ.</p>
+          </div>
+          <div class="pitfall-fix">
+            <span class="label-remedy"><i data-lucide="check-circle-2" style="width:16px;height:16px;" aria-hidden="true"></i> الإجراء الوقائي الصحيح</span>
+            <p>تكييف الإطار (<bdi dir="ltr">Tailoring</bdi>) وفق نقاط الألم وأولويات العمل، والبدء بحزمة محدودة من الأهداف والممارسات عالية الأثر ثم التوسع تدريجياً.</p>
+          </div>
+        </article>
+
+        <article class="pitfall-row">
+          <div class="pitfall-bad">
+            <span class="label-error"><i data-lucide="alert-triangle" style="width:16px;height:16px;" aria-hidden="true"></i> الخطأ الثاني: حصر المبادرة داخل إدارة تقنية المعلومات</span>
+            <p>اعتبار الحوكمة مشروعاً تقنياً بحتاً دون إشراك القيادة العليا وملاك الأعمال، ما يفقد القرارات غطاءها التنفيذي ويحولها إلى إجراءات غير ملزمة.</p>
+          </div>
+          <div class="pitfall-fix">
+            <span class="label-remedy"><i data-lucide="check-circle-2" style="width:16px;height:16px;" aria-hidden="true"></i> الإجراء الوقائي الصحيح</span>
+            <p>تأمين الرعاية التنفيذية من مجلس الإدارة منذ اليوم الأول، وتأسيس لجنة توجيهية مشتركة بين الأعمال والتقنية (<bdi dir="ltr">EDM01, EDM05</bdi>).</p>
+          </div>
+        </article>
+
+        <article class="pitfall-row">
+          <div class="pitfall-bad">
+            <span class="label-error"><i data-lucide="alert-triangle" style="width:16px;height:16px;" aria-hidden="true"></i> الخطأ الثالث: إهمال إدارة التغيير والثقافة التنظيمية</span>
+            <p>فرض سياسات جديدة وتوزيع مصفوفات مسؤوليات دون تدريب الكوادر أو توضيح الفائدة للفرق، ما يثير مقاومة خفية أو التفافاً على الإجراءات.</p>
+          </div>
+          <div class="pitfall-fix">
+            <span class="label-remedy"><i data-lucide="check-circle-2" style="width:16px;height:16px;" aria-hidden="true"></i> الإجراء الوقائي الصحيح</span>
+            <p>إدارة التغيير التنظيمي بالتوازي عبر التواصل المستمر، وبناء القدرات، وإشراك الممارسين الميدانيين في تصميم الإجراءات (<bdi dir="ltr">BAI05</bdi> وممارسة التغيير التنظيمي في <bdi dir="ltr">ITIL 4</bdi>).</p>
+          </div>
+        </article>
+
+        <article class="pitfall-row">
+          <div class="pitfall-bad">
+            <span class="label-error"><i data-lucide="alert-triangle" style="width:16px;height:16px;" aria-hidden="true"></i> الخطأ الرابع: مؤشرات قياس شكلية منفصلة عن نتائج الأعمال</span>
+            <p>الاكتفاء بقياس مؤشرات نشاط داخلية (مثل عدد التذاكر المغلقة أو نسبة الاجتماعات المنعقدة) دون قياس أثرها على استمرارية العمل أو رضا المستفيدين.</p>
+          </div>
+          <div class="pitfall-fix">
+            <span class="label-remedy"><i data-lucide="check-circle-2" style="width:16px;height:16px;" aria-hidden="true"></i> الإجراء الوقائي الصحيح</span>
+            <p>ربط مؤشرات الأداء التشغيلية ومؤشرات المخاطر (<bdi dir="ltr">KPIs / KRIs</bdi>) مباشرة بأهداف المؤسسة ومنافعها المتوقعة (<bdi dir="ltr">EDM02, MEA01</bdi>).</p>
+          </div>
+        </article>
+
+        <article class="pitfall-row">
+          <div class="pitfall-bad">
+            <span class="label-error"><i data-lucide="alert-triangle" style="width:16px;height:16px;" aria-hidden="true"></i> الخطأ الخامس: تطبيق الأطر في جزر منعزلة دون ربط</span>
+            <p>اعتماد <bdi dir="ltr">ITIL</bdi> في التشغيل، و<bdi dir="ltr">COBIT</bdi> في التدقيق، ومعايير أمنية مستقلة دون مواءمة المصطلحات والأدوار، مما يخلق ازدواجية وتضارباً.</p>
+          </div>
+          <div class="pitfall-fix">
+            <span class="label-remedy"><i data-lucide="check-circle-2" style="width:16px;height:16px;" aria-hidden="true"></i> الإجراء الوقائي الصحيح</span>
+            <p>إنشاء خريطة ربط موحدة (<bdi dir="ltr">Control Mapping</bdi>) توحد السياسات واللغة المشتركة وتُظهر كيف تخدم ممارسات <bdi dir="ltr">ITIL</bdi> ضوابط <bdi dir="ltr">COBIT</bdi> وتوجيهات <bdi dir="ltr">ISO 38500</bdi>.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section 8: Implementation Roadmap -->
+    <section id="roadmap" class="section-block reveal-section">
+      <div class="section-head">
+        <span class="kicker">الفصل الثامن · خارطة الطريق التنفيذية</span>
+        <h2>خارطة الطريق المقترحة لتطبيق الحوكمة: من تقييم الوضع الحالي إلى مراجعة النتائج</h2>
+        <p class="section-deck">
+          تمثل هذه الخارطة دورة متكاملة من ست مراحل مترابطة تبدأ بفهم الواقع الراهن وتحديد الفجوات، وتنتهي بمراجعة النتائج المحققة والتحسين المستمر لضمان استدامة الأثر وتحقيق الأهداف المرجوة.
+        </p>
+      </div>
+
+      <!-- Interactive 6-Phase Stepper -->
+      <div class="roadmap-tabs" role="tablist" aria-label="مراحل خارطة طريق التطبيق">
+        <button type="button" class="roadmap-step-btn is-active" id="rm-btn-1" onclick="selectRoadmapPhase(1)" role="tab" aria-selected="true">
+          <span class="step-num">المرحلة 01</span>
+          <span class="step-name">تقييم الوضع الحالي</span>
+        </button>
+        <button type="button" class="roadmap-step-btn" id="rm-btn-2" onclick="selectRoadmapPhase(2)" role="tab" aria-selected="false">
+          <span class="step-num">المرحلة 02</span>
+          <span class="step-name">تحديد الرؤية والأولويات</span>
+        </button>
+        <button type="button" class="roadmap-step-btn" id="rm-btn-3" onclick="selectRoadmapPhase(3)" role="tab" aria-selected="false">
+          <span class="step-num">المرحلة 03</span>
+          <span class="step-name">تصميم الإطار وتكييفه</span>
+        </button>
+        <button type="button" class="roadmap-step-btn" id="rm-btn-4" onclick="selectRoadmapPhase(4)" role="tab" aria-selected="false">
+          <span class="step-num">المرحلة 04</span>
+          <span class="step-name">التنفيذ المرحلي والتشغيل</span>
+        </button>
+        <button type="button" class="roadmap-step-btn" id="rm-btn-5" onclick="selectRoadmapPhase(5)" role="tab" aria-selected="false">
+          <span class="step-num">المرحلة 05</span>
+          <span class="step-name">القياس والمراقبة المستمرة</span>
+        </button>
+        <button type="button" class="roadmap-step-btn" id="rm-btn-6" onclick="selectRoadmapPhase(6)" role="tab" aria-selected="false">
+          <span class="step-num">المرحلة 06</span>
+          <span class="step-name">مراجعة النتائج والتحسين</span>
+        </button>
+      </div>
+
+      <div class="roadmap-detail" id="roadmap-detail-panel" aria-live="polite">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Scannable Overview of all 6 Phases -->
+      <div class="roadmap-summary-list" aria-label="ملخص المراحل الست">
+        <div class="roadmap-mini">
+          <span class="step-num">01 · التقييم الأساسي</span>
+          <strong>تقييم الوضع الحالي</strong>
+          <p style="font-size: 0.9rem; color: var(--on-surface-variant);">تحليل الفجوات (<bdi dir="ltr">Gap Analysis</bdi>) وقياس النضج ورصد نقاط الألم والمخاطر القائمة.</p>
+        </div>
+        <div class="roadmap-mini">
+          <span class="step-num">02 · التوجيه</span>
+          <strong>تحديد الرؤية والأولويات</strong>
+          <p style="font-size: 0.9rem; color: var(--on-surface-variant);">اعتماد النموذج المناسب ومواءمة أصحاب المصلحة وتأمين الرعاية القيادية.</p>
+        </div>
+        <div class="roadmap-mini">
+          <span class="step-num">03 · البناء المنهجي</span>
+          <strong>تصميم الإطار وتكييفه</strong>
+          <p style="font-size: 0.9rem; color: var(--on-surface-variant);">صياغة السياسات وتحديد مصفوفة المسؤوليات (<bdi dir="ltr">RACI</bdi>) وضوابط الأولوية.</p>
+        </div>
+        <div class="roadmap-mini">
+          <span class="step-num">04 · الإطلاق</span>
+          <strong>التنفيذ المرحلي والتشغيل</strong>
+          <p style="font-size: 0.9rem; color: var(--on-surface-variant);">إطلاق المبادرات التجريبية ذات العائد السريع وتدريب الفرق وإدارة التغيير.</p>
+        </div>
+        <div class="roadmap-mini">
+          <span class="step-num">05 · الضبط</span>
+          <strong>القياس والمراقبة المستمرة</strong>
+          <p style="font-size: 0.9rem; color: var(--on-surface-variant);">تفعيل لوحات الأداء والمخاطر ومراجعة الامتثال التشغيلي والرقابي دورياً.</p>
+        </div>
+        <div class="roadmap-mini">
+          <span class="step-num">06 · الإغلاق والتطوير</span>
+          <strong>مراجعة النتائج والتحسين</strong>
+          <p style="font-size: 0.9rem; color: var(--on-surface-variant);">التحقق من تحقق الأهداف المرجوة مقارنة بخط الأساس وتحديث الإطار باستمرار.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer / Sources -->
+    <footer class="charter-footer">
+      <strong>المصادر والمرجعيات المعرفية</strong>
+      <p>
+        استُخلصت البيانات البنيوية الكاملة — بما في ذلك جدول أهداف الحوكمة والإدارة الأربعين في إطار <bdi dir="ltr">COBIT 2019</bdi> وقائمة الممارسات الإدارية الأربع والثلاثين الحصرية في إطار <bdi dir="ltr">ITIL 4</bdi> — من المادة المرجعية لمحاضرة حوكمة تقنية المعلومات (<bdi dir="ltr">ITG LEC05 - COBIT + ITIL.pdf</bdi> و<bdi dir="ltr">ITG LEC05 - s.pdf</bdi>)، بالاستناد إلى البنية المرجعية المعتمدة في <bdi dir="ltr">ISACA COBIT 2019</bdi> ومعيار <bdi dir="ltr">ISO/IEC 38500</bdi> ومنهجية <bdi dir="ltr">ITIL 4</bdi>.
+      </p>
+    </footer>
+
+  </main>
+
+  <script>
+    // =========================================================================
+    // 1. DATA SOURCES (Complete verbatim grounding from user source)
+    // =========================================================================
+    const COBIT_OBJECTIVES = [
+      // EDM (5 - Governance)
+      { code: `EDM01`, domain: `EDM`, type: `حوكمة`, en: `Ensured Governance Framework Setting and Maintenance`, ar: `ضمان إعداد وصيانة إطار الحوكمة` },
+      { code: `EDM02`, domain: `EDM`, type: `حوكمة`, en: `Ensured Benefits Delivery`, ar: `ضمان تحقيق المنافع` },
+      { code: `EDM03`, domain: `EDM`, type: `حوكمة`, en: `Ensured Risk Optimization`, ar: `ضمان تحسين المخاطر` },
+      { code: `EDM04`, domain: `EDM`, type: `حوكمة`, en: `Ensured Resource Optimization`, ar: `ضمان تحسين الموارد` },
+      { code: `EDM05`, domain: `EDM`, type: `حوكمة`, en: `Ensured Stakeholder Engagement`, ar: `ضمان مشاركة أصحاب المصلحة` },
+
+      // APO (14 - Management)
+      { code: `APO01`, domain: `APO`, type: `إدارة`, en: `Managed I&T Management Framework`, ar: `إدارة إطار إدارة التقنية` },
+      { code: `APO02`, domain: `APO`, type: `إدارة`, en: `Managed Strategy`, ar: `إدارة الاستراتيجية` },
+      { code: `APO03`, domain: `APO`, type: `إدارة`, en: `Managed Enterprise Architecture`, ar: `إدارة هندسة المؤسسة` },
+      { code: `APO04`, domain: `APO`, type: `إدارة`, en: `Managed Innovation`, ar: `إدارة الابتكار` },
+      { code: `APO05`, domain: `APO`, type: `إدارة`, en: `Managed Portfolio`, ar: `إدارة المحفظة` },
+      { code: `APO06`, domain: `APO`, type: `إدارة`, en: `Managed Budget and Costs`, ar: `إدارة الميزانية والتكاليف` },
+      { code: `APO07`, domain: `APO`, type: `إدارة`, en: `Managed Human Resources`, ar: `إدارة الموارد البشرية` },
+      { code: `APO08`, domain: `APO`, type: `إدارة`, en: `Managed Relationships`, ar: `إدارة العلاقات` },
+      { code: `APO09`, domain: `APO`, type: `إدارة`, en: `Managed Service Agreements`, ar: `إدارة اتفاقيات الخدمة` },
+      { code: `APO10`, domain: `APO`, type: `إدارة`, en: `Managed Vendors`, ar: `إدارة الموردين` },
+      { code: `APO11`, domain: `APO`, type: `إدارة`, en: `Managed Quality`, ar: `إدارة الجودة` },
+      { code: `APO12`, domain: `APO`, type: `إدارة`, en: `Managed Risk`, ar: `إدارة المخاطر` },
+      { code: `APO13`, domain: `APO`, type: `إدارة`, en: `Managed Security`, ar: `إدارة الأمن` },
+      { code: `APO14`, domain: `APO`, type: `إدارة`, en: `Managed Data`, ar: `إدارة البيانات` },
+
+      // BAI (11 - Management)
+      { code: `BAI01`, domain: `BAI`, type: `إدارة`, en: `Managed Programs`, ar: `إدارة البرامج` },
+      { code: `BAI02`, domain: `BAI`, type: `إدارة`, en: `Managed Requirements Definition`, ar: `إدارة تعريف المتطلبات` },
+      { code: `BAI03`, domain: `BAI`, type: `إدارة`, en: `Managed Solutions Identification and Build`, ar: `إدارة تحديد وبناء الحلول` },
+      { code: `BAI04`, domain: `BAI`, type: `إدارة`, en: `Managed Availability and Capacity`, ar: `إدارة التوافر والقدرة` },
+      { code: `BAI05`, domain: `BAI`, type: `إدارة`, en: `Managed Organizational Change`, ar: `إدارة التغيير التنظيمي` },
+      { code: `BAI06`, domain: `BAI`, type: `إدارة`, en: `Managed IT Changes`, ar: `إدارة التغييرات التقنية` },
+      { code: `BAI07`, domain: `BAI`, type: `إدارة`, en: `Managed IT Change Acceptance and Transitioning`, ar: `إدارة قبول وانتقال التغييرات` },
+      { code: `BAI08`, domain: `BAI`, type: `إدارة`, en: `Managed Knowledge`, ar: `إدارة المعرفة` },
+      { code: `BAI09`, domain: `BAI`, type: `إدارة`, en: `Managed Assets`, ar: `إدارة الأصول` },
+      { code: `BAI10`, domain: `BAI`, type: `إدارة`, en: `Managed Configuration`, ar: `إدارة التكوين` },
+      { code: `BAI11`, domain: `BAI`, type: `إدارة`, en: `Managed Projects`, ar: `إدارة المشاريع` },
+
+      // DSS (6 - Management)
+      { code: `DSS01`, domain: `DSS`, type: `إدارة`, en: `Managed Operations`, ar: `إدارة العمليات` },
+      { code: `DSS02`, domain: `DSS`, type: `إدارة`, en: `Managed Service Requests and Incidents`, ar: `إدارة طلبات الخدمة والحوادث` },
+      { code: `DSS03`, domain: `DSS`, type: `إدارة`, en: `Managed Problems`, ar: `إدارة المشاكل` },
+      { code: `DSS04`, domain: `DSS`, type: `إدارة`, en: `Managed Continuity`, ar: `إدارة الاستمرارية` },
+      { code: `DSS05`, domain: `DSS`, type: `إدارة`, en: `Managed Security Services`, ar: `إدارة خدمات الأمن` },
+      { code: `DSS06`, domain: `DSS`, type: `إدارة`, en: `Managed Business Process Controls`, ar: `إدارة ضوابط عمليات الأعمال` },
+
+      // MEA (4 - Management)
+      { code: `MEA01`, domain: `MEA`, type: `إدارة`, en: `Managed Performance and Conformance Monitoring`, ar: `إدارة مراقبة الأداء والامتثال` },
+      { code: `MEA02`, domain: `MEA`, type: `إدارة`, en: `Managed System of Internal Control`, ar: `إدارة نظام الرقابة الداخلية` },
+      { code: `MEA03`, domain: `MEA`, type: `إدارة`, en: `Managed Compliance with External Requirements`, ar: `إدارة الامتثال للمتطلبات الخارجية` },
+      { code: `MEA04`, domain: `MEA`, type: `إدارة`, en: `Managed Assurance`, ar: `إدارة الضمان` }
+    ];
+
+    const ITIL_PRACTICES = [
+      // General Management (14)
+      { cat: `General`, catAr: `الإدارة العامة`, focus: `تركز على كيفية إدارة المؤسسة ككل`, en: `Architecture Management`, ar: `إدارة الهيكلية` },
+      { cat: `General`, catAr: `الإدارة العامة`, focus: `تركز على كيفية إدارة المؤسسة ككل`, en: `Continual Improvement`, ar: `التحسين المستمر` },
+      { cat: `General`, catAr: `الإدارة العامة`, focus: `تركز على كيفية إدارة المؤسسة ككل`, en: `Information Security Management`, ar: `إدارة أمن المعلومات` },
+      { cat: `General`, catAr: `الإدارة العامة`, focus: `تركز على كيفية إدارة المؤسسة ككل`, en: `Knowledge Management`, ar: `إدارة المعرفة` },
+      { cat: `General`, catAr: `الإدارة العامة`, focus: `تركز على كيفية إدارة المؤسسة ككل`, en: `Measurement and Reporting`, ar: `القياس وإعداد التقارير` },
+      { cat: `General`, catAr: `الإدارة العامة`, focus: `تركز على كيفية إدارة المؤسسة ككل`, en: `Organizational Change Management`, ar: `إدارة التغيير التنظيمي` },
+      { cat: `General`, catAr: `الإدارة العامة`, focus: `تركز على كيفية إدارة المؤسسة ككل`, en: `Portfolio Management`, ar: `إدارة المحفظة` },
+      { cat: `General`, catAr: `الإدارة العامة`, focus: `تركز على كيفية إدارة المؤسسة ككل`, en: `Project Management`, ar: `إدارة المشاريع` },
+      { cat: `General`, catAr: `الإدارة العامة`, focus: `تركز على كيفية إدارة المؤسسة ككل`, en: `Relationship Management`, ar: `إدارة العلاقات` },
+      { cat: `General`, catAr: `الإدارة العامة`, focus: `تركز على كيفية إدارة المؤسسة ككل`, en: `Risk Management`, ar: `إدارة المخاطر` },
+      { cat: `General`, catAr: `الإدارة العامة`, focus: `تركز على كيفية إدارة المؤسسة ككل`, en: `Service Financial Management`, ar: `الإدارة المالية للخدمات` },
+      { cat: `General`, catAr: `الإدارة العامة`, focus: `تركز على كيفية إدارة المؤسسة ككل`, en: `Strategy Management`, ar: `إدارة الاستراتيجية` },
+      { cat: `General`, catAr: `الإدارة العامة`, focus: `تركز على كيفية إدارة المؤسسة ككل`, en: `Supplier Management`, ar: `إدارة الموردين` },
+      { cat: `General`, catAr: `الإدارة العامة`, focus: `تركز على كيفية إدارة المؤسسة ككل`, en: `Workforce and Talent Management`, ar: `إدارة القوى العاملة والمواهب` },
+
+      // Service Management (17)
+      { cat: `Service`, catAr: `إدارة الخدمات`, focus: `تركز على تقديم الخدمات للعملاء وإدارة دورة حياتها`, en: `Availability Management`, ar: `إدارة التوافر` },
+      { cat: `Service`, catAr: `إدارة الخدمات`, focus: `تركز على تقديم الخدمات للعملاء وإدارة دورة حياتها`, en: `Business Analysis`, ar: `تحليل الأعمال` },
+      { cat: `Service`, catAr: `إدارة الخدمات`, focus: `تركز على تقديم الخدمات للعملاء وإدارة دورة حياتها`, en: `Capacity and Performance Management`, ar: `إدارة القدرة والأداء` },
+      { cat: `Service`, catAr: `إدارة الخدمات`, focus: `تركز على تقديم الخدمات للعملاء وإدارة دورة حياتها`, en: `Change Control`, ar: `ضبط التغيير` },
+      { cat: `Service`, catAr: `إدارة الخدمات`, focus: `تركز على تقديم الخدمات للعملاء وإدارة دورة حياتها`, en: `Incident Management`, ar: `إدارة الحوادث` },
+      { cat: `Service`, catAr: `إدارة الخدمات`, focus: `تركز على تقديم الخدمات للعملاء وإدارة دورة حياتها`, en: `IT Asset Management`, ar: `إدارة أصول تقنية المعلومات` },
+      { cat: `Service`, catAr: `إدارة الخدمات`, focus: `تركز على تقديم الخدمات للعملاء وإدارة دورة حياتها`, en: `Monitoring and Event Management`, ar: `المراقبة وإدارة الأحداث` },
+      { cat: `Service`, catAr: `إدارة الخدمات`, focus: `تركز على تقديم الخدمات للعملاء وإدارة دورة حياتها`, en: `Problem Management`, ar: `إدارة المشاكل` },
+      { cat: `Service`, catAr: `إدارة الخدمات`, focus: `تركز على تقديم الخدمات للعملاء وإدارة دورة حياتها`, en: `Release Management`, ar: `إدارة الإصدارات` },
+      { cat: `Service`, catAr: `إدارة الخدمات`, focus: `تركز على تقديم الخدمات للعملاء وإدارة دورة حياتها`, en: `Service Catalogue Management`, ar: `إدارة كتالوج الخدمات` },
+      { cat: `Service`, catAr: `إدارة الخدمات`, focus: `تركز على تقديم الخدمات للعملاء وإدارة دورة حياتها`, en: `Service Configuration Management`, ar: `إدارة تكوين الخدمات` },
+      { cat: `Service`, catAr: `إدارة الخدمات`, focus: `تركز على تقديم الخدمات للعملاء وإدارة دورة حياتها`, en: `Service Continuity Management`, ar: `إدارة استمرارية الخدمة` },
+      { cat: `Service`, catAr: `إدارة الخدمات`, focus: `تركز على تقديم الخدمات للعملاء وإدارة دورة حياتها`, en: `Service Design`, ar: `تصميم الخدمة` },
+      { cat: `Service`, catAr: `إدارة الخدمات`, focus: `تركز على تقديم الخدمات للعملاء وإدارة دورة حياتها`, en: `Service Desk`, ar: `مكتب خدمة تقنية المعلومات` },
+      { cat: `Service`, catAr: `إدارة الخدمات`, focus: `تركز على تقديم الخدمات للعملاء وإدارة دورة حياتها`, en: `Service Level Management`, ar: `إدارة مستوى الخدمة` },
+      { cat: `Service`, catAr: `إدارة الخدمات`, focus: `تركز على تقديم الخدمات للعملاء وإدارة دورة حياتها`, en: `Service Request Management`, ar: `إدارة طلبات الخدمة` },
+      { cat: `Service`, catAr: `إدارة الخدمات`, focus: `تركز على تقديم الخدمات للعملاء وإدارة دورة حياتها`, en: `Service Validation and Testing`, ar: `التحقق من الخدمة واختبارها` },
+
+      // Technical Management (3)
+      { cat: `Technical`, catAr: `الإدارة التقنية`, focus: `تركز على الجانب التقني والهندسي لبناء الخدمات`, en: `Deployment Management`, ar: `إدارة النشر` },
+      { cat: `Technical`, catAr: `الإدارة التقنية`, focus: `تركز على الجانب التقني والهندسي لبناء الخدمات`, en: `Infrastructure and Platform Management`, ar: `إدارة البنية التحتية والمنصات` },
+      { cat: `Technical`, catAr: `الإدارة التقنية`, focus: `تركز على الجانب التقني والهندسي لبناء الخدمات`, en: `Software Development and Management`, ar: `تطوير وإدارة البرمجيات` }
+    ];
+
+    const ARCH_LAYERS = {
+      iso: {
+        badge: `المستوى الاستراتيجي الأعلى`,
+        title: `معيار ISO/IEC 38500 — توجيه القيادات العليا`,
+        who: `مجلس الإدارة واللجان التنفيذية العليا`,
+        role: `يرسم المبادئ الحاكمة لاستخدام التكنولوجيا على مستوى المؤسسة، ويحدد شهية المخاطر، ويضمن المساءلة دون الغرق في التعقيد الفني.`,
+        exchange: `يُصدر توجيهات السياسة العامة ومعايير القيمة إلى طبقة COBIT 2019، ويتسلم منها تقارير الأداء والامتثال والمنافع المحققة.`
+      },
+      cobit: {
+        badge: `الجسر المؤسسي الشامل`,
+        title: `إطار COBIT 2019 — شمولية الحوكمة والإدارة`,
+        who: `الإدارة التنفيذية لتقنية المعلومات، مكاتب الحوكمة والمخاطر والامتثال، والتدقيق`,
+        role: `يترجم التوجيهات العليا إلى 40 هدفاً منظماً للحوكمة والإدارة تغطي التخطيط، البناء، التسليم، والرقابة الداخلية والخارجية.`,
+        exchange: `يستقبل التوجيه من ISO 38500، ويضع ضوابط ومستهدفات واضحة لفرق التشغيل التي تطبق ممارسات ITIL 4، ثم يجمع قياسات الأداء لرفعها للإدارة العليا.`
+      },
+      itil: {
+        badge: `المستوى التشغيلي والخدمي`,
+        title: `إطار ITIL 4 — كفاءة الخدمات التشغيلية`,
+        who: `مدراء الخدمات، مكتب الخدمة، فرق البنية التحتية، ومهندسو النشر والتطوير`,
+        role: `يدير دورة حياة الخدمة اليومية عبر 34 ممارسة إدارية تضمن استقرار الأنظمة، سرعة الاستجابة للحوادث، وضبط التغييرات، والتحسين المستمر.`,
+        exchange: `يلتزم باتفاقيات المستوى وضوابط التغيير والأمن المحددة في COBIT 2019، ويغذي تقارير القياس ومؤشرات التوافر والأعطال صعوداً إلى طبقة المراقبة.`
+      }
+    };
+
+    const ISO_CYCLE = {
+      evaluate: {
+        title: `التقييم (Evaluate) — استشراف القيمة والمخاطر`,
+        body: `تفحص الهيئة الحاكمة الوضع الحالي والمستقبلي لاستخدام تكنولوجيا المعلومات، بما في ذلك الاستراتيجيات والمقترحات الاستثمارية ومشاريع التحول، في ضوء الضغوط التنافسية والمتطلبات التنظيمية والاحتياجات المتغيرة لأصحاب المصلحة.`,
+        outputs: `قرارات الجدوى الاستراتيجية، وتقييم التوازن بين العائد والمخاطر، وتحديد الفجوات التي تستدعي تعديل المسار.`
+      },
+      direct: {
+        title: `التوجيه (Direct) — إقرار السياسات والمسؤوليات`,
+        body: `تُصدر القيادة العليا التوجيهات الملزمة لإعداد وتنفيذ الاستراتيجيات والسياسات التقنية، وتحدد مستويات المخاطر المقبولة، وتُوزّع المسؤوليات والصلاحيات بوضوح لضمان دعم المبادرات لأهداف الأعمال.`,
+        outputs: `سياسات الحوكمة المعتمدة، وإقرار الميزانيات والمحافظ الاستثمارية، وتحديد معايير السلوك المؤسسي والامتثال.`
+      },
+      monitor: {
+        title: `المراقبة (Monitor) — التحقق من الأداء والتطابق`,
+        body: `تتابع الهيئة الحاكمة عبر نظم قياس مستقلة وشفافة مدى التزام الإدارة التنفيذية بالتوجيهات الصادرة، ومدى تحقق المنافع الموعودة، والتزام الأنظمة بالتشريعات واللوائح المعمول بها.`,
+        outputs: `مراجعات الأداء الدورية، وتقارير التدقيق والضمان، وإجراءات التصحيح عند انحراف التنفيذ عن المسار الاستراتيجي.`
+      }
+    };
+
+    const ISO_PRINCIPLES = [
+      {
+        num: `01`,
+        ar: `المسؤولية`,
+        en: `Responsibility`,
+        desc: `فهم وقبول المسؤوليات المتعلقة بتوفير وتلقي خدمات تقنية المعلومات بوضوح داخل المؤسسة.`,
+        question: `هل يمتلك كل من يتحمل مسؤولية قرار تقني الصلاحية والموارد اللازمة لتنفيذه والمحاسبة عليه؟`
+      },
+      {
+        num: `02`,
+        ar: `الاستراتيجية`,
+        en: `Strategy`,
+        desc: `مراعاة القدرات الحالية والمستقبلية للتقنية عند صياغة خطط العمل، وضمان دعم التقنية لاستراتيجية المؤسسة.`,
+        question: `هل تعكس خطط الاستثمار التقني الأولويات الاستراتيجية للمؤسسة وتدعم نموها المستقبلي؟`
+      },
+      {
+        num: `03`,
+        ar: `الاستحواذ`,
+        en: `Acquisition`,
+        desc: `اتخاذ قرارات الشراء والاستثمار التقني بناءً على تحليل متوازن للمنافع والتكاليف والمخاطر على المدى القصير والطويل.`,
+        question: `هل تخضع كل مشتريات ومشاريع التقنية لدراسات جدوى شفافة وبدائل مدروسة قبل الاعتماد؟`
+      },
+      {
+        num: `04`,
+        ar: `الأداء`,
+        en: `Performance`,
+        desc: `التأكد من أن تقنية المعلومات ملائمة للغرض ومستعدة لتلبية متطلبات الأعمال الحالية والمستقبلية بجودة وموثوقية.`,
+        question: `هل توفر الأنظمة الحالية مستويات التوافر والأمان والسرعة التي تتطلبها عمليات الأعمال الحرجة؟`
+      },
+      {
+        num: `05`,
+        ar: `التطابق والامتثال`,
+        en: `Conformance`,
+        desc: `التزام استخدام التكنولوجيا بكافة القوانين واللوائح التنظيمية والسياسات الداخلية والأخلاقيات المهنية.`,
+        question: `هل لدينا آليات تحقق مستمرة تضمن عدم مخالفة الأنظمة التقنية للأنظمة والتشريعات السارية؟`
+      },
+      {
+        num: `06`,
+        ar: `السلوك البشري`,
+        en: `Human Behavior`,
+        desc: `احترام الجوانب البشرية والثقافية واحتياجات جميع المستخدمين وأصحاب المصلحة عند تصميم السياسات والأنظمة.`,
+        question: `هل تراعي السياسات التقنية تجربة المستخدمين، ومهارات الكوادر، وحماية خصوصية الأفراد؟`
+      }
+    ];
+
+    const ROADMAP_PHASES = {
+      1: {
+        num: `المرحلة 01`,
+        title: `تقييم الوضع الحالي وتحديد النطاق`,
+        goal: `تكوين صورة موضوعية ودقيقة عن واقع الحوكمة والعمليات التقنية الحالية قبل اقتراح أي تغيير.`,
+        activities: [
+          `إجراء تحليل الفجوات (Gap Analysis) ومقارنة الممارسات الحالية بمتطلبات العمل.`,
+          `تقييم مستوى النضج في التخطيط، وإدارة المخاطر، والخدمات التشغيلية.`,
+          `حصر المشكلات المزمنة (مثل الانقطاعات المتكررة، أو تجاوز ميزانيات المشاريع، أو ثغرات الامتثال).`
+        ],
+        deliverables: `تقرير تشخيص الوضع الحالي، وخريطة المخاطر ونقاط الألم، ونطاق التطبيق المبدئي.`,
+        owner: `فريق تقييم الحوكمة + مدراء تقنية المعلومات + التدقيق الداخلي`
+      },
+      2: {
+        num: `المرحلة 02`,
+        title: `تحديد الرؤية والأهداف ومواءمة أصحاب المصلحة`,
+        goal: `تحويل نتائج التقييم إلى رؤية واضحة تحظى بدعم القيادة العليا وأصحاب المصلحة الرئيسيين.`,
+        activities: [
+          `اختيار الإطار أو المزيج الهجين المناسب (ISO 38500 / COBIT 2019 / ITIL 4) وفق أولويات المرحلة.`,
+          `تحديد أهداف قابلة للقياس ومؤشرات نجاح واضحة مرتبطة بنتائج الأعمال.`,
+          `تأسيس اللجنة التوجيهية العليا وإقرار ميثاق المبادرة.`
+        ],
+        deliverables: `ميثاق حوكمة تكنولوجيا المعلومات، ووثيقة الرؤية والأهداف المعتمدة من القيادة.`,
+        owner: `مجلس الإدارة / الرعاية التنفيذية + مدير تقنية المعلومات`
+      },
+      3: {
+        num: `المرحلة 03`,
+        title: `تصميم الإطار وتكييف الضوابط والعمليات`,
+        goal: `ترجمة الأطر النظرية إلى سياسات وإجراءات وأدوار عملية تناسب حجم المؤسسة دون تعقيد مفرط.`,
+        activities: [
+          `انتقاء الأهداف والممارسات ذات الأولوية القصوى وتكييفها مع بيئة العمل.`,
+          `تحديد مصفوفة الأدوار والمسؤوليات (RACI) للفصل الواضح بين الحوكمة والتنفيذ.`,
+          `صياغة السياسات والمعايير ومؤشرات الأداء والمخاطر (KPIs / KRIs).`
+        ],
+        deliverables: `دليل السياسات والعمليات المكيّفة، ومصفوفة المسؤوليات، وحزمة الضوابط المعتمدة.`,
+        owner: `مكتب الحوكمة والمخاطر والامتثال + ملاك العمليات التقنية`
+      },
+      4: {
+        num: `المرحلة 04`,
+        title: `التنفيذ المرحلي وإطلاق المبادرات`,
+        goal: `تطبيق الإطار عملياً على أرض الواقع عبر موجات متدرجة تحقق نتائج سريعة وملموسة.`,
+        activities: [
+          `البدء بمبادرات تجريبية سريعة الأثر (Quick Wins) مثل ضبط التغيير وإدارة الحوادث أو حوكمة المحفظة.`,
+          `تنفيذ برامج تدريب وتوعية مستهدفة للفرق التقنية وقيادات الأعمال.`,
+          `تفعيل أدوات الأتمتة والتتبع الداعمة للعمليات الجديدة (مثل أنظمة إدارة الخدمات).`
+        ],
+        deliverables: `عمليات مُفعّلة ميدانياً، وفرق مدربة، وتقارير تقدم مرحلية للجنة التوجيهية.`,
+        owner: `فرق التشغيل وتقديم الخدمات + مكتب إدارة المشاريع والتغيير`
+      },
+      5: {
+        num: `المرحلة 05`,
+        title: `القياس والمراقبة المستمرة للأداء والامتثال`,
+        goal: `التأكد من التزام الفرق بالعمليات الجديدة ورصد أي انحرافات مبكراً عبر بيانات موثوقة.`,
+        activities: [
+          `جمع قراءات مؤشرات الأداء التشغيلية ومؤشرات المخاطر دورياً عبر لوحات متابعة موحدة.`,
+          `إجراء مراجعات امتثال دورية وتقييم فاعلية الضوابط الداخلية (<bdi dir="ltr">MEA01, MEA02</bdi>).`,
+          `عقد اجتماعات مراجعة تنفيذية لاتخاذ قرارات تصحيحية مبنية على الأدلة.`
+        ],
+        deliverables: `تقارير الأداء والمخاطر الدورية، ونتائج اختبارات الضوابط والامتثال.`,
+        owner: `مراقبة الأداء والجودة + إدارة المخاطر والتدقيق`
+      },
+      6: {
+        num: `المرحلة 06`,
+        title: `مراجعة النتائج والتحسين المستمر`,
+        goal: `التحقق من أن الحوكمة حققت الأهداف والمنافع المرجوة، وإغلاق حلقة التطوير لمواكبة المستجدات.`,
+        activities: [
+          `مقارنة النتائج الفعلية بخط الأساس الأولي لقياس العائد وتحسن الكفاءة وخفض المخاطر.`,
+          `تقييم رضا أصحاب المصلحة والمستفيدين من الخدمات التقنية.`,
+          `تحديث الإطار والانتقال لموجة النضج التالية لتغطية أهداف وممارسات إضافية.`
+        ],
+        deliverables: `تقرير تحقق المنافع والنتائج النهائية، وخطة التحسين المستمر للدورة القادمة.`,
+        owner: `الهيئة الحاكمة والقيادة التنفيذية + جميع ملاك الحوكمة`
+      }
+    };
+
+    // =========================================================================
+    // 2. INTERACTIVE STATE & HANDLERS (Hoisted function declarations)
+    // =========================================================================
+    let cobitDomainFilter = 'ALL';
+    let cobitSearchQuery = '';
+    let itilCatFilter = 'ALL';
+    let itilSearchQuery = '';
+    let selectedIsoPrinciple = 0;
+    let frameworksChartInstance = null;
+    let currentChartMode = 'both';
+
+    function selectArchLayer(layerKey) {
+      const keys = ['iso', 'cobit', 'itil'];
+      for (let i = 0; i < keys.length; i++) {
+        const k = keys[i];
+        const btn = document.getElementById('arch-btn-' + k);
+        if (btn) {
+          const active = (k === layerKey);
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-selected', active ? 'true' : 'false');
+        }
+      }
+      const panel = document.getElementById('arch-detail-panel');
+      const data = ARCH_LAYERS[layerKey];
+      if (!panel || !data) return;
+      panel.innerHTML =
+        '<span class="stamp-tag">' + data.badge + '</span>' +
+        '<h3>' + data.title + '</h3>' +
+        '<p><strong>الجهة المسؤولة:</strong> ' + data.who + '</p>' +
+        '<p><strong>الدور الجوهري:</strong> ' + data.role + '</p>' +
+        '<p><strong>آلية التبادل والتكامل:</strong> ' + data.exchange + '</p>';
+    }
+
+    function selectIsoCycle(stepKey) {
+      const keys = ['evaluate', 'direct', 'monitor'];
+      for (let i = 0; i < keys.length; i++) {
+        const k = keys[i];
+        const btn = document.getElementById('iso-cycle-' + k);
+        if (btn) {
+          const active = (k === stepKey);
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-selected', active ? 'true' : 'false');
+        }
+      }
+      const panel = document.getElementById('iso-cycle-detail');
+      const info = ISO_CYCLE[stepKey];
+      if (!panel || !info) return;
+      panel.innerHTML =
+        '<h3>' + info.title + '</h3>' +
+        '<p>' + info.body + '</p>' +
+        '<p><strong>المخرجات المتوقعة للهيئة الحاكمة:</strong> ' + info.outputs + '</p>';
+    }
+
+    function renderIsoPrinciples() {
+      const grid = document.getElementById('iso-principles-grid');
+      if (!grid) return;
+      let html = '';
+      for (let i = 0; i < ISO_PRINCIPLES.length; i++) {
+        const p = ISO_PRINCIPLES[i];
+        const activeClass = (i === selectedIsoPrinciple) ? ' is-active' : '';
+        html +=
+          '<button type="button" class="principle-card' + activeClass + '" onclick="selectIsoPrinciple(' + i + ')">' +
+            '<div class="obj-card-top">' +
+              '<span class="obj-code">' + p.num + '</span>' +
+              '<span class="obj-en">' + p.en + '</span>' +
+            '</div>' +
+            '<span class="obj-ar">' + p.ar + '</span>' +
+          '</button>';
+      }
+      grid.innerHTML = html;
+      updateIsoPrincipleDetail();
+    }
+
+    function selectIsoPrinciple(index) {
+      selectedIsoPrinciple = index;
+      renderIsoPrinciples();
+    }
+
+    function updateIsoPrincipleDetail() {
+      const panel = document.getElementById('iso-principle-detail');
+      const p = ISO_PRINCIPLES[selectedIsoPrinciple];
+      if (!panel || !p) return;
+      panel.innerHTML =
+        '<span class="stamp-tag">المبدأ ' + p.num + ' · <bdi dir="ltr">' + p.en + '</bdi></span>' +
+        '<h3>' + p.ar + '</h3>' +
+        '<p>' + p.desc + '</p>' +
+        '<p style="border-top: var(--hairline); padding-top: var(--space-sm);"><strong>السؤال القيادي في مجلس الإدارة:</strong> ' + p.question + '</p>';
+    }
+
+    function filterCobit(domain) {
+      cobitDomainFilter = domain;
+      const domains = ['ALL', 'EDM', 'APO', 'BAI', 'DSS', 'MEA'];
+      for (let i = 0; i < domains.length; i++) {
+        const d = domains[i];
+        const btn = document.getElementById('cobit-filter-' + d);
+        if (btn) btn.classList.toggle('is-active', d === domain);
+      }
+      renderCobitGrid();
+    }
+
+    function searchCobit(val) {
+      cobitSearchQuery = (val || '').trim().toLowerCase();
+      renderCobitGrid();
+    }
+
+    function resetCobitFilters() {
+      cobitDomainFilter = 'ALL';
+      cobitSearchQuery = '';
+      const input = document.getElementById('cobit-search');
+      if (input) input.value = '';
+      filterCobit('ALL');
+    }
+
+    function renderCobitGrid() {
+      const grid = document.getElementById('cobit-grid');
+      const countEl = document.getElementById('cobit-count-label');
+      if (!grid) return;
+
+      const filtered = [];
+      for (let i = 0; i < COBIT_OBJECTIVES.length; i++) {
+        const item = COBIT_OBJECTIVES[i];
+        const domainMatch = (cobitDomainFilter === 'ALL' || item.domain === cobitDomainFilter);
+        const q = cobitSearchQuery;
+        const textMatch = !q ||
+          item.code.toLowerCase().indexOf(q) !== -1 ||
+          item.en.toLowerCase().indexOf(q) !== -1 ||
+          item.ar.toLowerCase().indexOf(q) !== -1;
+        if (domainMatch && textMatch) {
+          filtered.push(item);
+        }
+      }
+
+      if (countEl) {
+        countEl.textContent = 'يعرض ' + filtered.length + ' هدفاً من أصل 40 هدفاً في COBIT 2019';
+      }
+
+      if (filtered.length === 0) {
+        grid.innerHTML =
+          '<div class="empty-state" style="grid-column: 1 / -1;">' +
+            '<strong>لا توجد أهداف مطابقة لبحثك</strong>' +
+            '<p style="color: var(--on-surface-variant);">لم يُعثر على أهداف تطابق عبارة البحث في المجال المحدد.</p>' +
+            '<button type="button" class="btn btn-secondary" onclick="resetCobitFilters()">إعادة ضبط البحث وعرض الأهداف الأربعين</button>' +
+          '</div>';
+        return;
+      }
+
+      let html = '';
+      for (let i = 0; i < filtered.length; i++) {
+        const obj = filtered[i];
+        const isGov = (obj.domain === 'EDM');
+        const cardClass = isGov ? 'obj-card obj-card--gov' : 'obj-card';
+        const tagClass = isGov ? 'stamp-tag stamp-tag--gov' : 'stamp-tag stamp-tag--mgmt';
+        html +=
+          '<article class="' + cardClass + '">' +
+            '<div class="obj-card-top">' +
+              '<span class="obj-code">' + obj.code + '</span>' +
+              '<span class="' + tagClass + '">' + obj.type + ' · <bdi dir="ltr">' + obj.domain + '</bdi></span>' +
+            '</div>' +
+            '<div class="obj-ar">' + obj.ar + '</div>' +
+            '<div class="obj-en">' + obj.en + '</div>' +
+          '</article>';
+      }
+      grid.innerHTML = html;
+    }
+
+    function filterItil(cat) {
+      itilCatFilter = cat;
+      const cats = ['ALL', 'General', 'Service', 'Technical'];
+      for (let i = 0; i < cats.length; i++) {
+        const c = cats[i];
+        const btn = document.getElementById('itil-filter-' + c);
+        if (btn) btn.classList.toggle('is-active', c === cat);
+      }
+      renderItilGrid();
+    }
+
+    function searchItil(val) {
+      itilSearchQuery = (val || '').trim().toLowerCase();
+      renderItilGrid();
+    }
+
+    function resetItilFilters() {
+      itilCatFilter = 'ALL';
+      itilSearchQuery = '';
+      const input = document.getElementById('itil-search');
+      if (input) input.value = '';
+      filterItil('ALL');
+    }
+
+    function renderItilGrid() {
+      const grid = document.getElementById('itil-grid');
+      const countEl = document.getElementById('itil-count-label');
+      if (!grid) return;
+
+      const filtered = [];
+      for (let i = 0; i < ITIL_PRACTICES.length; i++) {
+        const item = ITIL_PRACTICES[i];
+        const catMatch = (itilCatFilter === 'ALL' || item.cat === itilCatFilter);
+        const q = itilSearchQuery;
+        const textMatch = !q ||
+          item.en.toLowerCase().indexOf(q) !== -1 ||
+          item.ar.toLowerCase().indexOf(q) !== -1 ||
+          item.catAr.toLowerCase().indexOf(q) !== -1;
+        if (catMatch && textMatch) {
+          filtered.push(item);
+        }
+      }
+
+      if (countEl) {
+        countEl.textContent = 'يعرض ' + filtered.length + ' ممارسة إدارية من أصل 34 ممارسة في ITIL 4';
+      }
+
+      if (filtered.length === 0) {
+        grid.innerHTML =
+          '<div class="empty-state" style="grid-column: 1 / -1;">' +
+            '<strong>لا توجد ممارسات مطابقة</strong>' +
+            '<p style="color: var(--on-surface-variant);">جرّب البحث بمصطلح آخر أو أعد ضبط الفئة المحددة.</p>' +
+            '<button type="button" class="btn btn-secondary" onclick="resetItilFilters()">إعادة ضبط البحث وعرض الـ 34 ممارسة</button>' +
+          '</div>';
+        return;
+      }
+
+      let html = '';
+      for (let i = 0; i < filtered.length; i++) {
+        const p = filtered[i];
+        const tagClass = p.cat === 'Service' ? 'stamp-tag stamp-tag--mgmt' : (p.cat === 'General' ? 'stamp-tag stamp-tag--gov' : 'stamp-tag');
+        html +=
+          '<article class="obj-card">' +
+            '<div class="obj-card-top">' +
+              '<span class="obj-code">#' + (i + 1) + '</span>' +
+              '<span class="' + tagClass + '">' + p.catAr + '</span>' +
+            '</div>' +
+            '<div class="obj-ar">' + p.ar + '</div>' +
+            '<div class="obj-en">' + p.en + '</div>' +
+          '</article>';
+      }
+      grid.innerHTML = html;
+    }
+
+    function updateAdvisor() {
+      const priorityEl = document.getElementById('adv-priority');
+      const sizeEl = document.getElementById('adv-size');
+      const maturityEl = document.getElementById('adv-maturity');
+      const outEl = document.getElementById('advisor-output');
+      if (!priorityEl || !sizeEl || !maturityEl || !outEl) return;
+
+      const priority = priorityEl.value;
+      const size = sizeEl.value;
+      const maturity = maturityEl.value;
+
+      let primaryFramework = '';
+      let supportingFramework = '';
+      let rationale = '';
+      let starterItems = [];
+
+      if (priority === 'operations') {
+        primaryFramework = 'ITIL 4 (التركيز التشغيلي للخدمات)';
+        supportingFramework = size === 'enterprise' ? 'COBIT 2019 (مجال DSS وBAI للضوابط)' : 'مبادئ الأداء والمسؤولية من ISO/IEC 38500';
+        rationale = 'بما أن الأولوية المباشرة هي معالجة الأعطال ورفع كفاءة الخدمة، يمنحك ITIL 4 أثراً تشغيلياً سريعاً عبر ممارسات خدمة ملموسة دون تعقيد حوكمة مفرط.';
+        starterItems = [
+          'مكتب خدمة تقنية المعلومات (Service Desk) وإدارة الحوادث (Incident Management)',
+          'إدارة طلبات الخدمة (Service Request Management) وضبط التغيير (Change Control)',
+          'إدارة المشاكل (Problem Management) وإدارة مستوى الخدمة (Service Level Management)'
+        ];
+      } else if (priority === 'control') {
+        primaryFramework = 'COBIT 2019 (الحوكمة والرقابة المؤسسية الشاملة)';
+        supportingFramework = 'ISO/IEC 38500 للتوجيه القيادي + ممارسات الأمن والتغيير من ITIL 4';
+        rationale = 'يتفوق COBIT 2019 في بناء منظومة رقابة داخلية وخارجية واضحة وتوزيع المسؤوليات عبر المجالات الخمسة، وهو الأنسب للمتطلبات التنظيمية والتدقيق.';
+        starterItems = [
+          'EDM01 (إطار الحوكمة) وEDM03 (تحسين المخاطر)',
+          'APO12 (إدارة المخاطر) وAPO13 (إدارة الأمن) وAPO14 (إدارة البيانات)',
+          'MEA01 (مراقبة الأداء والامتثال) وMEA02 (نظام الرقابة الداخلية) وMEA03 (الامتثال الخارجي)'
+        ];
+      } else if (priority === 'board') {
+        primaryFramework = 'ISO/IEC 38500 (بوصلة مجلس الإدارة والقيادات العليا)';
+        supportingFramework = 'COBIT 2019 (أهداف EDM01–EDM05 وAPO02/APO05) لترجمة التوجيهات';
+        rationale = 'يوفر ISO/IEC 38500 لغة تنفيذية واضحة ومباشرة لمجلس الإدارة لتقييم الاستثمارات التقنية وتوجيهها ومراقبتها عبر المبادئ الستة دون الخوض في تفاصيل تشغيلية.';
+        starterItems = [
+          'تفعيل دورة التقييم – التوجيه – المراقبة (Evaluate–Direct–Monitor) في اجتماعات القيادة',
+          'إقرار سياسات المسؤولية والاستراتيجية والاستحواذ (المبادئ 01 إلى 03)',
+          'ربط قرارات المجلس بأهداف EDM02 (تحقيق المنافع) وAPO05 (إدارة المحفظة)'
+        ];
+      } else {
+        primaryFramework = 'النموذج الهجين المتكامل (ISO/IEC 38500 + COBIT 2019 + ITIL 4)';
+        supportingFramework = 'تكامل طبقي يربط التوجيه القيادي بالرقابة الشاملة وكفاءة الخدمة';
+        rationale = size === 'enterprise'
+          ? 'في المؤسسات الكبرى والقطاعات المنظمة، لا يكفي إطار واحد؛ بل تُوجّه القيادة عبر ISO 38500، وتُدار الضوابط والمواءمة عبر COBIT 2019، وتُنفذ الخدمات يومياً عبر ITIL 4.'
+          : 'يمكن تبني مزيج خفيف يجمع مبادئ ISO 38500 للقيادة، مع حزمة منتقاة من COBIT وITIL لتجنب تشتت الموارد.';
+        starterItems = [
+          'القيادة: دورة EDM ومبادئ ISO/IEC 38500 الستة',
+          'المواءمة والرقابة: أهداف COBIT ذات الأولوية (EDM01, APO02, APO12, APO13, BAI06, MEA01)',
+          'التشغيل: ممارسات ITIL 4 الأساسية (Service Desk, Incident, Change Control, Continual Improvement)'
+        ];
+      }
+
+      const pacingNote = maturity === 'initial'
+        ? 'نظراً لأن مستوى النضج تأسيسي، نوصي بالبدء بـ 3 إلى 4 أولويات محددة فقط خلال أول 90 يوماً لتجنب صدمة التغيير.'
+        : (maturity === 'developing'
+          ? 'بما أن العمليات قائمة جزئياً، ركّز على توحيد المعايير وربط المؤشرات عبر الإدارات لمنع الجزر المنعزلة.'
+          : 'مع نضج العمليات الحالية، ركّز على الأتمتة، وتعظيم القيمة من المحفظة، والتحسين المستمر وقياس العائد.');
+
+      let listHtml = '';
+      for (let i = 0; i < starterItems.length; i++) {
+        listHtml += '<li>' + starterItems[i] + '</li>';
+      }
+
+      outEl.innerHTML =
+        '<span class="stamp-tag stamp-tag--gov">التوصية المخصصة لمؤسستك</span>' +
+        '<h3 style="font-family: var(--font-headline); font-weight: 700; font-size: 1.4rem; color: var(--primary);">' + primaryFramework + '</h3>' +
+        '<p><strong>الإطار الداعم للتكامل:</strong> ' + supportingFramework + '</p>' +
+        '<p>' + rationale + '</p>' +
+        '<div style="border-top: var(--hairline); padding-top: var(--space-sm);">' +
+          '<strong>نقطة الانطلاق المقترحة:</strong>' +
+          '<ul class="advisor-list" style="margin-top: var(--space-xs);">' + listHtml + '</ul>' +
+        '</div>' +
+        '<p style="background: var(--surface-container); padding: var(--space-sm) var(--space-md); border-right: 3px solid var(--secondary); font-size: 0.9375rem;"><strong>توصية التدرج:</strong> ' + pacingNote + '</p>';
+    }
+
+    function selectRoadmapPhase(phaseNum) {
+      for (let i = 1; i <= 6; i++) {
+        const btn = document.getElementById('rm-btn-' + i);
+        if (btn) {
+          const active = (i === phaseNum);
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-selected', active ? 'true' : 'false');
+        }
+      }
+      const panel = document.getElementById('roadmap-detail-panel');
+      const data = ROADMAP_PHASES[phaseNum];
+      if (!panel || !data) return;
+
+      let actsHtml = '';
+      for (let j = 0; j < data.activities.length; j++) {
+        actsHtml += '<li>' + data.activities[j] + '</li>';
+      }
+
+      panel.innerHTML =
+        '<div class="prose-stack">' +
+          '<span class="stamp-tag">' + data.num + '</span>' +
+          '<h3 style="margin-top: 0;">' + data.title + '</h3>' +
+          '<p><strong>الهدف الرئيسي:</strong> ' + data.goal + '</p>' +
+          '<div>' +
+            '<strong>الأنشطة التنفيذية:</strong>' +
+            '<ul class="advisor-list" style="margin-top: var(--space-xs);">' + actsHtml + '</ul>' +
+          '</div>' +
+        '</div>' +
+        '<div class="cream-band">' +
+          '<span class="stamp-tag stamp-tag--mgmt">المخرجات والمسؤولية</span>' +
+          '<p><strong>المخرجات الرئيسية:</strong> ' + data.deliverables + '</p>' +
+          '<p><strong>الأطراف المعنية:</strong> ' + data.owner + '</p>' +
+          '<div style="display: flex; gap: var(--space-sm); flex-wrap: wrap; margin-top: var(--space-xs);">' +
+            (phaseNum > 1 ? '<button type="button" class="btn btn-secondary" onclick="selectRoadmapPhase(' + (phaseNum - 1) + ')">المرحلة السابقة</button>' : '') +
+            (phaseNum < 6 ? '<button type="button" class="btn btn-primary" onclick="selectRoadmapPhase(' + (phaseNum + 1) + ')">المرحلة التالية</button>' : '') +
+          '</div>' +
+        '</div>';
+    }
+
+    // =========================================================================
+    // 3. CHART.JS INITIALIZATION (Charter Colors from :root)
+    // =========================================================================
+    function getToken(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    function setChartMode(mode) {
+      currentChartMode = mode;
+      const modes = ['both', 'cobit', 'itil'];
+      for (let i = 0; i < modes.length; i++) {
+        const m = modes[i];
+        const btn = document.getElementById('chart-mode-' + m);
+        if (btn) btn.classList.toggle('is-active', m === mode);
+      }
+      renderFrameworksChart();
+    }
+
+    function renderFrameworksChart() {
+      const canvas = document.getElementById('frameworksChart');
+      if (!canvas || !window.Chart) return;
+
+      const cNavy = getToken('--data-1');
+      const cBrass = getToken('--data-2');
+      const cGreen = getToken('--data-3');
+      const cSlate = getToken('--data-4');
+      const cContext = getToken('--data-context');
+      const cGrid = getToken('--outline-variant');
+      const cInk = getToken('--on-surface');
+      const cMuted = getToken('--on-surface-variant');
+      const fontBody = getToken('--font-body');
+
+      let labels = [];
+      let values = [];
+      let colors = [];
+      let datasetLabel = '';
+
+      if (currentChartMode === 'cobit') {
+        datasetLabel = 'عدد الأهداف في COBIT 2019 (الإجمالي: 40)';
+        labels = [
+          'EDM · التقييم والتوجيه والمراقبة (حوكمة)',
+          'APO · المواءمة والتخطيط والتنظيم',
+          'BAI · البناء والاستحواذ والتنفيذ',
+          'DSS · التسليم والخدمة والدعم',
+          'MEA · المراقبة والتقييم والقياس'
+        ];
+        values = [5, 14, 11, 6, 4];
+        colors = [cNavy, cGreen, cBrass, cSlate, cContext];
+      } else if (currentChartMode === 'itil') {
+        datasetLabel = 'عدد الممارسات في ITIL 4 (الإجمالي: 34)';
+        labels = [
+          'General Management · الإدارة العامة',
+          'Service Management · إدارة الخدمات',
+          'Technical Management · الإدارة التقنية'
+        ];
+        values = [14, 17, 3];
+        colors = [cNavy, cGreen, cBrass];
+      } else {
+        datasetLabel = 'توزيع المكونات الأساسية (COBIT 40 مقابل ITIL 34)';
+        labels = [
+          'COBIT: APO (التخطيط والتنظيم)',
+          'COBIT: BAI (البناء والتنفيذ)',
+          'COBIT: DSS (التسليم والدعم)',
+          'COBIT: EDM (الحوكمة)',
+          'COBIT: MEA (المراقبة والتقييم)',
+          'ITIL 4: إدارة الخدمات',
+          'ITIL 4: الإدارة العامة',
+          'ITIL 4: الإدارة التقنية'
+        ];
+        values = [14, 11, 6, 5, 4, 17, 14, 3];
+        colors = [cNavy, cNavy, cNavy, cBrass, cNavy, cGreen, cGreen, cGreen];
+      }
+
+      if (frameworksChartInstance) {
+        frameworksChartInstance.destroy();
+      }
+
+      frameworksChartInstance = new Chart(canvas.getContext('2d'), {
+        type: 'bar',
+        data: {
+          labels: labels,
+          datasets: [{
+            label: datasetLabel,
+            data: values,
+            backgroundColor: colors,
+            borderRadius: 2,
+            borderSkipped: false,
+            barPercentage: 0.68
+          }]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              display: true,
+              position: 'top',
+              align: 'end',
+              labels: {
+                color: cInk,
+                font: { family: fontBody, size: 12, weight: '600' },
+                boxWidth: 12
+              }
+            },
+            tooltip: {
+              rtl: true,
+              backgroundColor: cNavy,
+              titleFont: { family: fontBody, size: 13 },
+              bodyFont: { family: fontBody, size: 12 },
+              cornerRadius: 2
+            }
+          },
+          scales: {
+            x: {
+              beginAtZero: true,
+              grid: { color: cGrid, lineWidth: 1 },
+              ticks: {
+                color: cMuted,
+                stepSize: 2,
+                font: { family: fontBody, size: 12 }
+              }
+            },
+            y: {
+              grid: { display: false },
+              ticks: {
+                color: cInk,
+                font: { family: fontBody, size: 12, weight: '600' }
+              }
+            }
+          }
+        }
+      });
+    }
+
+    // =========================================================================
+    // 4. BOOTSTRAP & SCROLL REVEAL
+    // =========================================================================
+    document.addEventListener('DOMContentLoaded', function () {
+      selectArchLayer('iso');
+      selectIsoCycle('evaluate');
+      renderIsoPrinciples();
+      renderCobitGrid();
+      renderItilGrid();
+      updateAdvisor();
+      selectRoadmapPhase(1);
+      renderFrameworksChart();
+
+      if (window.lucide) {
+        window.lucide.createIcons();
+      }
+
+      if ('IntersectionObserver' in window) {
+        const sections = document.querySelectorAll('.reveal-section');
+        const observer = new IntersectionObserver(function (entries, obs) {
+          for (let i = 0; i < entries.length; i++) {
+            if (entries[i].isIntersecting) {
+              entries[i].target.classList.remove('is-pending');
+              obs.unobserve(entries[i].target);
+            }
+          }
+        }, { threshold: 0.08 });
+
+        for (let j = 0; j < sections.length; j++) {
+          const rect = sections[j].getBoundingClientRect();
+          if (rect.top > window.innerHeight * 0.95) {
+            sections[j].classList.add('is-pending');
+          }
+          observer.observe(sections[j]);
+        }
+      }
+    });
+  </script>
+<div id="itg-pdf-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="itg-pdf-title">
+  <div class="itg-pdf-modal">
+    <div class="itg-pdf-head">
+      <h3 class="itg-pdf-title" id="itg-pdf-title">معاينة ملف PDF</h3>
+      <div class="itg-pdf-actions">
+        <a class="itg-pdf-btn itg-pdf-btn-gold" id="itg-pdf-newtab" href="#" target="_blank" rel="noopener">↗ فتح في علامة تبويب جديدة</a>
+        <a class="itg-pdf-btn" id="itg-pdf-download" href="#" download>↓ تنزيل PDF</a>
+        <button type="button" class="itg-pdf-btn" id="itg-pdf-close" aria-label="إغلاق المعاينة">✕ إغلاق</button>
+      </div>
+    </div>
+    <iframe class="itg-pdf-frame" id="itg-pdf-frame" title="عارض ملف PDF"></iframe>
+    <div class="itg-pdf-foot">
+      <span>إذا لم يظهر الملف داخل الإطار على متصفح الهاتف، استخدم <a id="itg-pdf-foot-tab" href="#" target="_blank" rel="noopener">فتح في علامة تبويب جديدة</a> أو <a id="itg-pdf-foot-dl" href="#" download>تنزيل الملف</a>.</span>
+      <span dir="ltr" id="itg-pdf-fname"></span>
+    </div>
+  </div>
+</div>
+<script id="itg-pdf-modal-script">
+  (function () {
+    const backdrop = document.getElementById('itg-pdf-modal-backdrop');
+    if (!backdrop) return;
+    const frame = document.getElementById('itg-pdf-frame');
+    const titleEl = document.getElementById('itg-pdf-title');
+    const fnameEl = document.getElementById('itg-pdf-fname');
+    const newTabBtn = document.getElementById('itg-pdf-newtab');
+    const dlBtn = document.getElementById('itg-pdf-download');
+    const footTab = document.getElementById('itg-pdf-foot-tab');
+    const footDl = document.getElementById('itg-pdf-foot-dl');
+    const closeBtn = document.getElementById('itg-pdf-close');
+
+    function openPdf(href, title) {
+      let decoded = href;
+      try { decoded = decodeURIComponent(href.split('/').pop() || href); } catch (e) {}
+      titleEl.textContent = title || decoded;
+      fnameEl.textContent = decoded;
+      frame.src = href;
+      newTabBtn.href = href;
+      dlBtn.href = href;
+      footTab.href = href;
+      footDl.href = href;
+      backdrop.classList.add('is-open');
+      document.body.classList.add('itg-pdf-open');
+      closeBtn.focus();
+    }
+
+    function closePdf() {
+      backdrop.classList.remove('is-open');
+      document.body.classList.remove('itg-pdf-open');
+      frame.src = 'about:blank';
+    }
+
+    document.addEventListener('click', function (e) {
+      const link = e.target.closest('a[href]');
+      if (!link || link.hasAttribute('download')) return;
+      if (link.closest('#itg-pdf-modal-backdrop')) return;
+      const href = link.getAttribute('href') || '';
+      if (!/\.pdf($|[?#])/i.test(href)) return;
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.button === 1) return;
+      e.preventDefault();
+      openPdf(href, link.getAttribute('title') || document.title);
+    });
+
+    closeBtn.addEventListener('click', closePdf);
+    backdrop.addEventListener('click', function (e) {
+      if (e.target === backdrop) closePdf();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && backdrop.classList.contains('is-open')) closePdf();
+    });
+  })();
+</script>
+</body>
+</html>

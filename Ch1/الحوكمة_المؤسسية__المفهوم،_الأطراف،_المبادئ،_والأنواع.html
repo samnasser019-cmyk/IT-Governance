@@ -1,0 +1,2190 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="charter">
+  <title>الحوكمة المؤسسية: المفهوم، الأطراف، المبادئ، والأنواع</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="../assets/favicon-64.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Charter palette */
+      --background: #f7f4ec;
+      --surface-container-low: #fffdf8;
+      --surface-container: #ece5d4;
+      --surface-container-high: #e3dac4;
+
+      /* Ink */
+      --on-surface: #1c1f26;
+      --on-surface-variant: #4f5360;
+
+      /* Rules */
+      --outline: #b08d57;
+      --outline-variant: #d9cfb8;
+
+      /* Accents */
+      --primary: #14213d;
+      --primary-deep: #0d1629;
+      --on-primary: #f7f4ec;
+      --primary-container: #e3e6ee;
+      --on-primary-container: #14213d;
+      --secondary: #2d5a4a;
+      --secondary-wash: #e5eee9;
+      --tertiary: #8a6a35;
+      --error: #9b2c2c;
+      --error-wash: #f5e6e6;
+      --on-error: #f7f4ec;
+
+      /* Data series */
+      --data-1: #14213d;
+      --data-2: #8a6a35;
+      --data-3: #2d5a4a;
+      --data-4: #5b7aa0;
+      --data-context: #c2bba9;
+
+      /* Semantic & focus */
+      --positive: #2d5a4a;
+      --warning: #8a6a35;
+      --focus: #14213d;
+      --focus-on-dark: #e6d5b8;
+      --brass-on-navy: color-mix(in srgb, var(--outline) 75%, var(--on-primary));
+      --title-lede: color-mix(in srgb, var(--on-primary) 82%, var(--primary));
+
+      /* Fonts (Arabic-first with Charter Latin pair) */
+      --font-headline: 'Amiri', 'Libre Caslon Text', serif;
+      --font-body: 'IBM Plex Sans Arabic', 'Inter', sans-serif;
+      --font-label: 'IBM Plex Sans Arabic', 'Inter', sans-serif;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.125rem;
+      --rounded-full: 0.125rem;
+
+      /* Style effects */
+      --brass-rule: 2px solid var(--outline);
+      --brass-rule-heavy: 3px solid var(--outline);
+      --hairline: 1px solid var(--outline-variant);
+      --brass-thin: 1px solid var(--outline);
+      --navy-border: 1px solid var(--primary);
+      --leaf-underline: 0 1px 0 var(--outline-variant);
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.35rem, 1.5rem + 3.2vw, 3.75rem);
+      --headline-size: clamp(1.7rem, 1.25rem + 1.6vw, 2.35rem);
+      --subhead-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.45rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.22vw, 1.15rem);
+      --label-size: clamp(0.8125rem, 0.78rem + 0.12vw, 0.875rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      letter-spacing: 0;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      letter-spacing: 0;
+    }
+
+    a {
+      color: var(--primary);
+      text-decoration: underline;
+      text-decoration-color: var(--outline);
+      text-underline-offset: 4px;
+      text-decoration-thickness: 1px;
+      transition: text-decoration-thickness var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    a:hover {
+      text-decoration-thickness: 2px;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .title-band :focus-visible {
+      outline: 2px solid var(--focus-on-dark);
+      outline-offset: 2px;
+    }
+
+    /* Layout containers */
+    .shell-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding-inline: var(--space-lg);
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-2xl);
+      padding-block: var(--space-xl) var(--space-3xl);
+      padding-inline: var(--space-lg);
+      max-width: 1180px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* 1. Navy title band */
+    .title-band {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      padding-block: var(--space-2xl) var(--space-xl);
+      border-bottom: var(--brass-rule-heavy);
+    }
+    .title-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--brass-on-navy);
+      margin: 0 0 var(--space-sm) 0;
+    }
+    .title-band h1 {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--display-size);
+      line-height: 1.18;
+      color: var(--on-primary);
+      margin: 0 0 var(--space-md) 0;
+      padding-bottom: var(--space-md);
+      border-bottom: var(--brass-thin);
+      max-width: 28ch;
+    }
+    .title-band .lede {
+      font-size: var(--subhead-size);
+      line-height: 1.6;
+      color: var(--title-lede);
+      margin: 0 0 var(--space-lg) 0;
+      max-width: 62ch;
+    }
+
+    /* Index strip inside title band */
+    .doc-index {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm) var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: 1px solid color-mix(in srgb, var(--outline) 35%, var(--primary));
+    }
+    .doc-index a {
+      color: var(--on-primary);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-decoration: none;
+      padding-block: var(--space-xs);
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      border-bottom: 2px solid transparent;
+      transition: border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .doc-index a:hover {
+      color: var(--brass-on-navy);
+      border-bottom-color: var(--outline);
+    }
+
+    /* Figure summary row */
+    .figures-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+
+    .figure-card {
+      background-color: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .figure-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-xs) 0;
+    }
+    .figure-value {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: clamp(2rem, 1.5rem + 1.5vw, 2.75rem);
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums lining-nums;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .figure-delta {
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      font-weight: 600;
+      margin: var(--space-xs) 0 0 0;
+      line-height: 1.45;
+    }
+
+    /* Section structure & Charter rules */
+    .report-section {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .section-head {
+      border-top: var(--brass-rule);
+      padding-top: var(--space-md);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-md);
+    }
+    .section-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--tertiary);
+      margin: 0 0 var(--space-xs) 0;
+    }
+    .section-head h2 {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--headline-size);
+      line-height: 1.25;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs) 0;
+    }
+    .section-lead {
+      color: var(--on-surface-variant);
+      margin: 0;
+      max-width: 65ch;
+      font-size: var(--body-size);
+    }
+
+    h3 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      line-height: 1.35;
+      color: var(--primary);
+      margin: 0 0 var(--space-sm) 0;
+    }
+
+    p {
+      margin: 0 0 var(--space-md) 0;
+      max-width: 65ch;
+    }
+    p:last-child { margin-bottom: 0; }
+
+    /* Asymmetric Charter 2-column layout */
+    .asymmetric-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .split-balanced {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Prose & schedule lists */
+    .charter-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: var(--space-md);
+    }
+    .charter-list li {
+      padding-inline-start: var(--space-md);
+      border-inline-start: var(--brass-rule);
+    }
+    .charter-list strong {
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    /* Tags & stamps */
+    .stamp {
+      display: inline-block;
+      border: var(--brass-thin);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--tertiary);
+      background-color: transparent;
+      line-height: 1.3;
+    }
+    .stamp-positive {
+      border-color: var(--secondary);
+      color: var(--secondary);
+    }
+    .stamp-error {
+      border-color: var(--error);
+      color: var(--error);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded);
+      font-size: var(--label-size);
+      font-weight: 600;
+      cursor: pointer;
+      border: var(--navy-border);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover {
+      background-color: var(--primary-deep);
+    }
+    .btn-secondary {
+      background-color: transparent;
+      color: var(--primary);
+    }
+    .btn-secondary:hover {
+      background-color: var(--primary-container);
+    }
+    .btn-secondary[aria-pressed="true"] {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    /* Process chain in Section 1 */
+    .chain-steps {
+      display: grid;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .chain-step {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: start;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--background);
+      border-inline-start: 3px solid var(--primary);
+    }
+    .chain-num {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      color: var(--tertiary);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.2;
+    }
+
+    /* Interactive Stakeholder Map (Section 2) */
+    .stakeholder-workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: stretch;
+    }
+    .svg-frame {
+      background-color: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      padding: var(--space-md);
+      border-radius: var(--rounded-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .stakeholder-selector-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .stakeholder-pill-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-bottom: 2px solid transparent;
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-size: var(--label-size);
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .stakeholder-pill-btn:hover {
+      background-color: var(--surface-container);
+    }
+    .stakeholder-pill-btn[aria-pressed="true"] {
+      background-color: var(--primary-container);
+      color: var(--primary);
+      border-color: var(--outline-variant);
+      border-bottom: var(--brass-rule);
+    }
+    .diagram-svg {
+      width: 100%;
+      height: auto;
+      min-height: 330px;
+      display: block;
+    }
+    .svg-node {
+      cursor: pointer;
+      transition: opacity var(--dur-short) var(--ease-out);
+    }
+    .svg-node rect {
+      transition: fill var(--dur-short) var(--ease-out), stroke var(--dur-short) var(--ease-out);
+    }
+    .svg-link {
+      transition: stroke var(--dur-short) var(--ease-out), stroke-width var(--dur-short) var(--ease-out), opacity var(--dur-short) var(--ease-out);
+    }
+    .dossier-panel {
+      background-color: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      padding: var(--space-lg);
+      border-radius: var(--rounded-lg);
+      display: grid;
+      gap: var(--space-md);
+      align-content: start;
+    }
+    .dossier-meta {
+      display: grid;
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: var(--hairline);
+    }
+    .dossier-row {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .dossier-row-label {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--tertiary);
+    }
+
+    /* Objectives grid (Section 3) */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .objective-card {
+      background-color: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded-lg);
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+    }
+    .objective-num {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      color: var(--tertiary);
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Importance highlight strip */
+    .editorial-callout {
+      background-color: var(--surface-container-low);
+      border-inline-start: 4px solid var(--primary);
+      border-top: var(--hairline);
+      border-bottom: var(--hairline);
+      padding: var(--space-lg);
+      border-radius: var(--rounded);
+    }
+
+    /* Principles interactive explorer (Section 4) */
+    .principles-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .principle-btn {
+      text-align: start;
+      min-height: 44px;
+      padding: var(--space-md);
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: var(--brass-rule);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .principle-btn:hover {
+      background-color: var(--surface-container);
+    }
+    .principle-btn[aria-pressed="true"] {
+      background-color: var(--primary-container);
+      box-shadow: inset 0 -3px 0 var(--primary);
+    }
+    .principle-code {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--tertiary);
+      font-variant-numeric: tabular-nums;
+    }
+    .principle-name {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .principle-detail-card {
+      background-color: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      padding: var(--space-lg);
+      border-radius: var(--rounded-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    /* Execution pillars row */
+    .pillars-schedule {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .pillar-item {
+      padding: var(--space-md);
+      border-top: var(--hairline);
+      border-bottom: var(--hairline);
+      background-color: var(--background);
+    }
+
+    /* Charter Tables */
+    .table-wrap {
+      overflow-x: auto;
+      background-color: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+    }
+    table.charter-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: start;
+      font-size: var(--body-size);
+    }
+    .charter-table thead th {
+      background-color: var(--surface-container-high);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: var(--space-md);
+      border-bottom: var(--brass-rule);
+      text-align: start;
+    }
+    .charter-table tbody td {
+      padding: var(--space-md);
+      border-bottom: var(--hairline);
+      vertical-align: top;
+    }
+    .charter-table tbody tr:hover {
+      background-color: var(--surface-container);
+    }
+
+    /* Challenges filter bar */
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .filter-label {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      margin-inline-end: var(--space-xs);
+    }
+
+    /* Types of governance (Section 6) */
+    .types-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .type-card {
+      background-color: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      padding: var(--space-lg);
+      border-radius: var(--rounded-lg);
+      display: grid;
+      gap: var(--space-md);
+      align-content: start;
+    }
+    .type-card-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--hairline);
+    }
+    .sub-challenges {
+      background-color: var(--background);
+      padding: var(--space-md);
+      border-inline-start: 2px solid var(--outline);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    /* Segregation of Duties interactive simulator */
+    .sod-panel {
+      background-color: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      padding: var(--space-lg);
+      border-radius: var(--rounded-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .sod-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      justify-content: space-between;
+    }
+    .sod-flow {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .sod-stage {
+      padding: var(--space-md);
+      border: var(--hairline);
+      background-color: var(--background);
+      border-radius: var(--rounded);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .sod-stage.risk {
+      background-color: var(--error-wash);
+      border-color: var(--error);
+    }
+    .sod-stage.safe {
+      background-color: var(--secondary-wash);
+      border-color: var(--secondary);
+    }
+    .sod-verdict {
+      padding: var(--space-md);
+      border-inline-start: 4px solid var(--secondary);
+      background-color: var(--secondary-wash);
+      color: var(--on-surface);
+    }
+    .sod-verdict.risk {
+      border-inline-start-color: var(--error);
+      background-color: var(--error-wash);
+    }
+
+    /* Interactive diagnostic scenarios */
+    .quiz-panel {
+      background-color: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      padding: var(--space-lg);
+      border-radius: var(--rounded-lg);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .quiz-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--hairline);
+    }
+    .quiz-score {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+    .quiz-item {
+      padding: var(--space-md);
+      border: var(--hairline);
+      background-color: var(--background);
+      border-radius: var(--rounded);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .quiz-opt-btn {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      text-align: start;
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-size: var(--label-size);
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-opt-btn:hover:not(:disabled) {
+      background-color: var(--surface-container);
+    }
+    .quiz-opt-btn.selected-correct {
+      background-color: var(--secondary-wash);
+      border-color: var(--secondary);
+      color: var(--secondary);
+      font-weight: 700;
+    }
+    .quiz-opt-btn.selected-wrong {
+      background-color: var(--error-wash);
+      border-color: var(--error);
+      color: var(--error);
+    }
+    .quiz-feedback {
+      font-size: var(--label-size);
+      padding: var(--space-sm) var(--space-md);
+      border-inline-start: 3px solid var(--outline);
+      background-color: var(--surface-container-low);
+    }
+    .quiz-feedback.correct {
+      border-inline-start-color: var(--secondary);
+    }
+    .quiz-feedback.wrong {
+      border-inline-start-color: var(--error);
+    }
+
+    /* Footer */
+    .report-footer {
+      border-top: var(--brass-rule);
+      padding-block: var(--space-xl);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+    }
+
+    /* Container query example for card wrapper */
+    .card-wrapper { container-type: inline-size; }
+    @container (min-width: 520px) {
+      .principle-columns {
+        display: grid;
+        grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+        gap: var(--space-lg);
+      }
+    }
+    @container (max-width: 519px) {
+      .principle-columns {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: var(--space-md);
+      }
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Mobile breakpoint */
+    @media (max-width: 640px) {
+      .page-grid {
+        grid-template-columns: 1fr;
+        padding-inline: var(--space-md);
+        gap: var(--space-xl);
+      }
+      .shell-inner {
+        padding-inline: var(--space-md);
+      }
+      .asymmetric-grid,
+      .split-balanced,
+      .stakeholder-workspace,
+      .sod-flow {
+        grid-template-columns: 1fr;
+      }
+      .title-band {
+        padding-block: var(--space-xl) var(--space-lg);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+<style id="itg-portal-nav-style">
+  #itg-portal-nav {
+    position: sticky;
+    top: 0;
+    z-index: 9999;
+    background: #0d1629;
+    color: #f7f4ec;
+    border-bottom: 2px solid #b08d57;
+    font-family: 'IBM Plex Sans Arabic', 'Inter', system-ui, sans-serif;
+    font-size: 0.85rem;
+    line-height: 1.4;
+    direction: rtl;
+    box-shadow: 0 2px 10px rgba(13, 22, 41, 0.22);
+  }
+  #itg-portal-nav * {
+    box-sizing: border-box;
+  }
+  #itg-portal-nav .itg-nav-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0.5rem 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem;
+    flex-wrap: wrap;
+  }
+  #itg-portal-nav .itg-nav-group {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+  }
+  #itg-portal-nav a.itg-nav-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.32rem 0.7rem;
+    border-radius: 2px;
+    border: 1px solid rgba(176, 141, 87, 0.45);
+    background: rgba(255, 253, 248, 0.06);
+    color: #f7f4ec !important;
+    text-decoration: none !important;
+    font-weight: 500;
+    white-space: nowrap;
+    transition: background 140ms ease, border-color 140ms ease, color 140ms ease;
+  }
+  #itg-portal-nav a.itg-nav-btn:hover {
+    background: rgba(176, 141, 87, 0.22);
+    border-color: #e6d5b8;
+    color: #ffffff !important;
+  }
+  #itg-portal-nav a.itg-nav-btn.itg-nav-home {
+    background: #b08d57;
+    color: #0d1629 !important;
+    border-color: #b08d57;
+    font-weight: 700;
+  }
+  #itg-portal-nav a.itg-nav-btn.itg-nav-home:hover {
+    background: #c8a46b;
+    border-color: #c8a46b;
+    color: #0d1629 !important;
+  }
+  #itg-portal-nav a.itg-nav-btn.itg-nav-pill {
+    padding: 0.26rem 0.56rem;
+    font-size: 0.8rem;
+    border-color: rgba(247, 244, 236, 0.2);
+    background: transparent;
+  }
+  #itg-portal-nav a.itg-nav-btn.itg-nav-pill.is-active {
+    background: #f7f4ec;
+    color: #0d1629 !important;
+    border-color: #f7f4ec;
+    font-weight: 700;
+  }
+  #itg-portal-nav .itg-nav-sep {
+    width: 1px;
+    height: 18px;
+    background: rgba(176, 141, 87, 0.35);
+    margin: 0 0.15rem;
+  }
+  @media (max-width: 760px) {
+    #itg-portal-nav .itg-nav-inner {
+      padding: 0.45rem 0.65rem;
+      gap: 0.45rem;
+    }
+    #itg-portal-nav .itg-nav-sep,
+    #itg-portal-nav .itg-nav-hide-sm {
+      display: none;
+    }
+    #itg-portal-nav a.itg-nav-btn {
+      padding: 0.28rem 0.55rem;
+      font-size: 0.78rem;
+    }
+  }
+  @media print {
+    #itg-portal-nav { display: none !important; }
+  }
+</style>
+<style id="itg-pdf-modal-style">
+  #itg-pdf-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    background: rgba(13, 22, 41, 0.78);
+    backdrop-filter: blur(2px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    direction: rtl;
+    font-family: 'IBM Plex Sans Arabic', 'Inter', system-ui, sans-serif;
+  }
+  #itg-pdf-modal-backdrop * { box-sizing: border-box; }
+  #itg-pdf-modal-backdrop.is-open { display: flex; }
+  #itg-pdf-modal-backdrop .itg-pdf-modal {
+    width: min(1160px, 98vw);
+    height: min(92vh, 960px);
+    background: #fffdf8;
+    border: 2px solid #b08d57;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.42);
+    overflow: hidden;
+  }
+  #itg-pdf-modal-backdrop .itg-pdf-head {
+    background: #0d1629;
+    color: #f7f4ec;
+    border-bottom: 2px solid #b08d57;
+    padding: 0.65rem 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+  #itg-pdf-modal-backdrop .itg-pdf-title {
+    margin: 0;
+    font-family: 'Amiri', 'Libre Caslon Text', serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #fffdf8;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  #itg-pdf-modal-backdrop .itg-pdf-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    flex-wrap: wrap;
+  }
+  #itg-pdf-modal-backdrop .itg-pdf-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.34rem 0.72rem;
+    font-family: inherit;
+    font-size: 0.82rem;
+    font-weight: 600;
+    border-radius: 2px;
+    border: 1px solid rgba(176, 141, 87, 0.55);
+    background: rgba(255, 253, 248, 0.08);
+    color: #f7f4ec !important;
+    text-decoration: none !important;
+    cursor: pointer;
+    transition: background 140ms ease, border-color 140ms ease;
+  }
+  #itg-pdf-modal-backdrop .itg-pdf-btn:hover {
+    background: rgba(176, 141, 87, 0.25);
+    border-color: #e6d5b8;
+  }
+  #itg-pdf-modal-backdrop .itg-pdf-btn-gold {
+    background: #b08d57;
+    color: #0d1629 !important;
+    border-color: #b08d57;
+  }
+  #itg-pdf-modal-backdrop .itg-pdf-btn-gold:hover {
+    background: #c8a46b;
+  }
+  #itg-pdf-modal-backdrop .itg-pdf-frame {
+    width: 100%;
+    flex: 1;
+    border: 0;
+    background: #fff;
+  }
+  #itg-pdf-modal-backdrop .itg-pdf-foot {
+    padding: 0.42rem 0.9rem;
+    background: #ece5d4;
+    border-top: 1px solid #d9cfb8;
+    font-size: 0.78rem;
+    color: #4f5360;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+  #itg-pdf-modal-backdrop .itg-pdf-foot a {
+    color: #14213d;
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: #b08d57;
+  }
+  body.itg-pdf-open { overflow: hidden !important; }
+  @media print {
+    #itg-pdf-modal-backdrop { display: none !important; }
+  }
+</style>
+</head>
+<body>
+<nav id="itg-portal-nav" aria-label="التنقل بين فصول المقرر">
+  <div class="itg-nav-inner">
+    <div class="itg-nav-group">
+      <a class="itg-nav-btn itg-nav-home" href="../index.html">⌂ الرئيسية</a>
+      <span class="itg-nav-sep" aria-hidden="true"></span>
+      <div class="itg-nav-group" role="list" aria-label="الفصول">
+        <a class="itg-nav-btn itg-nav-pill is-active" href="../Ch1/%D8%A7%D9%84%D8%AD%D9%88%D9%83%D9%85%D8%A9_%D8%A7%D9%84%D9%85%D8%A4%D8%B3%D8%B3%D9%8A%D8%A9__%D8%A7%D9%84%D9%85%D9%81%D9%87%D9%88%D9%85%D8%8C_%D8%A7%D9%84%D8%A3%D8%B7%D8%B1%D8%A7%D9%81%D8%8C_%D8%A7%D9%84%D9%85%D8%A8%D8%A7%D8%AF%D8%A6%D8%8C_%D9%88%D8%A7%D9%84%D8%A3%D9%86%D9%88%D8%A7%D8%B9.html" title="الفصل 1: الحوكمة المؤسسية" aria-current="page">1</a>
+        <a class="itg-nav-btn itg-nav-pill" href="../Ch2/%D9%85%D9%82%D8%AF%D9%85%D8%A9_%D9%81%D9%8A_%D8%AD%D9%88%D9%83%D9%85%D8%A9_%D8%AA%D9%82%D9%86%D9%8A%D8%A9_%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA.html" title="الفصل 2: مقدمة في حوكمة IT">2</a>
+        <a class="itg-nav-btn itg-nav-pill" href="../Ch3/%D8%AD%D9%88%D9%83%D9%85%D8%A9_%D8%AA%D9%82%D9%86%D9%8A%D8%A9_%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA_%D8%A7%D9%84%D9%85%D8%A4%D8%B3%D8%B3%D9%8A%D8%A9.html" title="الفصل 3: الحوكمة المؤسسية لـ IT">3</a>
+        <a class="itg-nav-btn itg-nav-pill" href="../Ch4/%D8%AD%D9%88%D9%83%D9%85%D8%A9_%D8%AA%D9%83%D9%86%D9%88%D9%84%D9%88%D8%AC%D9%8A%D8%A7_%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA_%D8%A7%D9%84%D9%85%D8%A4%D8%B3%D8%B3%D9%8A%D8%A9_(EGIT).html" title="الفصل 4: حوكمة EGIT">4</a>
+        <a class="itg-nav-btn itg-nav-pill" href="../Ch5/%D8%A3%D9%87%D8%AF%D8%A7%D9%81_%D8%AD%D9%88%D9%83%D9%85%D8%A9_%D9%88%D8%AA%D9%82%D9%86%D9%8A%D8%A9_%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA_COBIT_%D9%88_ITIL.html" title="الفصل 5: COBIT و ITIL">5</a>
+        <a class="itg-nav-btn itg-nav-pill" href="../Ch6/%D8%A7%D9%84%D8%B9%D9%86%D8%A7%D8%B5%D8%B1_%D8%A7%D9%84%D8%A3%D8%B3%D8%A7%D8%B3%D9%8A%D8%A9_%D9%84%D8%AD%D9%88%D9%83%D9%85%D8%A9_%D8%AA%D9%82%D9%86%D9%8A%D8%A9_%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA.html" title="الفصل 6: الركائز الأساسية">6</a>
+      </div>
+    </div>
+    <div class="itg-nav-group">
+      
+      <a class="itg-nav-btn" href="../Ch2/%D9%85%D9%82%D8%AF%D9%85%D8%A9_%D9%81%D9%8A_%D8%AD%D9%88%D9%83%D9%85%D8%A9_%D8%AA%D9%82%D9%86%D9%8A%D8%A9_%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA.html" title="التالي: مقدمة في حوكمة IT">التالي ›</a>
+      <span class="itg-nav-sep" aria-hidden="true"></span>
+      <a class="itg-nav-btn" href="../Ch1/01.pdf" target="_blank" rel="noopener" title="فتح ملف PDF للمحاضرة">PDF</a>
+      <a class="itg-nav-btn itg-nav-hide-sm" href="../Ch1/01.pdf" download title="تنزيل ملف PDF للمحاضرة">↓ تنزيل PDF</a>
+      
+      <a class="itg-nav-btn itg-nav-hide-sm" href="%D8%A7%D9%84%D8%AD%D9%88%D9%83%D9%85%D8%A9_%D8%A7%D9%84%D9%85%D8%A4%D8%B3%D8%B3%D9%8A%D8%A9__%D8%A7%D9%84%D9%85%D9%81%D9%87%D9%88%D9%85%D8%8C_%D8%A7%D9%84%D8%A3%D8%B7%D8%B1%D8%A7%D9%81%D8%8C_%D8%A7%D9%84%D9%85%D8%A8%D8%A7%D8%AF%D8%A6%D8%8C_%D9%88%D8%A7%D9%84%D8%A3%D9%86%D9%88%D8%A7%D8%B9.html" download title="تنزيل هذه الصفحة">↓ الصفحة</a>
+    </div>
+  </div>
+</nav>
+
+
+  <!-- Opening Navy Title Band -->
+  <header class="title-band">
+    <div class="shell-inner">
+      <p class="title-kicker">الإطار المفاهيمي والتطبيقي في نظم المعلومات والإدارة</p>
+      <h1>الحوكمة: نظام التوجيه والرقابة وبناء الثقة المؤسسية</h1>
+      <p class="lede">
+        الحوكمة ليست إجراءً شكليًا عابرًا، بل هي نتيجة نهائية لعمليات طويلة الأمد ومتعددة الأوجه تهدف إلى حماية المصالح المالية، وموازنة العلاقات بين الإدارة والمساهمين والمجتمع، وضمان إدارة المؤسسات بكفاءة وشفافية.
+      </p>
+
+      <nav class="doc-index" aria-label="أقسام الميثاق">
+        <a href="#concept">١. المفهوم والجوهر</a>
+        <a href="#stakeholders">٢. الأطراف المشاركة</a>
+        <a href="#objectives">٣. الأهمية والأهداف</a>
+        <a href="#principles">٤. المبادئ والركائز</a>
+        <a href="#challenges">٥. صعوبات التطبيق</a>
+        <a href="#types">٦. أنواع الحوكمة ومختبر الضوابط</a>
+      </nav>
+
+      <div class="figures-strip">
+        <div class="figure-card">
+          <p class="figure-label">الأطراف الفاعلة في المنظمة</p>
+          <p class="figure-value">٥</p>
+          <p class="figure-delta">من مجلس الإدارة حتى الجمهور العام</p>
+        </div>
+        <div class="figure-card">
+          <p class="figure-label">الأهداف الاستراتيجية للحوكمة</p>
+          <p class="figure-value">٥</p>
+          <p class="figure-delta">شفافية، استثمار، كفاءة، نزاهة، وتوازن</p>
+        </div>
+        <div class="figure-card">
+          <p class="figure-label">المبادئ الأساسية الحاكمة</p>
+          <p class="figure-value">٨</p>
+          <p class="figure-delta">تستند إلى المشاركة والقانون والمساءلة</p>
+        </div>
+        <div class="figure-card">
+          <p class="figure-label">النطاقات والأنواع التطبيقية</p>
+          <p class="figure-value">٤</p>
+          <p class="figure-delta">إلكترونية، مؤسسية، إدارية، وعالمية</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-grid">
+
+    <!-- Section 1: Concept -->
+    <section id="concept" class="report-section reveal">
+      <div class="section-head">
+        <p class="section-kicker">أولًا — الإطار المفاهيمي</p>
+        <h2>الحوكمة هي النظام الذي تُدار من خلاله الشركات وتُراقَب أعمالها</h2>
+        <p class="section-lead">
+          تتأسس الحوكمة على شبكة من العلاقات والآليات التنظيمية التي تضمن سلامة التوجيه الإداري وحماية الاستثمارات من التلاعب أو سوء الإدارة.
+        </p>
+      </div>
+
+      <div class="asymmetric-grid">
+        <div>
+          <h3>كيف تعمل الحوكمة داخل المنظمة؟</h3>
+          <p>
+            يشمل مفهوم الحوكمة تحديد توجه المنظمة وأدائها، وحماية المصالح والاستثمارات المالية للمساهمين، وتنظيم العلاقة بين الإدارة العليا وحملة الأسهم وأصحاب المصالح المرتبطين بالمنظمة. وهي لا تتحقق بقرار لحظي، بل تمثل نتيجة نهائية لعمليات متعددة الأوجه وطويلة الأمد يجب التخطيط لها جيدًا وتنفيذها بعناية، مع وجود إيمان حقيقي لدى القائمين على المؤسسة بالأثر الإيجابي لتطبيق مبادئها.
+          </p>
+          <ul class="charter-list">
+            <li>
+              <strong>نظام للإدارة والرقابة:</strong> الإطار المنظم الذي يتم من خلاله إدارة الشركات ومتابعة أعمالها بصورة مؤسسية.
+            </li>
+            <li>
+              <strong>آلية لحماية العوائد:</strong> الآلية التي تضمن للمستثمرين والمتعاملين مع الشركة الحصول على عائد عادل واسترداد أموالهم، وحمايتها من التلاعب أو سوء الإدارة.
+            </li>
+            <li>
+              <strong>منظومة علاقات هيكلية:</strong> مجموعة العلاقات التي تربط بين إدارة الشركة، ومجلس إدارتها، ومساهميها، والجهات المعنية الأخرى لتكوين هيكل يحدد الأهداف ووسائل تحقيقها.
+            </li>
+          </ul>
+        </div>
+
+        <aside class="figure-card" aria-label="سلسلة بناء الهيكل الحوكمي">
+          <p class="figure-label">مسار التأسيس المؤسسي</p>
+          <h3>الركائز الثلاث لهيكل الحوكمة</h3>
+          <p class="section-lead">توفر منظومة العلاقات الحاكمة داخل الشركة الهيكل الذي تنتظم عبره ثلاث حلقات مترابطة:</p>
+          <div class="chain-steps">
+            <div class="chain-step">
+              <span class="chain-num">٠١</span>
+              <div>
+                <strong>تحديد أهداف الشركة</strong>
+                <p>رسم التوجه الإستراتيجي العام بما يتوافق مع مصالح الملاك وأصحاب المصلحة.</p>
+              </div>
+            </div>
+            <div class="chain-step">
+              <span class="chain-num">٠٢</span>
+              <div>
+                <strong>تحديد وسائل التحقيق</strong>
+                <p>توفير السياسات والصلاحيات والموارد اللازمة لتنفيذ الخطط دون تضارب.</p>
+              </div>
+            </div>
+            <div class="chain-step">
+              <span class="chain-num">٠٣</span>
+              <div>
+                <strong>متابعة الأداء والرقابة</strong>
+                <p>مراقبة النتائج الفعلية ومساءلة التنفيذيين لضمان الكفاءة وحماية الحقوق.</p>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Section 2: Stakeholders -->
+    <section id="stakeholders" class="report-section reveal">
+      <div class="section-head">
+        <p class="section-kicker">ثانيًا — خريطة القوى والأدوار</p>
+        <h2>تتوزع مسؤوليات الحوكمة بين خمسة أطراف مترابطة الصلاحيات والمصالح</h2>
+        <p class="section-lead">
+          تهدف الحوكمة إلى تنظيم العلاقات بين هذه الأطراف الخمسة بحيث لا تطغى سلطة طرف على حقوق الآخرين. اختر أي طرف أدناه لاستعراض موقعه في الشبكة ووظيفته الدقيقة.
+        </p>
+      </div>
+
+      <div class="stakeholder-workspace">
+        <div class="svg-frame">
+          <div class="stakeholder-selector-bar" role="group" aria-label="اختيار الطرف المشارك">
+            <button type="button" class="stakeholder-pill-btn" data-party="board" aria-pressed="true" onclick="selectStakeholder('board')">١. مجلس الإدارة</button>
+            <button type="button" class="stakeholder-pill-btn" data-party="exec" aria-pressed="false" onclick="selectStakeholder('exec')">٢. الإدارة التنفيذية</button>
+            <button type="button" class="stakeholder-pill-btn" data-party="shareholders" aria-pressed="false" onclick="selectStakeholder('shareholders')">٣. المساهمون</button>
+            <button type="button" class="stakeholder-pill-btn" data-party="employees" aria-pressed="false" onclick="selectStakeholder('employees')">٤. الموظفون والقوى العاملة</button>
+            <button type="button" class="stakeholder-pill-btn" data-party="community" aria-pressed="false" onclick="selectStakeholder('community')">٥. المجتمع والجمهور العام</button>
+          </div>
+
+          <svg class="diagram-svg" viewBox="0 0 640 380" aria-label="مخطط العلاقات التفاعلي بين الأطراف المشاركة في الحوكمة">
+            <!-- Connection lines -->
+            <line id="link-board-exec" class="svg-link" x1="320" y1="68" x2="145" y2="180" stroke="var(--data-1)" stroke-width="2.5"></line>
+            <line id="link-board-shareholders" class="svg-link" x1="320" y1="68" x2="495" y2="180" stroke="var(--data-1)" stroke-width="2.5"></line>
+            <line id="link-exec-employees" class="svg-link" x1="145" y1="180" x2="185" y2="315" stroke="var(--data-context)" stroke-width="1.5"></line>
+            <line id="link-shareholders-community" class="svg-link" x1="495" y1="180" x2="455" y2="315" stroke="var(--data-context)" stroke-width="1.5"></line>
+            <line id="link-exec-shareholders" class="svg-link" x1="145" y1="180" x2="495" y2="180" stroke="var(--data-context)" stroke-width="1.5" stroke-dasharray="5 4"></line>
+            <line id="link-employees-community" class="svg-link" x1="185" y1="315" x2="455" y2="315" stroke="var(--data-context)" stroke-width="1.5"></line>
+            <line id="link-board-hub" class="svg-link" x1="320" y1="68" x2="320" y2="195" stroke="var(--outline)" stroke-width="2"></line>
+            <line id="link-exec-hub" class="svg-link" x1="145" y1="180" x2="320" y2="195" stroke="var(--data-context)" stroke-width="1.5"></line>
+            <line id="link-shareholders-hub" class="svg-link" x1="495" y1="180" x2="320" y2="195" stroke="var(--data-context)" stroke-width="1.5"></line>
+            <line id="link-employees-hub" class="svg-link" x1="185" y1="315" x2="320" y2="195" stroke="var(--data-context)" stroke-width="1.5"></line>
+            <line id="link-community-hub" class="svg-link" x1="455" y1="315" x2="320" y2="195" stroke="var(--data-context)" stroke-width="1.5"></line>
+
+            <!-- Central Governance Hub -->
+            <g aria-hidden="true">
+              <rect x="242" y="168" width="156" height="54" rx="2" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="2"></rect>
+              <text x="320" y="192" text-anchor="middle" fill="var(--primary)" font-family="var(--font-headline)" font-size="18" font-weight="700">منظومة الحوكمة</text>
+              <text x="320" y="211" text-anchor="middle" fill="var(--tertiary)" font-family="var(--font-body)" font-size="12" font-weight="600">تنظيم العلاقات والرقابة</text>
+            </g>
+
+            <!-- Node 1: Board -->
+            <g id="node-board" class="svg-node" role="button" tabindex="0" aria-label="مجلس الإدارة" onclick="selectStakeholder('board')" onkeydown="handleNodeKey(event, 'board')">
+              <rect x="225" y="24" width="190" height="54" rx="2" fill="var(--primary)" stroke="var(--outline)" stroke-width="2"></rect>
+              <text x="320" y="48" text-anchor="middle" fill="var(--on-primary)" font-family="var(--font-headline)" font-size="17" font-weight="700">١. مجلس الإدارة</text>
+              <text x="320" y="66" text-anchor="middle" fill="var(--brass-on-navy)" font-family="var(--font-body)" font-size="12">السلطة العليا والتوجيه</text>
+            </g>
+
+            <!-- Node 2: Executive Management -->
+            <g id="node-exec" class="svg-node" role="button" tabindex="0" aria-label="الإدارة التنفيذية" onclick="selectStakeholder('exec')" onkeydown="handleNodeKey(event, 'exec')">
+              <rect x="26" y="153" width="192" height="54" rx="2" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.5"></rect>
+              <text x="122" y="177" text-anchor="middle" fill="var(--primary)" font-family="var(--font-headline)" font-size="16" font-weight="700">٢. الإدارة التنفيذية</text>
+              <text x="122" y="195" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-body)" font-size="12">إدارة العمليات والتنفيذ</text>
+            </g>
+
+            <!-- Node 3: Shareholders -->
+            <g id="node-shareholders" class="svg-node" role="button" tabindex="0" aria-label="المساهمون" onclick="selectStakeholder('shareholders')" onkeydown="handleNodeKey(event, 'shareholders')">
+              <rect x="422" y="153" width="192" height="54" rx="2" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.5"></rect>
+              <text x="518" y="177" text-anchor="middle" fill="var(--primary)" font-family="var(--font-headline)" font-size="16" font-weight="700">٣. المساهمون</text>
+              <text x="518" y="195" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-body)" font-size="12">الملاك وأصحاب الحصص</text>
+            </g>
+
+            <!-- Node 4: Employees -->
+            <g id="node-employees" class="svg-node" role="button" tabindex="0" aria-label="الموظفون والقوى العاملة" onclick="selectStakeholder('employees')" onkeydown="handleNodeKey(event, 'employees')">
+              <rect x="70" y="294" width="210" height="54" rx="2" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.5"></rect>
+              <text x="175" y="318" text-anchor="middle" fill="var(--primary)" font-family="var(--font-headline)" font-size="16" font-weight="700">٤. الموظفون والقوى العاملة</text>
+              <text x="175" y="336" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-body)" font-size="12">العاملون وصناع الأداء اليومي</text>
+            </g>
+
+            <!-- Node 5: Community -->
+            <g id="node-community" class="svg-node" role="button" tabindex="0" aria-label="المجتمع والجمهور العام" onclick="selectStakeholder('community')" onkeydown="handleNodeKey(event, 'community')">
+              <rect x="360" y="294" width="210" height="54" rx="2" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.5"></rect>
+              <text x="465" y="318" text-anchor="middle" fill="var(--primary)" font-family="var(--font-headline)" font-size="16" font-weight="700">٥. المجتمع والجمهور العام</text>
+              <text x="465" y="336" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-body)" font-size="12">المتأثرون بأداء المنظمة</text>
+            </g>
+          </svg>
+        </div>
+
+        <div id="stakeholder-dossier" class="dossier-panel" aria-live="polite">
+          <div>
+            <span id="dossier-tag" class="stamp">الطرف الأول</span>
+            <h3 id="dossier-title" style="margin-top: var(--space-sm);">مجلس الإدارة</h3>
+            <p id="dossier-desc">السلطة العليا المكلفة بالتوجيه الإستراتيجي، وتعيين التنفيذيين، ومراقبة أداء الشركة لضمان مصالح الملاك.</p>
+          </div>
+          <div class="dossier-meta">
+            <div class="dossier-row">
+              <span class="dossier-row-label">الوظيفة الجوهرية في الحوكمة</span>
+              <p id="dossier-function">رسم الإستراتيجية العامة، اختيار القيادة التنفيذية، وفرض الرقابة المؤسسية على الأداء.</p>
+            </div>
+            <div class="dossier-row">
+              <span class="dossier-row-label">الروابط التنظيمية المباشرة</span>
+              <p id="dossier-relations">يرتبط بالمساهمين عبر حماية استثماراتهم، وبالإدارة التنفيذية عبر التوجيه والمساءلة الدورية.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Importance & Objectives -->
+    <section id="objectives" class="report-section reveal">
+      <div class="section-head">
+        <p class="section-kicker">ثالثًا — الجدوى والغايات</p>
+        <h2>تحافظ الحوكمة على ثقة أصحاب المصلحة عبر خمسة أهداف متكاملة</h2>
+        <p class="section-lead">
+          تكمن الأهمية الجوهرية لحوكمة الشركات في كونها إطارًا عمليًا للموازنة بين المصالح المتعددة ومنح أصحاب المصلحة رؤية مستقبلية واضحة حول آلية صنع القرار.
+        </p>
+      </div>
+
+      <div class="editorial-callout">
+        <h3>لماذا تحتاج المؤسسات إلى الحوكمة؟</h3>
+        <p>
+          تسهم حوكمة الشركات في إدارة المؤسسة بنجاح والموازنة بين مصالح الإدارة والمساهمين والمستثمرين وبقية أصحاب المصالح، كما تمنحهم نظرة مستقبلية ثاقبة حول كيفية عمل الشركة واتخاذ القرارات والإجراءات المناسبة، وتطمئنهم إلى أن الشركة تُدار بكفاءة وشفافية؛ وبذلك تغدو وسيلة أساسية للحفاظ على ثقة أصحاب المصلحة وتعزيزها.
+        </p>
+      </div>
+
+      <div class="card-grid">
+        <article class="objective-card">
+          <span class="objective-num">٠١</span>
+          <h3>تحقيق الشفافية</h3>
+          <p>تساهم الحوكمة في كشف الأمور المالية والإدارية بشكل شفاف، مما يبني الثقة المتبادلة بين المساهمين والجمهور.</p>
+        </article>
+        <article class="objective-card">
+          <span class="objective-num">٠٢</span>
+          <h3>جذب الاستثمارات والمستثمرين</h3>
+          <p>المنظمات التي تتبع مبادئ الحوكمة الجيدة تُعد بيئة آمنة ومكانًا جذابًا للمستثمرين والشركاء الباحثين عن الاستقرار.</p>
+        </article>
+        <article class="objective-card">
+          <span class="objective-num">٠٣</span>
+          <h3>تحسين الأداء والكفاءة</h3>
+          <p>من خلال التحديد الدقيق للأدوار والمسؤوليات وتطبيق مبادئ الحوكمة، يرتفع أداء المنظمة وتزداد كفاءتها التشغيلية.</p>
+        </article>
+        <article class="objective-card">
+          <span class="objective-num">٠٤</span>
+          <h3>مكافحة الفساد والتجاوزات</h3>
+          <p>تساعد الحوكمة في تقليل فرص الفساد والتجاوزات المالية أو الإدارية عبر التطبيق الصارم للقوانين والمبادئ الحاكمة.</p>
+        </article>
+        <article class="objective-card">
+          <span class="objective-num">٠٥</span>
+          <h3>تحقيق التوازن بين أصحاب المصلحة</h3>
+          <p>تعمل الحوكمة على توجيه الاهتمامات وضمان الحقوق لجميع الأطراف المعنية بصورة عادلة ومتوازنة.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section 4: Principles & Execution Pillars -->
+    <section id="principles" class="report-section reveal">
+      <div class="section-head">
+        <p class="section-kicker">رابعًا — الدستور القيمي والتشغيلي</p>
+        <h2>ثمانية مبادئ حاكمة تُترجم إلى أربع ركائز تطبيقية يومية</h2>
+        <p class="section-lead">
+          تتأسس الحوكمة الرشيدة على ثمانية مبادئ مترابطة؛ فالمشاركة تؤسس للعمل الجماعي، والشفافية ترفع مستوى المساءلة، والإدارة الفعالة تضمن الإيفاء بمتطلبات أصحاب المصلحة. اختر أي مبدأ لقراءة تفصيله التطبيقي.
+        </p>
+      </div>
+
+      <div class="principles-grid" role="group" aria-label="مبادئ الحوكمة الثمانية">
+        <button type="button" class="principle-btn" data-principle="participation" aria-pressed="true" onclick="selectPrinciple('participation')">
+          <span class="principle-code">مبدأ ٠١</span>
+          <span class="principle-name">المشاركة</span>
+        </button>
+        <button type="button" class="principle-btn" data-principle="law" aria-pressed="false" onclick="selectPrinciple('law')">
+          <span class="principle-code">مبدأ ٠٢</span>
+          <span class="principle-name">القانون</span>
+        </button>
+        <button type="button" class="principle-btn" data-principle="transparency" aria-pressed="false" onclick="selectPrinciple('transparency')">
+          <span class="principle-code">مبدأ ٠٣</span>
+          <span class="principle-name">الشفافية</span>
+        </button>
+        <button type="button" class="principle-btn" data-principle="accountability" aria-pressed="false" onclick="selectPrinciple('accountability')">
+          <span class="principle-code">مبدأ ٠٤</span>
+          <span class="principle-name">المساءلة</span>
+        </button>
+        <button type="button" class="principle-btn" data-principle="management" aria-pressed="false" onclick="selectPrinciple('management')">
+          <span class="principle-code">مبدأ ٠٥</span>
+          <span class="principle-name">الإدارة الفعالة</span>
+        </button>
+        <button type="button" class="principle-btn" data-principle="vision" aria-pressed="false" onclick="selectPrinciple('vision')">
+          <span class="principle-code">مبدأ ٠٦</span>
+          <span class="principle-name">تطبيق الرؤية الإستراتيجية</span>
+        </button>
+        <button type="button" class="principle-btn" data-principle="quality" aria-pressed="false" onclick="selectPrinciple('quality')">
+          <span class="principle-code">مبدأ ٠٧</span>
+          <span class="principle-name">ضمان تحقيق الجودة</span>
+        </button>
+        <button type="button" class="principle-btn" data-principle="responsiveness" aria-pressed="false" onclick="selectPrinciple('responsiveness')">
+          <span class="principle-code">مبدأ ٠٨</span>
+          <span class="principle-name">التجاوب والتوافق</span>
+        </button>
+      </div>
+
+      <div class="card-wrapper">
+        <div id="principle-detail" class="principle-detail-card" aria-live="polite">
+          <div class="principle-columns">
+            <div>
+              <span id="principle-badge" class="stamp">المبدأ الأول — حجر الأساس</span>
+              <h3 id="principle-title" style="margin-top: var(--space-sm);">المشاركة</h3>
+              <p id="principle-summary">تعد مشاركة الأطراف المعنية حجر الأساس في الحوكمة؛ فهي تضمن عدم احتكار القرار وتدفع نحو خدمة المستفيدين بكفاءة.</p>
+            </div>
+            <div>
+              <span class="dossier-row-label">المؤشرات والآليات العملية داخل المؤسسة</span>
+              <ul id="principle-points" class="charter-list" style="margin-top: var(--space-sm);">
+                <li>عمل القادة والعاملين معًا لخدمة المراجعين وتسهيل إجراءات حصولهم على الخدمات المقدمة.</li>
+                <li>مشاركة العاملين في اتخاذ القرارات وإبداء الرأي بالشؤون الداخلية والخارجية في المنظمة.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <h3>ركائز التفعيل المؤسسي المصاحبة للمبادئ</h3>
+        <div class="pillars-schedule">
+          <div class="pillar-item">
+            <strong>١. التعامل المتساوي والمنصف</strong>
+            <p>الإيفاء بمتطلبات أصحاب المصلحة والتعامل معهم بشكل متساوٍ ومنصف وبما يوافق النظام.</p>
+          </div>
+          <div class="pillar-item">
+            <strong>٢. المشاركة والتواصل المستمر</strong>
+            <p>تشجيع المشاركة الفعالة للموظفين والمستثمرين والمجتمع عبر اجتماعات دورية واستطلاعات رأي.</p>
+          </div>
+          <div class="pillar-item">
+            <strong>٣. المساءلة والرقابة الدورية</strong>
+            <p>تحديد مسؤوليات الأفراد والجهات وضمان تقديم تقارير دورية عن الأداء عبر آليات رقابية واضحة.</p>
+          </div>
+          <div class="pillar-item">
+            <strong>٤. التنوع والتمثيل العادل</strong>
+            <p>تشجيع التنوع في هياكل القيادة واتخاذ القرارات بتمثيل عادل للجنسيات والخلفيات والمهارات.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Challenges -->
+    <section id="challenges" class="report-section reveal">
+      <div class="section-head">
+        <p class="section-kicker">خامسًا — معوقات التنفيذ</p>
+        <h2>تواجه الحوكمة أربعة عوائق عملية تُعالج بالوعي والتدريب وإعادة التوجيه</h2>
+        <p class="section-lead">
+          عند تطبيق معايير الحوكمة داخل المؤسسات، قد تظهر تحديات بشرية وثقافية ومالية تؤدي إلى تباين النتائج ما لم تُقابل بتدخلات محددة.
+        </p>
+      </div>
+
+      <div class="filter-row" role="group" aria-label="تصفية التحديات حسب الطبيعة">
+        <span class="filter-label">تصفية الجدول:</span>
+        <button type="button" class="btn btn-secondary" data-filter="all" aria-pressed="true" onclick="filterChallenges('all')">جميع الصعوبات (٤)</button>
+        <button type="button" class="btn btn-secondary" data-filter="human" aria-pressed="false" onclick="filterChallenges('human')">التحديات البشرية والثقافية</button>
+        <button type="button" class="btn btn-secondary" data-filter="resource" aria-pressed="false" onclick="filterChallenges('resource')">التحديات التنظيمية والموارد</button>
+      </div>
+
+      <div class="table-wrap">
+        <table class="charter-table">
+          <thead>
+            <tr>
+              <th>الصعوبة / التحدي</th>
+              <th>الوصف والأثر المؤسسي</th>
+              <th>آلية المعالجة المعتمدة</th>
+            </tr>
+          </thead>
+          <tbody id="challenges-tbody">
+            <tr data-cat="human">
+              <td><strong>١. رفض ومقاومة التغيير</strong></td>
+              <td>مقاومة من الموظفين أو الأفراد بسبب الخوف من التغيير والشعور بالراحة تجاه النظام الحالي.</td>
+              <td>نشر الوعي والثقافة حول أهمية النظام الجديد، وشرح الفوائد التي ستعود على المؤسسة وعلى جميع العاملين بالنفع.</td>
+            </tr>
+            <tr data-cat="human">
+              <td><strong>٢. اختلاف الثقافة واللغة</strong></td>
+              <td>تباين الخلفيات الثقافية واللغوية قد يعيق الفهم المشترك وتطبيق المعايير الموحدة بين الفرق.</td>
+              <td>تعزيز التنوع والتمثيل العادل في القيادة، وتبني قنوات تواصل واضحة تشرك جميع الخلفيات.</td>
+            </tr>
+            <tr data-cat="resource">
+              <td><strong>٣. قلة الموارد</strong></td>
+              <td>نقص الإمكانات المالية أو البشرية أو التقنية اللازمة لبناء نظم الرقابة والبنية المؤسسية.</td>
+              <td>رفع كفاءة الأداء التشغيلي عبر توجيه الموارد المتاحة نحو الأولويات دون استنزاف في عمليات عشوائية.</td>
+            </tr>
+            <tr data-cat="human resource">
+              <td><strong>٤. عدم التزام الأفراد بشكل عادل</strong></td>
+              <td>تفاوت درجة التزام الأفراد بتبني معايير الحوكمة يؤدي إلى تباين في النتائج المتحققة داخل المؤسسة.</td>
+              <td>تنظيم دورات تدريبية توعوية للموظفين وكافة العاملين لبناء فهم عميق وشامل يعزز الالتزام الفردي والجماعي.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 6: Types of Governance & Interactive Controls Lab -->
+    <section id="types" class="report-section reveal">
+      <div class="section-head">
+        <p class="section-kicker">سادسًا — النطاقات التطبيقية</p>
+        <h2>أربعة أنواع للحوكمة تتدرج من الأنظمة الرقمية إلى التعاون الدولي</h2>
+        <p class="section-lead">
+          تختلف صور الحوكمة التي تطبقها المؤسسات باختلاف طبيعة عملها وأنشطتها، وتتوزع عبر أربعة أنماط متكاملة تغطي التقنية، والكيان المؤسسي، والعمليات اليومية، والشؤون الدولية.
+        </p>
+      </div>
+
+      <div class="types-grid">
+        <!-- Type 1: E-Governance -->
+        <article class="type-card">
+          <div class="type-card-header">
+            <h3>١. الحوكمة الإلكترونية</h3>
+            <span class="stamp"><bdi dir="ltr">E-Governance</bdi></span>
+          </div>
+          <p>
+            تطوير لفهم استخدام تقنيات المعلومات والاتصالات (<bdi dir="ltr">ICT</bdi>) مثل شبكة الإنترنت، والتطبيقات الذكية، والأنظمة السحابية، والتجارة الإلكترونية، والتسويق والأعمال الإلكترونية؛ بهدف مواءمة استراتيجيات تكنولوجيا المعلومات مع أهداف العمل الشاملة، وإدارة المخاطر، وضمان الاستخدام الفعال للتكنولوجيا.
+          </p>
+          <div class="sub-challenges">
+            <span class="dossier-row-label">التحديات الأربع الخاصة بالحوكمة الإلكترونية</span>
+            <ul class="charter-list">
+              <li><strong>الأمن السيبراني وخصوصية البيانات:</strong> خطورة الهجمات السيبرانية واختراق البيانات الشخصية أو التشغيلية.</li>
+              <li><strong>الفجوة الرقمية (<bdi dir="ltr">Digital Divide</bdi>):</strong> تفاوت قدرة الأفراد والشركات أو المناطق النائية على استخدام التكنولوجيا والإنترنت.</li>
+              <li><strong>البنية التحتية والتشريعات:</strong> الحاجة لشبكات اتصال قوية، وإصدار قوانين تدعم المعاملات الرقمية مثل التوقيع الإلكتروني.</li>
+              <li><strong>مقاومة التغيير:</strong> صعوبة تدريب وتمكين الكوادر البشرية المعتادة على العمل التقليدي.</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- Type 2: Corporate Governance -->
+        <article class="type-card">
+          <div class="type-card-header">
+            <h3>٢. الحوكمة المؤسسية</h3>
+            <span class="stamp"><bdi dir="ltr">Corporate Governance</bdi></span>
+          </div>
+          <p>
+            المنظومة المتكاملة من القواعد، والسياسات، والعمليات، والضوابط التي تحدد طريقة التعامل داخل المؤسسة.
+          </p>
+          <ul class="charter-list">
+            <li><strong>تحقيق التوازن بين المصالح:</strong> تشمل المساهمين، ومجلس الإدارة، والإدارة التنفيذية، والموظفين، والعملاء، والمجتمع.</li>
+            <li><strong>ضمان النزاهة والشفافية:</strong> تضمن إدارة الشركة بنزاهة ووضوح لتحقيق أهدافها الإستراتيجية وضمان استدامتها على المدى الطويل.</li>
+          </ul>
+        </article>
+
+        <!-- Type 3: Administrative Governance -->
+        <article class="type-card">
+          <div class="type-card-header">
+            <h3>٣. الحوكمة الإدارية</h3>
+            <span class="stamp"><bdi dir="ltr">Administrative Governance</bdi></span>
+          </div>
+          <p>
+            مجموعة النظم، والمبادئ، والإجراءات التنظيمية التي تسيّر بها العمليات اليومية والداخلية داخل المؤسسة، لضمان اتخاذ القرارات الإدارية بكفاءة وشفافية وفق نطاق محدد من الصلاحيات والمسؤوليات.
+          </p>
+          <ul class="charter-list">
+            <li><strong>الفصل بين المهام (<bdi dir="ltr">Segregation of Duties</bdi>):</strong> منع جمع صلاحيات متعارضة لدى شخص واحد (مثل إعداد المعاملة المالية واعتمادها من نفس الشخص) للحد من مخاطر الأخطاء أو التلاعب.</li>
+            <li><strong>رفع كفاءة الأداء التشغيلي:</strong> توجيه الموارد والإمكانات نحو الأولويات دون استنزاف في عمليات عشوائية.</li>
+            <li><strong>العدالة والشفافية مع الموظفين:</strong> تطبيق معايير واضحة في التقييم، والترقية، والمكافآت بناءً على مؤشرات أداء قياسية (<bdi dir="ltr">KPIs</bdi>).</li>
+          </ul>
+        </article>
+
+        <!-- Type 4: Global Governance -->
+        <article class="type-card">
+          <div class="type-card-header">
+            <h3>٤. الحوكمة العالمية</h3>
+            <span class="stamp"><bdi dir="ltr">Global Governance</bdi></span>
+          </div>
+          <p>
+            إطار عمل يتكون من مجموعة من القوانين، والمؤسسات، والاتفاقيات، والآليات الدولية التي تُدار بها الشؤون العابرة للحدود.
+          </p>
+          <ul class="charter-list">
+            <li><strong>حل المشكلات المشتركة:</strong> معالجة القضايا العابرة للحدود التي لا تستطيع دولة واحدة معالجتها بمفردها.</li>
+            <li><strong>تنسيق التعاون الدولي:</strong> توحيد الجهود عبر الاتفاقيات والمؤسسات الدولية لضمان استقرار المعاملات والمصالح المشتركة.</li>
+          </ul>
+        </article>
+      </div>
+
+      <!-- Comparison Table of the 4 Types -->
+      <div class="table-wrap" aria-label="جدول مقارنة أنواع الحوكمة الأربعة">
+        <table class="charter-table">
+          <thead>
+            <tr>
+              <th>نوع الحوكمة</th>
+              <th>النطاق ومجال التركيز</th>
+              <th>الأدوات والآليات المحورية</th>
+              <th>الغاية المباشرة</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>الإلكترونية</strong></td>
+              <td>نظم المعلومات والتقنيات الرقمية</td>
+              <td>الإنترنت، التطبيقات الذكية، السحابة، التوقيع الإلكتروني</td>
+              <td>مواءمة التقنية مع أهداف العمل وإدارة المخاطر الرقمية</td>
+            </tr>
+            <tr>
+              <td><strong>المؤسسية</strong></td>
+              <td>الكيان الكلي للشركة وعلاقاته</td>
+              <td>القواعد، السياسات، الضوابط الكلية</td>
+              <td>التوازن بين جميع الأطراف وتحقيق الاستدامة والنزاهة</td>
+            </tr>
+            <tr>
+              <td><strong>الإدارية</strong></td>
+              <td>العمليات اليومية والداخلية</td>
+              <td>الفصل بين المهام، الأولويات، مؤشرات <bdi dir="ltr">KPIs</bdi></td>
+              <td>كفاءة القرار التشغيلي ومنع الأخطاء والتلاعب والظلم الوظيفي</td>
+            </tr>
+            <tr>
+              <td><strong>العالمية</strong></td>
+              <td>الشؤون العابرة للحدود بين الدول</td>
+              <td>القوانين والمؤسسات والاتفاقيات الدولية</td>
+              <td>تنسيق التعاون الدولي وحل المشكلات المشتركة</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Interactive Anchor 1: Segregation of Duties Simulator -->
+      <div class="sod-panel">
+        <div class="sod-controls">
+          <div>
+            <span class="stamp">مختبر الحوكمة الإدارية</span>
+            <h3 style="margin-top: var(--space-xs);">محاكاة آلية الفصل بين المهام (<bdi dir="ltr">Segregation of Duties</bdi>)</h3>
+            <p class="section-lead">بدّل بين نمطي الصلاحية لملاحظة أثر جمع المهام المتعارضة مقابل فصلها في دورة المعاملة المالية.</p>
+          </div>
+          <div class="filter-row" role="group" aria-label="وضع الصلاحيات">
+            <button type="button" id="btn-sod-unsafe" class="btn btn-secondary" aria-pressed="false" onclick="setSodMode('unsafe')">تركيز الصلاحيات (دون فصل)</button>
+            <button type="button" id="btn-sod-safe" class="btn btn-secondary" aria-pressed="true" onclick="setSodMode('safe')">تطبيق الفصل بين المهام</button>
+          </div>
+        </div>
+
+        <div class="sod-flow" id="sod-flow-grid">
+          <div id="sod-step-1" class="sod-stage safe">
+            <span class="dossier-row-label">المرحلة ١: إعداد المعاملة المالية</span>
+            <strong id="sod-owner-1">المسؤول: موظف المحاسبة (أ)</strong>
+            <p id="sod-note-1">يقوم بإدخال الفاتورة وإرفاق مستندات الصرف المبدئية.</p>
+          </div>
+          <div id="sod-step-2" class="sod-stage safe">
+            <span class="dossier-row-label">المرحلة ٢: المراجعة والتحقق</span>
+            <strong id="sod-owner-2">المسؤول: المدقق المالي (ب)</strong>
+            <p id="sod-note-2">يفحص صحة المستندات ومطابقتها للميزانية والصلاحيات.</p>
+          </div>
+          <div id="sod-step-3" class="sod-stage safe">
+            <span class="dossier-row-label">المرحلة ٣: الاعتماد النهائي للصرف</span>
+            <strong id="sod-owner-3">المسؤول: المدير المالي (ج)</strong>
+            <p id="sod-note-3">يعتمد الصرف نهائيًا بناءً على توثيق المستقلين في المرحلتين السابقتين.</p>
+          </div>
+        </div>
+
+        <div id="sod-verdict" class="sod-verdict" aria-live="polite">
+          <strong>النتيجة الرقابية (وضع سليم):</strong> توزيع الإعداد والمراجعة والاعتماد على أطراف مستقلة يمنع جمع صلاحيات متعارضة لدى شخص واحد، ويحد بفاعلية من مخاطر الأخطاء الحسابية أو التلاعب المالي.
+        </div>
+      </div>
+
+      <!-- Interactive Anchor 2: Diagnostic Case Lab -->
+      <div class="quiz-panel">
+        <div class="quiz-header">
+          <div>
+            <span class="stamp">تطبيق مفاهيمي</span>
+            <h3 style="margin-top: var(--space-xs);">تشخيص حالات تطبيقية في الحوكمة</h3>
+            <p class="section-lead">اختر التشخيص أو المعالجة الأنسب لكل حالة مؤسسية وفق ما ورد في الميثاق.</p>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: var(--space-md); align-items: center;">
+            <span class="quiz-score" id="quiz-score-display">النتيجة: ٠ / ٥</span>
+            <button type="button" id="quiz-reset-btn" class="btn btn-secondary" onclick="resetQuiz(this)">إعادة ضبط الإجابات</button>
+          </div>
+        </div>
+
+        <div id="quiz-container" style="display: grid; gap: var(--space-md);"></div>
+      </div>
+    </section>
+
+    <footer class="report-footer">
+      <p>
+        مصدر المادة العلمية: المادة التعليمية المرفقة حول الحوكمة ومبادئها وتطبيقاتها في المنظمات (01.pdf).
+      </p>
+    </footer>
+  </main>
+
+  <script>
+    const STAKEHOLDERS = {
+      board: {
+        tag: `الطرف الأول — السلطة العليا`,
+        title: `مجلس الإدارة`,
+        desc: `السلطة العليا المكلفة بالتوجيه الإستراتيجي، وتعيين التنفيذيين، ومراقبة أداء الشركة لضمان مصالح الملاك.`,
+        fn: `رسم الإستراتيجية العامة، اختيار القيادة التنفيذية، وفرض الرقابة المؤسسية على الأداء.`,
+        relations: `يرتبط بالمساهمين عبر حماية استثماراتهم، وبالإدارة التنفيذية عبر التوجيه والمساءلة الدورية.`
+      },
+      exec: {
+        tag: `الطرف الثاني — التنفيذ اليومي`,
+        title: `الإدارة التنفيذية`,
+        desc: `الرئيس التنفيذي والفريق الإداري المسؤول عن إدارة العمليات اليومية وتنفيذ إستراتيجيات المجلس والقرارات.`,
+        fn: `ترجمة التوجيهات الإستراتيجية لمجلس الإدارة إلى عمليات يومية منضبطة وإدارة الموارد التشغيلية.`,
+        relations: `تخضع لرقابة ومساءلة مجلس الإدارة، وتقود الموظفين والقوى العاملة لتحقيق الأهداف المحددة.`
+      },
+      shareholders: {
+        tag: `الطرف الثالث — الملاك`,
+        title: `المساهمون`,
+        desc: `أصحاب المصلحة الذين يمتلكون حصصًا في المنظمة ويتطلعون إلى عائد عادل وحماية استثماراتهم.`,
+        fn: `توفير رأس المال والمساهمة في تكوين الجمعية العمومية التي تحمي حقوقها عبر الشفافية والمساءلة.`,
+        relations: `يمثل مجلس الإدارة مصالحهم، وتضمن لهم الحوكمة حماية أموالهم من التلاعب أو سوء الإدارة.`
+      },
+      employees: {
+        tag: `الطرف الرابع — القوى التشغيلية`,
+        title: `الموظفون والقوى العاملة`,
+        desc: `يشمل الموظفين والعاملين في المنظمة الذين ينفذون الخدمات ويتفاعلون مباشرة مع المراجعين والأنظمة.`,
+        fn: `المشاركة في تقديم الخدمات بكفاءة، وإبداء الرأي والمشاركة في القرارات الداخلية والخارجية.`,
+        relations: `تكفل لهم الحوكمة الإدارية العدالة والشفافية في التقييم والترقية عبر مؤشرات أداء قياسية (KPIs).`
+      },
+      community: {
+        tag: `الطرف الخامس — المحيط العام`,
+        title: `المجتمع والجمهور العام`,
+        desc: `يتأثرون بأداء المنظمة ونتائج أعمالها، ويمكن أن يكونوا جزءًا أصيلًا من أصحاب المصلحة.`,
+        fn: `تشكيل البيئة المجتمعية المستفيدة من شفافية المنظمة والتزامها بالقانون والمسؤولية العامة.`,
+        relations: `تسهم الحوكمة المؤسسية في موازنة مصالحهم مع مصالح المساهمين والمستثمرين بشكل عادل.`
+      }
+    };
+
+    const STAKEHOLDER_LINKS = {
+      board: [`link-board-exec`, `link-board-shareholders`, `link-board-hub`],
+      exec: [`link-board-exec`, `link-exec-employees`, `link-exec-shareholders`, `link-exec-hub`],
+      shareholders: [`link-board-shareholders`, `link-shareholders-community`, `link-exec-shareholders`, `link-shareholders-hub`],
+      employees: [`link-exec-employees`, `link-employees-community`, `link-employees-hub`],
+      community: [`link-shareholders-community`, `link-employees-community`, `link-community-hub`]
+    };
+
+    const PRINCIPLES = {
+      participation: {
+        badge: `المبدأ الأول — حجر الأساس`,
+        title: `المشاركة`,
+        summary: `تعد مشاركة الأطراف المعنية حجر الأساس في الحوكمة؛ فهي تضمن عدم احتكار القرار وتدفع نحو خدمة المستفيدين بكفاءة.`,
+        points: [
+          `عمل القادة والعاملين معًا لخدمة المراجعين وتسهيل إجراءات حصولهم على الخدمات المقدمة.`,
+          `مشاركة العاملين في اتخاذ القرارات وإبداء الرأي بالشؤون الداخلية والخارجية في المنظمة.`,
+          `تعزيز التواصل عبر اجتماعات دورية واستطلاعات الرأي للموظفين والمستثمرين والمجتمع.`
+        ]
+      },
+      law: {
+        badge: `المبدأ الثاني — المرجعية النظامية`,
+        title: `القانون`,
+        summary: `الالتزام الصارم بالقوانين واللوائح المنظمة للعمل، والتعامل مع جميع أصحاب المصلحة بما يوافق النظام المعتمد.`,
+        points: [
+          `تقليل فرص الفساد والتجاوزات الإدارية والمالية من خلال تطبيق القوانين والمبادئ.`,
+          `حماية التعاملات الرقمية في الحوكمة الإلكترونية عبر تشريعات مثل التوقيع الإلكتروني.`
+        ]
+      },
+      transparency: {
+        badge: `المبدأ الثالث — الوضوح والإفصاح`,
+        title: `الشفافية`,
+        summary: `كشف الأمور المالية والإدارية بوضوح يتيح لجميع الأطراف رؤية حقيقة الأداء واتخاذ القرارات المبنية على الثقة.`,
+        points: [
+          `تسهم الشفافية بصورة مباشرة في تحقيق مستوى عالٍ من المساءلة داخل المؤسسة.`,
+          `تطبيق معايير واضحة ومعلنة في تقييم الموظفين والترقيات والمكافآت.`
+        ]
+      },
+      accountability: {
+        badge: `المبدأ الرابع — المحاسبة والمسؤولية`,
+        title: `المساءلة`,
+        summary: `تحمّل القادة والمسؤولين كامل المسؤولية عن قراراتهم وأفعالهم، والاستعداد لتقديم التقارير والمحاسبة عن أدائهم.`,
+        points: [
+          `إعطاء تفسيرات وحقائق موثقة حول الإجراءات التي تمت أو لم تتم.`,
+          `استجواب المعنيين عن نتائج أعمالهم وأدائهم بما يتوافق مع الوظائف المسندة إليهم ويضمن عدم التقصير.`,
+          `تحديد مسؤوليات الأفراد والجهات وضمان تقديم تقارير دورية عبر آليات الرقابة.`
+        ]
+      },
+      management: {
+        badge: `المبدأ الخامس — الانضباط المؤسسي`,
+        title: `الإدارة الفعالة`,
+        summary: `وجود نظام إدارة فعال يتماشى مع المعايير والممارسات الحديثة، يضمن تحقيق الأهداف المحددة على أكمل وجه.`,
+        points: [
+          `الإيفاء بمتطلبات أصحاب المصلحة والتعامل مع مختلف الأطراف بما يوافق النظام بصورة متساوية ومنصفة.`,
+          `توجيه الموارد والإمكانات نحو الأولويات دون استنزاف في عمليات عشوائية.`
+        ]
+      },
+      vision: {
+        badge: `المبدأ السادس — التوجيه طويل الأمد`,
+        title: `تطبيق الرؤية الإستراتيجية للمؤسسة`,
+        summary: `ربط القرارات اليومية والأنظمة التقنية بالتوجه بعيد المدى للمنظمة لضمان الاستدامة والنمو.`,
+        points: [
+          `يتولى مجلس الإدارة التوجيه الإستراتيجي ومراقبة التنفيذ بما يحمي مصالح الملاك والمستثمرين.`,
+          `تعمل الحوكمة الإلكترونية على مواءمة استراتيجيات تكنولوجيا المعلومات مع أهداف العمل الشاملة.`
+        ]
+      },
+      quality: {
+        badge: `المبدأ السابع — معيار الإنجاز`,
+        title: `ضمان تحقيق الجودة`,
+        summary: `الارتقاء بمستوى الخدمات والعمليات الداخلية وفق معايير قياسية تضمن رضا المتعاملين واستدامة الأداء.`,
+        points: [
+          `ربط جودة الأداء الوظيفي بمؤشرات أداء قياسية (KPIs) عادلة وموضوعية.`,
+          `تسهيل حصول المراجعين على الخدمات المقدمة عبر تكامل جهود القادة والعاملين.`
+        ]
+      },
+      responsiveness: {
+        badge: `المبدأ الثامن — التوازن والمرونة`,
+        title: `التجاوب والتوافق`,
+        summary: `القدرة على الاستجابة لمتطلبات أصحاب المصلحة والتوفيق بين المصالح المتنوعة بعدالة وتوازن.`,
+        points: [
+          `توجيه الاهتمامات والحقوق لجميع أصحاب المصلحة بشكل عادل دون تحيز لطرف.`,
+          `تشجيع التنوع والتمثيل العادل للجنسيات والخلفيات والمهارات في هياكل القيادة.`
+        ]
+      }
+    };
+
+    const QUIZ_DATA = [
+      {
+        id: `q1`,
+        scenario: `في قسم الحسابات، يقوم الموظف نفسه بإعداد الفاتورة المالية وإدخالها في النظام، ثم يعتمد صرفها نهائيًا دون مراجعة طرف آخر.`,
+        options: [
+          `انتهاك مبدأ الفصل بين المهام في الحوكمة الإدارية`,
+          `تحدي الفجوة الرقمية في الحوكمة الإلكترونية`,
+          `مشكلة اختلاف الثقافة واللغة`
+        ],
+        correct: 0,
+        explanation: `هذا خرق مباشر لآلية الفصل بين المهام (Segregation of Duties) في الحوكمة الإدارية، والتي تمنع جمع صلاحيات متعارضة لدى شخص واحد للحد من الأخطاء والتلاعب.`
+      },
+      {
+        id: `q2`,
+        scenario: `عند تطبيق نظام حوكمة جديد في شركة، أبدى الموظفون تذمرًا وتخوفًا مفضلين البقاء على الإجراءات القديمة المعتادة.`,
+        options: [
+          `نقص التشريعات الخاصة بالتوقيع الإلكتروني`,
+          `مقاومة التغيير وتُعالج بنشر الوعي وشرح الفوائد للعاملين`,
+          `قلة الموارد وتُعالج بوقف التحول المؤسسي`
+        ],
+        correct: 1,
+        explanation: `مقاومة التغيير تنشأ من الخوف من الجديد والارتياح للنظام الحالي، والحل هو نشر الوعي والثقافة وشرح أهمية الحوكمة وفوائدها للمؤسسة والعاملين.`
+      },
+      {
+        id: `q3`,
+        scenario: `أطلقت مؤسسة منصة خدمات رقمية حديثة، لكنها لاحظت عجز سكان المناطق النائية وبعض الشركات الصغيرة عن الاستفادة منها لضعف اتصالهم بالإنترنت.`,
+        options: [
+          `تحدي الفجوة الرقمية (Digital Divide)`,
+          `غياب الحوكمة العالمية العابرة للحدود`,
+          `عدم التزام الأفراد بشكل عادل`
+        ],
+        correct: 0,
+        explanation: `تفاوت قدرة الأفراد والشركات أو المناطق النائية على استخدام التكنولوجيا والإنترنت يُعرف بالفجوة الرقمية ضمن تحديات الحوكمة الإلكترونية.`
+      },
+      {
+        id: `q4`,
+        scenario: `لاحظت الإدارة العليا أن بعض الإدارات تطبق معايير الحوكمة بدقة بينما تتهاون إدارات أخرى نتيجة تفاوت الفهم لمعانيها.`,
+        options: [
+          `انتهاك مبدأ التنافسية التجارية`,
+          `عدم التزام الأفراد بشكل عادل ويُعالج بدورات تدريبية توعوية`,
+          `غياب الفصل بين مجلس الإدارة والمساهمين`
+        ],
+        correct: 1,
+        explanation: `تباين نتائج الحوكمة بسبب تفاوت الالتزام يتطلب تنظيم دورات تدريبية توعوية شاملة لتعزيز الفهم والالتزام الفردي والجماعي.`
+      },
+      {
+        id: `q5`,
+        scenario: `تشترك عدة دول في وضع اتفاقية ملزمة ومؤسسة دولية لتنظيم التعاملات البيئية والتجارية العابرة للحدود لأن كل دولة لا تستطيع معالجتها بمفردها.`,
+        options: [
+          `الحوكمة الإدارية`,
+          `الحوكمة العالمية`,
+          `الحوكمة المؤسسية الداخلية`
+        ],
+        correct: 1,
+        explanation: `الحوكمة العالمية هي الإطار المكون من القوانين والمؤسسات والاتفاقيات الدولية لإدارة الشؤون العابرة للحدود وتنسيق التعاون الدولي.`
+      }
+    ];
+
+    const quizAnswers = {};
+
+    function selectStakeholder(key) {
+      const data = STAKEHOLDERS[key];
+      if (!data) return;
+
+      const allButtons = document.querySelectorAll('.stakeholder-pill-btn');
+      allButtons.forEach(function(btn) {
+        btn.setAttribute('aria-pressed', btn.dataset.party === key ? 'true' : 'false');
+      });
+
+      const nodeKeys = Object.keys(STAKEHOLDERS);
+      nodeKeys.forEach(function(k) {
+        const node = document.getElementById('node-' + k);
+        if (!node) return;
+        const rect = node.querySelector('rect');
+        const texts = node.querySelectorAll('text');
+        const isActive = k === key;
+        if (rect) {
+          rect.setAttribute('fill', isActive ? 'var(--primary)' : 'var(--surface-container-low)');
+          rect.setAttribute('stroke', isActive ? 'var(--outline)' : 'var(--outline-variant)');
+          rect.setAttribute('stroke-width', isActive ? '2' : '1.5');
+        }
+        if (texts.length >= 2) {
+          texts[0].setAttribute('fill', isActive ? 'var(--on-primary)' : 'var(--primary)');
+          texts[1].setAttribute('fill', isActive ? 'var(--brass-on-navy)' : 'var(--on-surface-variant)');
+        }
+      });
+
+      const activeLinks = STAKEHOLDER_LINKS[key] || [];
+      const allLinkEls = document.querySelectorAll('.svg-link');
+      allLinkEls.forEach(function(line) {
+        const isLinked = activeLinks.indexOf(line.id) !== -1;
+        line.setAttribute('stroke', isLinked ? 'var(--primary)' : 'var(--data-context)');
+        line.setAttribute('stroke-width', isLinked ? '2.5' : '1.25');
+        line.setAttribute('opacity', isLinked ? '1' : '0.45');
+      });
+
+      const tagEl = document.getElementById('dossier-tag');
+      const titleEl = document.getElementById('dossier-title');
+      const descEl = document.getElementById('dossier-desc');
+      const fnEl = document.getElementById('dossier-function');
+      const relEl = document.getElementById('dossier-relations');
+
+      if (tagEl) tagEl.textContent = data.tag;
+      if (titleEl) titleEl.textContent = data.title;
+      if (descEl) descEl.textContent = data.desc;
+      if (fnEl) fnEl.textContent = data.fn;
+      if (relEl) relEl.textContent = data.relations;
+    }
+
+    function handleNodeKey(event, key) {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        selectStakeholder(key);
+      }
+    }
+
+    function selectPrinciple(key) {
+      const data = PRINCIPLES[key];
+      if (!data) return;
+
+      const btns = document.querySelectorAll('.principle-btn');
+      btns.forEach(function(btn) {
+        btn.setAttribute('aria-pressed', btn.dataset.principle === key ? 'true' : 'false');
+      });
+
+      const badgeEl = document.getElementById('principle-badge');
+      const titleEl = document.getElementById('principle-title');
+      const summaryEl = document.getElementById('principle-summary');
+      const listEl = document.getElementById('principle-points');
+
+      if (badgeEl) badgeEl.textContent = data.badge;
+      if (titleEl) titleEl.textContent = data.title;
+      if (summaryEl) summaryEl.textContent = data.summary;
+      if (listEl) {
+        listEl.innerHTML = data.points.map(function(pt) {
+          return '<li>' + pt + '</li>';
+        }).join('');
+      }
+    }
+
+    function filterChallenges(category) {
+      const filterBtns = document.querySelectorAll('[data-filter]');
+      filterBtns.forEach(function(btn) {
+        btn.setAttribute('aria-pressed', btn.dataset.filter === category ? 'true' : 'false');
+      });
+
+      const rows = document.querySelectorAll('#challenges-tbody tr');
+      rows.forEach(function(row) {
+        const cats = (row.dataset.cat || '').split(' ');
+        const show = category === 'all' || cats.indexOf(category) !== -1;
+        row.style.display = show ? '' : 'none';
+      });
+    }
+
+    function setSodMode(mode) {
+      const btnUnsafe = document.getElementById('btn-sod-unsafe');
+      const btnSafe = document.getElementById('btn-sod-safe');
+      const step1 = document.getElementById('sod-step-1');
+      const step2 = document.getElementById('sod-step-2');
+      const step3 = document.getElementById('sod-step-3');
+      const owner1 = document.getElementById('sod-owner-1');
+      const owner2 = document.getElementById('sod-owner-2');
+      const owner3 = document.getElementById('sod-owner-3');
+      const note1 = document.getElementById('sod-note-1');
+      const note2 = document.getElementById('sod-note-2');
+      const note3 = document.getElementById('sod-note-3');
+      const verdict = document.getElementById('sod-verdict');
+
+      const isSafe = mode === 'safe';
+      if (btnSafe) btnSafe.setAttribute('aria-pressed', isSafe ? 'true' : 'false');
+      if (btnUnsafe) btnUnsafe.setAttribute('aria-pressed', isSafe ? 'false' : 'true');
+
+      [step1, step2, step3].forEach(function(el) {
+        if (!el) return;
+        el.classList.remove('safe', 'risk');
+        el.classList.add(isSafe ? 'safe' : 'risk');
+      });
+
+      if (isSafe) {
+        if (owner1) owner1.textContent = `المسؤول: موظف المحاسبة (أ)`;
+        if (owner2) owner2.textContent = `المسؤول: المدقق المالي (ب)`;
+        if (owner3) owner3.textContent = `المسؤول: المدير المالي (ج)`;
+        if (note1) note1.textContent = `يقوم بإدخال الفاتورة وإرفاق مستندات الصرف المبدئية.`;
+        if (note2) note2.textContent = `يفحص صحة المستندات ومطابقتها للميزانية والصلاحيات.`;
+        if (note3) note3.textContent = `يعتمد الصرف نهائيًا بناءً على توثيق المستقلين في المرحلتين السابقتين.`;
+        if (verdict) {
+          verdict.classList.remove('risk');
+          verdict.innerHTML = `<strong>النتيجة الرقابية (وضع سليم):</strong> توزيع الإعداد والمراجعة والاعتماد على أطراف مستقلة يمنع جمع صلاحيات متعارضة لدى شخص واحد، ويحد بفاعلية من مخاطر الأخطاء الحسابية أو التلاعب المالي.`;
+        }
+      } else {
+        if (owner1) owner1.textContent = `المسؤول: الموظف نفسه (أ)`;
+        if (owner2) owner2.textContent = `المسؤول: غائب (تخطي التدقيق المستقل)`;
+        if (owner3) owner3.textContent = `المسؤول: الموظف نفسه (أ)`;
+        if (note1) note1.textContent = `يُعد المعاملة المالية ويدخل بيانات المستفيد والمبلغ.`;
+        if (note2) note2.textContent = `لا توجد رقابة مستقلة؛ الشخص الذي أعد المعاملة هو من يقيّم صحتها.`;
+        if (note3) note3.textContent = `يعتمد الصرف لنفس المعاملة دون حاجز رقابي ثانٍ.`;
+        if (verdict) {
+          verdict.classList.add('risk');
+          verdict.innerHTML = `<strong>تحذير رقابي (خرق للحوكمة الإدارية):</strong> جمع إعداد المعاملة المالية واعتمادها لدى شخص واحد يفتح الباب أمام الأخطاء غير المكتشفة والتلاعب المالي وتعارض المصالح.`;
+        }
+      }
+    }
+
+    function renderQuiz() {
+      const container = document.getElementById('quiz-container');
+      if (!container) return;
+
+      let score = 0;
+      const html = QUIZ_DATA.map(function(item, qIdx) {
+        const chosen = quizAnswers[item.id];
+        const hasAnswered = typeof chosen === 'number';
+        const isCorrect = hasAnswered && chosen === item.correct;
+        if (isCorrect) score += 1;
+
+        const optionsHtml = item.options.map(function(opt, oIdx) {
+          let cls = 'quiz-opt-btn';
+          if (hasAnswered) {
+            if (oIdx === item.correct) {
+              cls += ' selected-correct';
+            } else if (oIdx === chosen) {
+              cls += ' selected-wrong';
+            }
+          }
+          return '<button type="button" class="' + cls + '" onclick="answerQuiz(\'' + item.id + '\', ' + oIdx + ')">' + opt + '</button>';
+        }).join('');
+
+        let feedbackHtml = '';
+        if (hasAnswered) {
+          const fbClass = isCorrect ? 'quiz-feedback correct' : 'quiz-feedback wrong';
+          const prefix = isCorrect ? 'تشخيص صحيح: ' : 'تشخيص غير دقيق: ';
+          feedbackHtml = '<div class="' + fbClass + '" aria-live="polite"><strong>' + prefix + '</strong>' + item.explanation + '</div>';
+        }
+
+        return (
+          '<div class="quiz-item">' +
+            '<div>' +
+              '<span class="dossier-row-label">حالة رقم ' + (qIdx + 1) + '</span>' +
+              '<p style="margin-top: var(--space-xs); font-weight: 500;">' + item.scenario + '</p>' +
+            '</div>' +
+            '<div class="quiz-options">' + optionsHtml + '</div>' +
+            feedbackHtml +
+          '</div>'
+        );
+      }).join('');
+
+      container.innerHTML = html;
+
+      const scoreEl = document.getElementById('quiz-score-display');
+      if (scoreEl) {
+        scoreEl.textContent = 'النتيجة: ' + score + ' / ' + QUIZ_DATA.length;
+      }
+    }
+
+    function answerQuiz(id, optionIdx) {
+      quizAnswers[id] = optionIdx;
+      renderQuiz();
+      const resetBtn = document.getElementById('quiz-reset-btn');
+      if (resetBtn) {
+        resetBtn.dataset.armed = 'false';
+        resetBtn.textContent = `إعادة ضبط الإجابات`;
+      }
+    }
+
+    function resetQuiz(btn) {
+      if (!btn) return;
+      if (Object.keys(quizAnswers).length === 0) return;
+
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `اضغط مرة أخرى لتأكيد المسح`;
+        return;
+      }
+
+      btn.dataset.armed = 'false';
+      btn.textContent = `إعادة ضبط الإجابات`;
+      Object.keys(quizAnswers).forEach(function(k) {
+        delete quizAnswers[k];
+      });
+      renderQuiz();
+    }
+
+    function initReveals() {
+      const items = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) {
+        items.forEach(function(el) { el.classList.add('visible'); });
+        return;
+      }
+      const observer = new IntersectionObserver(function(entries, obs) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+
+      items.forEach(function(el) {
+        observer.observe(el);
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+      selectStakeholder('board');
+      selectPrinciple('participation');
+      setSodMode('safe');
+      renderQuiz();
+      initReveals();
+    });
+  </script>
+<div id="itg-pdf-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="itg-pdf-title">
+  <div class="itg-pdf-modal">
+    <div class="itg-pdf-head">
+      <h3 class="itg-pdf-title" id="itg-pdf-title">معاينة ملف PDF</h3>
+      <div class="itg-pdf-actions">
+        <a class="itg-pdf-btn itg-pdf-btn-gold" id="itg-pdf-newtab" href="#" target="_blank" rel="noopener">↗ فتح في علامة تبويب جديدة</a>
+        <a class="itg-pdf-btn" id="itg-pdf-download" href="#" download>↓ تنزيل PDF</a>
+        <button type="button" class="itg-pdf-btn" id="itg-pdf-close" aria-label="إغلاق المعاينة">✕ إغلاق</button>
+      </div>
+    </div>
+    <iframe class="itg-pdf-frame" id="itg-pdf-frame" title="عارض ملف PDF"></iframe>
+    <div class="itg-pdf-foot">
+      <span>إذا لم يظهر الملف داخل الإطار على متصفح الهاتف، استخدم <a id="itg-pdf-foot-tab" href="#" target="_blank" rel="noopener">فتح في علامة تبويب جديدة</a> أو <a id="itg-pdf-foot-dl" href="#" download>تنزيل الملف</a>.</span>
+      <span dir="ltr" id="itg-pdf-fname"></span>
+    </div>
+  </div>
+</div>
+<script id="itg-pdf-modal-script">
+  (function () {
+    const backdrop = document.getElementById('itg-pdf-modal-backdrop');
+    if (!backdrop) return;
+    const frame = document.getElementById('itg-pdf-frame');
+    const titleEl = document.getElementById('itg-pdf-title');
+    const fnameEl = document.getElementById('itg-pdf-fname');
+    const newTabBtn = document.getElementById('itg-pdf-newtab');
+    const dlBtn = document.getElementById('itg-pdf-download');
+    const footTab = document.getElementById('itg-pdf-foot-tab');
+    const footDl = document.getElementById('itg-pdf-foot-dl');
+    const closeBtn = document.getElementById('itg-pdf-close');
+
+    function openPdf(href, title) {
+      let decoded = href;
+      try { decoded = decodeURIComponent(href.split('/').pop() || href); } catch (e) {}
+      titleEl.textContent = title || decoded;
+      fnameEl.textContent = decoded;
+      frame.src = href;
+      newTabBtn.href = href;
+      dlBtn.href = href;
+      footTab.href = href;
+      footDl.href = href;
+      backdrop.classList.add('is-open');
+      document.body.classList.add('itg-pdf-open');
+      closeBtn.focus();
+    }
+
+    function closePdf() {
+      backdrop.classList.remove('is-open');
+      document.body.classList.remove('itg-pdf-open');
+      frame.src = 'about:blank';
+    }
+
+    document.addEventListener('click', function (e) {
+      const link = e.target.closest('a[href]');
+      if (!link || link.hasAttribute('download')) return;
+      if (link.closest('#itg-pdf-modal-backdrop')) return;
+      const href = link.getAttribute('href') || '';
+      if (!/\.pdf($|[?#])/i.test(href)) return;
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.button === 1) return;
+      e.preventDefault();
+      openPdf(href, link.getAttribute('title') || document.title);
+    });
+
+    closeBtn.addEventListener('click', closePdf);
+    backdrop.addEventListener('click', function (e) {
+      if (e.target === backdrop) closePdf();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && backdrop.classList.contains('is-open')) closePdf();
+    });
+  })();
+</script>
+</body>
+</html>

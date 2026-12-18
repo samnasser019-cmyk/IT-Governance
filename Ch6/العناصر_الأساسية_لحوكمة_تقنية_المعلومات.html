@@ -1,0 +1,2858 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="charter">
+  <title>الركائز الخمس لحوكمة تقنية المعلومات — الميثاق المؤسسي وتوزيع الأدوار</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="../assets/favicon-64.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces — Charter */
+      --background: #f7f4ec;
+      --surface-container-low: #fffdf8;
+      --surface-container: #ece5d4;
+      --surface-container-high: #e3dac4;
+
+      /* Ink */
+      --on-surface: #1c1f26;
+      --on-surface-variant: #4f5360;
+
+      /* Rules */
+      --outline: #b08d57;
+      --outline-variant: #d9cfb8;
+
+      /* Accents */
+      --primary: #14213d;
+      --on-primary: #f7f4ec;
+      --primary-container: #e3e6ee;
+      --on-primary-container: #14213d;
+      --secondary: #2d5a4a;
+      --on-secondary: #fffdf8;
+      --secondary-container: #e3ece8;
+      --tertiary: #8a6a35;
+      --tertiary-container: #f3ead8;
+      --error: #9b2c2c;
+      --on-error: #f7f4ec;
+      --error-container: #f6e4e4;
+
+      /* Data series */
+      --data-1: #14213d;
+      --data-2: #8a6a35;
+      --data-3: #2d5a4a;
+      --data-4: #5b7aa0;
+      --data-context: #c2bba9;
+
+      /* Derived tokens */
+      --title-brass: color-mix(in srgb, var(--outline) 78%, var(--on-primary));
+      --title-lede: color-mix(in srgb, var(--on-primary) 82%, var(--primary));
+      --title-rule: color-mix(in srgb, var(--outline) 45%, var(--primary));
+      --hover-fill: color-mix(in srgb, var(--primary) 6%, var(--surface-container-low));
+
+      /* Fonts (Arabic first per RTL guidelines) */
+      --font-headline: 'Amiri', 'IBM Plex Sans Arabic', serif;
+      --font-body: 'IBM Plex Sans Arabic', sans-serif;
+      --font-label: 'IBM Plex Sans Arabic', 'IBM Plex Mono', monospace;
+      --font-mono: 'IBM Plex Mono', 'IBM Plex Sans Arabic', monospace;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.125rem;
+      --rounded-full: 0.125rem;
+
+      /* Style effects */
+      --brass-rule: 2px solid var(--outline);
+      --brass-rule-heavy: 3px solid var(--outline);
+      --hairline: 1px solid var(--outline-variant);
+      --navy-rule: 2px solid var(--primary);
+      --leaf-underline: 0 1px 0 var(--outline-variant);
+
+      /* Shared tokens */
+      --positive: var(--secondary);
+      --warning: var(--tertiary);
+      --focus: var(--primary);
+
+      /* Narrative Type Scale */
+      --display-size: clamp(2.25rem, 1.35rem + 3.4vw, 3.75rem);
+      --headline-size: clamp(1.65rem, 1.15rem + 1.8vw, 2.35rem);
+      --subhead-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.4375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.22vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Skip link */
+    .skip-link {
+      position: absolute;
+      inset-inline-start: var(--space-md);
+      top: -100px;
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      z-index: 100;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .skip-link:focus {
+      top: var(--space-md);
+    }
+
+    /* Layout shell */
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding-inline: var(--space-lg);
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding-block: var(--space-xl) var(--space-3xl);
+      max-width: 1180px;
+      margin: 0 auto;
+      padding-inline: var(--space-lg);
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography helpers */
+    h1, h2, h3, h4 {
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    p {
+      margin: 0 0 var(--space-md);
+      max-width: 68ch;
+    }
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums lining-nums;
+    }
+
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--tertiary);
+      letter-spacing: 0;
+      text-transform: none;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .stamp-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      border: 1px solid var(--outline);
+      background: transparent;
+      color: var(--tertiary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      letter-spacing: 0;
+      text-transform: none;
+      white-space: nowrap;
+    }
+
+    .stamp-tag--positive {
+      border-color: var(--secondary);
+      color: var(--secondary);
+      background: var(--secondary-container);
+    }
+
+    .stamp-tag--navy {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: var(--primary-container);
+    }
+
+    /* 1. Navy Title Band (Charter Treatment #1 & #2) */
+    .title-band {
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-2xl) 0 var(--space-xl);
+      border-bottom: var(--brass-rule-heavy);
+    }
+
+    .title-band-inner {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: end;
+    }
+
+    .title-band .kicker {
+      color: var(--title-brass);
+      margin-bottom: var(--space-md);
+    }
+
+    .title-band h1 {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--display-size);
+      line-height: 1.15;
+      color: var(--on-primary);
+      padding-bottom: var(--space-md);
+      border-bottom: 1px solid var(--outline);
+      margin-bottom: var(--space-md);
+    }
+
+    .title-band .lede {
+      font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+      line-height: 1.65;
+      color: var(--title-lede);
+      max-width: 60ch;
+    }
+
+    .charter-meta-panel {
+      background: color-mix(in srgb, var(--on-primary) 5%, var(--primary));
+      border-top: var(--brass-rule);
+      border-bottom: 1px solid var(--title-rule);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .charter-meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-md);
+      padding-block: var(--space-xs);
+      border-bottom: 1px solid var(--title-rule);
+      font-size: var(--label-size);
+    }
+    .charter-meta-row:last-child {
+      border-bottom: none;
+    }
+    .charter-meta-label {
+      color: var(--title-brass);
+      font-weight: 600;
+    }
+    .charter-meta-val {
+      color: var(--on-primary);
+      font-weight: 500;
+      text-align: end;
+    }
+
+    /* Inline Anchor Nav Strip inside header bottom */
+    .charter-nav {
+      margin-top: var(--space-xl);
+      padding-top: var(--space-md);
+      border-top: 1px solid var(--title-rule);
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm) var(--space-lg);
+      align-items: center;
+    }
+    .charter-nav a {
+      color: var(--title-lede);
+      text-decoration: none;
+      font-size: var(--label-size);
+      font-weight: 600;
+      padding-block: var(--space-xs);
+      border-bottom: 2px solid transparent;
+      transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+    }
+    .charter-nav a:hover,
+    .charter-nav a:focus-visible {
+      color: var(--on-primary);
+      border-bottom-color: var(--outline);
+    }
+
+    /* Executive Summary Figure Row (Charter Treatment #3 & #4) */
+    .figures-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .figure-card {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .figure-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+
+    .figure-value {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: clamp(1.75rem, 1.35rem + 1.2vw, 2.25rem);
+      line-height: 1.2;
+      font-variant-numeric: tabular-nums lining-nums;
+      color: var(--on-surface);
+    }
+
+    .figure-delta {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--tertiary);
+      margin-top: var(--space-xs);
+    }
+    .figure-delta--positive {
+      color: var(--secondary);
+    }
+
+    /* Section Head (Charter Treatment #5) */
+    .section-block {
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .section-head {
+      border-top: var(--brass-rule);
+      padding-top: var(--space-md);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .section-head h2 {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--headline-size);
+      line-height: 1.22;
+      color: var(--on-surface);
+    }
+
+    .section-subtitle {
+      color: var(--on-surface-variant);
+      font-size: var(--body-size);
+      max-width: 68ch;
+      margin: 0;
+    }
+
+    /* Editorial Asymmetric Two-Column Composition */
+    .split-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .split-layout--balanced {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    }
+
+    .editorial-aside {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .editorial-aside h3 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      color: var(--primary);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--hairline);
+    }
+
+    /* Callout Note */
+    .charter-note {
+      background: var(--surface-container-low);
+      border-inline-start: 3px solid var(--primary);
+      border-top: var(--hairline);
+      border-bottom: var(--hairline);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded);
+    }
+    .charter-note strong {
+      color: var(--primary);
+    }
+
+    /* Tables (Charter style: no vertical lines, high-cream header band, hairline dividers) */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      border-radius: var(--rounded);
+    }
+
+    table.charter-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: start;
+      font-size: 0.95rem;
+    }
+
+    .charter-table thead th {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: var(--space-md) var(--space-md);
+      border-bottom: var(--brass-rule);
+      text-align: start;
+      white-space: nowrap;
+    }
+
+    .charter-table tbody td {
+      padding: var(--space-md);
+      border-bottom: var(--hairline);
+      vertical-align: top;
+      color: var(--on-surface);
+    }
+
+    .charter-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .charter-table tbody tr:hover {
+      background: var(--hover-fill);
+    }
+
+    .charter-table .row-dimmed {
+      opacity: 0.42;
+      transition: opacity var(--dur-short) var(--ease-out);
+    }
+
+    /* Buttons (Charter: 2px corners, solid navy primary, 1px navy outline secondary) */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover {
+      background: color-mix(in srgb, var(--primary) 86%, var(--on-surface));
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+    .btn-secondary:hover {
+      background: var(--primary-container);
+    }
+
+    .btn-secondary[aria-pressed="true"],
+    .filter-btn[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .btn-subtle {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border-color: var(--outline-variant);
+    }
+    .btn-subtle:hover {
+      background: var(--surface-container-high);
+    }
+
+    .btn-danger-outline {
+      background: transparent;
+      color: var(--error);
+      border-color: var(--error);
+    }
+    .btn-danger-outline:hover {
+      background: var(--error-container);
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Interactive Five-Pillar Diagram & Inspector */
+    .pillar-explorer {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.1fr);
+      gap: var(--space-xl);
+      align-items: stretch;
+    }
+
+    .diagram-stage {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+      min-height: 430px;
+    }
+
+    .diagram-caption {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      border-top: var(--hairline);
+      padding-top: var(--space-sm);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .pillar-svg {
+      width: 100%;
+      height: auto;
+      max-height: 390px;
+      display: block;
+    }
+
+    .svg-node-btn {
+      cursor: pointer;
+    }
+    .svg-node-btn rect.node-bg {
+      fill: var(--surface-container-low);
+      stroke: var(--outline);
+      stroke-width: 1.5;
+      transition: fill var(--dur-micro) var(--ease-out), stroke var(--dur-micro) var(--ease-out);
+    }
+    .svg-node-btn:hover rect.node-bg {
+      fill: var(--primary-container);
+      stroke: var(--primary);
+    }
+    .svg-node-btn.is-active rect.node-bg {
+      fill: var(--primary);
+      stroke: var(--outline);
+      stroke-width: 2;
+    }
+    .svg-node-btn text.node-num {
+      fill: var(--tertiary);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+    }
+    .svg-node-btn.is-active text.node-num {
+      fill: var(--title-brass);
+    }
+    .svg-node-btn text.node-title {
+      fill: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+    .svg-node-btn.is-active text.node-title {
+      fill: var(--on-primary);
+    }
+    .svg-node-btn text.node-en {
+      fill: var(--on-surface-variant);
+      font-family: var(--font-mono);
+      font-size: 10px;
+    }
+    .svg-node-btn.is-active text.node-en {
+      fill: var(--title-lede);
+    }
+
+    .pillar-quick-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .pillar-inspector {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .inspector-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: start;
+      gap: var(--space-md);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-md);
+    }
+
+    .inspector-header h3 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: clamp(1.375rem, 1.15rem + 0.7vw, 1.75rem);
+      color: var(--primary);
+      line-height: 1.25;
+    }
+
+    .inspector-question {
+      background: var(--surface-container);
+      border-inline-start: 3px solid var(--outline);
+      padding: var(--space-sm) var(--space-md);
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+
+    .inspector-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-md);
+    }
+
+    .inspector-box {
+      border-top: var(--hairline);
+      padding-top: var(--space-sm);
+    }
+
+    .inspector-box-title {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--tertiary);
+      margin-bottom: var(--space-xs);
+    }
+
+    .clean-list {
+      margin: 0;
+      padding-inline-start: 1.2rem;
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .clean-list li {
+      color: var(--on-surface);
+    }
+
+    /* Deep-Dive Pillar Chapters */
+    .pillars-chapters {
+      display: grid;
+      gap: var(--space-xl);
+    }
+
+    .pillar-chapter {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      border-radius: var(--rounded);
+      padding: var(--space-xl);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .chapter-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--hairline);
+    }
+
+    .chapter-title-wrap {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .chapter-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--tertiary);
+    }
+
+    .chapter-head h3 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: clamp(1.375rem, 1.15rem + 0.7vw, 1.75rem);
+      color: var(--primary);
+    }
+
+    .chapter-body {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .chapter-pillars-list {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .mechanism-item {
+      border-top: var(--hairline);
+      padding-top: var(--space-sm);
+    }
+    .mechanism-item:first-child {
+      border-top: none;
+      padding-top: 0;
+    }
+    .mechanism-item h4 {
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--on-surface);
+      margin-bottom: var(--space-xs);
+    }
+    .mechanism-item p {
+      color: var(--on-surface-variant);
+      font-size: 0.96rem;
+      margin: 0;
+    }
+
+    .chapter-sidebar {
+      background: var(--background);
+      border: var(--hairline);
+      border-top: 2px solid var(--primary);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .sidebar-metric-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: var(--space-xs);
+    }
+
+    .bsc-mini-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: var(--hairline);
+    }
+
+    .bsc-cell {
+      background: var(--background);
+      border-top: 2px solid var(--outline);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .bsc-cell h4 {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .bsc-cell p {
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* RACI Matrix & Stakeholder Cards */
+    .roles-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .role-card {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+      align-content: start;
+    }
+
+    .role-card h3 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      color: var(--primary);
+    }
+
+    .raci-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 2rem;
+      padding: 0.15rem 0.45rem;
+      border-radius: var(--rounded);
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+    }
+    .raci-a {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .raci-r {
+      background: var(--secondary-container);
+      color: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .raci-c {
+      background: var(--tertiary-container);
+      color: var(--tertiary);
+      border-color: var(--outline);
+    }
+    .raci-i {
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      border-color: var(--outline-variant);
+    }
+
+    .raci-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md) var(--space-lg);
+      padding: var(--space-md) var(--space-lg);
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      align-items: center;
+    }
+    .raci-legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-size: 0.9rem;
+    }
+
+    /* Interactive Maturity Diagnostic Tool */
+    .maturity-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .maturity-controls {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .slider-field {
+      display: grid;
+      gap: var(--space-xs);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--hairline);
+    }
+    .slider-field:last-of-type {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .slider-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-md);
+    }
+
+    .slider-label-row label {
+      font-weight: 700;
+      color: var(--on-surface);
+      font-size: 0.98rem;
+    }
+
+    .slider-readout {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--tertiary);
+    }
+
+    input[type="range"].charter-range {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+      min-height: 36px;
+    }
+
+    .maturity-output {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .radar-container {
+      min-height: 360px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--background);
+      border: var(--hairline);
+      padding: var(--space-md);
+    }
+
+    .radar-svg {
+      width: 100%;
+      max-width: 420px;
+      height: auto;
+      min-height: 330px;
+      display: block;
+    }
+
+    .diagnostic-summary {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .diag-stat {
+      background: var(--background);
+      border-top: 2px solid var(--primary);
+      padding: var(--space-sm) var(--space-md);
+    }
+
+    .diag-stat-label {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 600;
+    }
+    .diag-stat-val {
+      font-family: var(--font-headline);
+      font-size: 1.5rem;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .recommendations-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .rec-item {
+      padding: var(--space-sm) var(--space-md);
+      border-inline-start: 3px solid var(--outline);
+      background: var(--background);
+      font-size: 0.94rem;
+    }
+    .rec-item--alert {
+      border-inline-start-color: var(--error);
+      background: var(--error-container);
+    }
+    .rec-item--good {
+      border-inline-start-color: var(--secondary);
+      background: var(--secondary-container);
+    }
+
+    /* Executive Checklist */
+    .checklist-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .check-card {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: 2px solid var(--outline);
+      padding: var(--space-md);
+      display: flex;
+      gap: var(--space-md);
+      align-items: start;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .check-card:hover {
+      background: var(--hover-fill);
+    }
+    .check-card.is-checked {
+      background: var(--secondary-container);
+      border-top-color: var(--secondary);
+    }
+    .check-card input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: var(--secondary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .check-card-title {
+      font-weight: 700;
+      color: var(--on-surface);
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+    .check-card-meta {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      display: block;
+    }
+
+    .checklist-progress-bar {
+      height: 8px;
+      background: var(--surface-container);
+      border: var(--hairline);
+      overflow: hidden;
+      border-radius: var(--rounded);
+    }
+    .checklist-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--secondary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Status toast / inline feedback */
+    .inline-status {
+      font-size: var(--label-size);
+      color: var(--secondary);
+      font-weight: 600;
+      min-height: 1.4em;
+    }
+
+    /* Footer */
+    .charter-footer {
+      border-top: var(--brass-rule);
+      background: var(--surface-container);
+      padding: var(--space-xl) 0;
+      color: var(--on-surface-variant);
+      font-size: 0.92rem;
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+      align-items: center;
+    }
+
+    /* Scroll reveal */
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+    }
+    .reveal-on-scroll.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Container queries */
+    .card-wrapper { container-type: inline-size; }
+    @container (max-width: 440px) {
+      .inspector-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Responsive breakpoints */
+    @media (max-width: 920px) {
+      .title-band-inner,
+      .split-layout,
+      .split-layout--balanced,
+      .pillar-explorer,
+      .chapter-body,
+      .maturity-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding-inline: var(--space-md);
+        gap: var(--space-xl);
+      }
+      .container {
+        padding-inline: var(--space-md);
+      }
+      .pillar-chapter {
+        padding: var(--space-lg) var(--space-md);
+      }
+      .inspector-grid {
+        grid-template-columns: 1fr;
+      }
+      .charter-nav {
+        gap: var(--space-xs) var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal-on-scroll {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+<style id="itg-portal-nav-style">
+  #itg-portal-nav {
+    position: sticky;
+    top: 0;
+    z-index: 9999;
+    background: #0d1629;
+    color: #f7f4ec;
+    border-bottom: 2px solid #b08d57;
+    font-family: 'IBM Plex Sans Arabic', 'Inter', system-ui, sans-serif;
+    font-size: 0.85rem;
+    line-height: 1.4;
+    direction: rtl;
+    box-shadow: 0 2px 10px rgba(13, 22, 41, 0.22);
+  }
+  #itg-portal-nav * {
+    box-sizing: border-box;
+  }
+  #itg-portal-nav .itg-nav-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0.5rem 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem;
+    flex-wrap: wrap;
+  }
+  #itg-portal-nav .itg-nav-group {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+  }
+  #itg-portal-nav a.itg-nav-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.32rem 0.7rem;
+    border-radius: 2px;
+    border: 1px solid rgba(176, 141, 87, 0.45);
+    background: rgba(255, 253, 248, 0.06);
+    color: #f7f4ec !important;
+    text-decoration: none !important;
+    font-weight: 500;
+    white-space: nowrap;
+    transition: background 140ms ease, border-color 140ms ease, color 140ms ease;
+  }
+  #itg-portal-nav a.itg-nav-btn:hover {
+    background: rgba(176, 141, 87, 0.22);
+    border-color: #e6d5b8;
+    color: #ffffff !important;
+  }
+  #itg-portal-nav a.itg-nav-btn.itg-nav-home {
+    background: #b08d57;
+    color: #0d1629 !important;
+    border-color: #b08d57;
+    font-weight: 700;
+  }
+  #itg-portal-nav a.itg-nav-btn.itg-nav-home:hover {
+    background: #c8a46b;
+    border-color: #c8a46b;
+    color: #0d1629 !important;
+  }
+  #itg-portal-nav a.itg-nav-btn.itg-nav-pill {
+    padding: 0.26rem 0.56rem;
+    font-size: 0.8rem;
+    border-color: rgba(247, 244, 236, 0.2);
+    background: transparent;
+  }
+  #itg-portal-nav a.itg-nav-btn.itg-nav-pill.is-active {
+    background: #f7f4ec;
+    color: #0d1629 !important;
+    border-color: #f7f4ec;
+    font-weight: 700;
+  }
+  #itg-portal-nav .itg-nav-sep {
+    width: 1px;
+    height: 18px;
+    background: rgba(176, 141, 87, 0.35);
+    margin: 0 0.15rem;
+  }
+  @media (max-width: 760px) {
+    #itg-portal-nav .itg-nav-inner {
+      padding: 0.45rem 0.65rem;
+      gap: 0.45rem;
+    }
+    #itg-portal-nav .itg-nav-sep,
+    #itg-portal-nav .itg-nav-hide-sm {
+      display: none;
+    }
+    #itg-portal-nav a.itg-nav-btn {
+      padding: 0.28rem 0.55rem;
+      font-size: 0.78rem;
+    }
+  }
+  @media print {
+    #itg-portal-nav { display: none !important; }
+  }
+</style>
+<style id="itg-pdf-modal-style">
+  #itg-pdf-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    background: rgba(13, 22, 41, 0.78);
+    backdrop-filter: blur(2px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    direction: rtl;
+    font-family: 'IBM Plex Sans Arabic', 'Inter', system-ui, sans-serif;
+  }
+  #itg-pdf-modal-backdrop * { box-sizing: border-box; }
+  #itg-pdf-modal-backdrop.is-open { display: flex; }
+  #itg-pdf-modal-backdrop .itg-pdf-modal {
+    width: min(1160px, 98vw);
+    height: min(92vh, 960px);
+    background: #fffdf8;
+    border: 2px solid #b08d57;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.42);
+    overflow: hidden;
+  }
+  #itg-pdf-modal-backdrop .itg-pdf-head {
+    background: #0d1629;
+    color: #f7f4ec;
+    border-bottom: 2px solid #b08d57;
+    padding: 0.65rem 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+  #itg-pdf-modal-backdrop .itg-pdf-title {
+    margin: 0;
+    font-family: 'Amiri', 'Libre Caslon Text', serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #fffdf8;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  #itg-pdf-modal-backdrop .itg-pdf-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    flex-wrap: wrap;
+  }
+  #itg-pdf-modal-backdrop .itg-pdf-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.34rem 0.72rem;
+    font-family: inherit;
+    font-size: 0.82rem;
+    font-weight: 600;
+    border-radius: 2px;
+    border: 1px solid rgba(176, 141, 87, 0.55);
+    background: rgba(255, 253, 248, 0.08);
+    color: #f7f4ec !important;
+    text-decoration: none !important;
+    cursor: pointer;
+    transition: background 140ms ease, border-color 140ms ease;
+  }
+  #itg-pdf-modal-backdrop .itg-pdf-btn:hover {
+    background: rgba(176, 141, 87, 0.25);
+    border-color: #e6d5b8;
+  }
+  #itg-pdf-modal-backdrop .itg-pdf-btn-gold {
+    background: #b08d57;
+    color: #0d1629 !important;
+    border-color: #b08d57;
+  }
+  #itg-pdf-modal-backdrop .itg-pdf-btn-gold:hover {
+    background: #c8a46b;
+  }
+  #itg-pdf-modal-backdrop .itg-pdf-frame {
+    width: 100%;
+    flex: 1;
+    border: 0;
+    background: #fff;
+  }
+  #itg-pdf-modal-backdrop .itg-pdf-foot {
+    padding: 0.42rem 0.9rem;
+    background: #ece5d4;
+    border-top: 1px solid #d9cfb8;
+    font-size: 0.78rem;
+    color: #4f5360;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+  #itg-pdf-modal-backdrop .itg-pdf-foot a {
+    color: #14213d;
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: #b08d57;
+  }
+  body.itg-pdf-open { overflow: hidden !important; }
+  @media print {
+    #itg-pdf-modal-backdrop { display: none !important; }
+  }
+</style>
+</head>
+<body>
+<nav id="itg-portal-nav" aria-label="التنقل بين فصول المقرر">
+  <div class="itg-nav-inner">
+    <div class="itg-nav-group">
+      <a class="itg-nav-btn itg-nav-home" href="../index.html">⌂ الرئيسية</a>
+      <span class="itg-nav-sep" aria-hidden="true"></span>
+      <div class="itg-nav-group" role="list" aria-label="الفصول">
+        <a class="itg-nav-btn itg-nav-pill" href="../Ch1/%D8%A7%D9%84%D8%AD%D9%88%D9%83%D9%85%D8%A9_%D8%A7%D9%84%D9%85%D8%A4%D8%B3%D8%B3%D9%8A%D8%A9__%D8%A7%D9%84%D9%85%D9%81%D9%87%D9%88%D9%85%D8%8C_%D8%A7%D9%84%D8%A3%D8%B7%D8%B1%D8%A7%D9%81%D8%8C_%D8%A7%D9%84%D9%85%D8%A8%D8%A7%D8%AF%D8%A6%D8%8C_%D9%88%D8%A7%D9%84%D8%A3%D9%86%D9%88%D8%A7%D8%B9.html" title="الفصل 1: الحوكمة المؤسسية">1</a>
+        <a class="itg-nav-btn itg-nav-pill" href="../Ch2/%D9%85%D9%82%D8%AF%D9%85%D8%A9_%D9%81%D9%8A_%D8%AD%D9%88%D9%83%D9%85%D8%A9_%D8%AA%D9%82%D9%86%D9%8A%D8%A9_%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA.html" title="الفصل 2: مقدمة في حوكمة IT">2</a>
+        <a class="itg-nav-btn itg-nav-pill" href="../Ch3/%D8%AD%D9%88%D9%83%D9%85%D8%A9_%D8%AA%D9%82%D9%86%D9%8A%D8%A9_%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA_%D8%A7%D9%84%D9%85%D8%A4%D8%B3%D8%B3%D9%8A%D8%A9.html" title="الفصل 3: الحوكمة المؤسسية لـ IT">3</a>
+        <a class="itg-nav-btn itg-nav-pill" href="../Ch4/%D8%AD%D9%88%D9%83%D9%85%D8%A9_%D8%AA%D9%83%D9%86%D9%88%D9%84%D9%88%D8%AC%D9%8A%D8%A7_%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA_%D8%A7%D9%84%D9%85%D8%A4%D8%B3%D8%B3%D9%8A%D8%A9_(EGIT).html" title="الفصل 4: حوكمة EGIT">4</a>
+        <a class="itg-nav-btn itg-nav-pill" href="../Ch5/%D8%A3%D9%87%D8%AF%D8%A7%D9%81_%D8%AD%D9%88%D9%83%D9%85%D8%A9_%D9%88%D8%AA%D9%82%D9%86%D9%8A%D8%A9_%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA_COBIT_%D9%88_ITIL.html" title="الفصل 5: COBIT و ITIL">5</a>
+        <a class="itg-nav-btn itg-nav-pill is-active" href="../Ch6/%D8%A7%D9%84%D8%B9%D9%86%D8%A7%D8%B5%D8%B1_%D8%A7%D9%84%D8%A3%D8%B3%D8%A7%D8%B3%D9%8A%D8%A9_%D9%84%D8%AD%D9%88%D9%83%D9%85%D8%A9_%D8%AA%D9%82%D9%86%D9%8A%D8%A9_%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA.html" title="الفصل 6: الركائز الأساسية" aria-current="page">6</a>
+      </div>
+    </div>
+    <div class="itg-nav-group">
+      <a class="itg-nav-btn" href="../Ch5/%D8%A3%D9%87%D8%AF%D8%A7%D9%81_%D8%AD%D9%88%D9%83%D9%85%D8%A9_%D9%88%D8%AA%D9%82%D9%86%D9%8A%D8%A9_%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA_COBIT_%D9%88_ITIL.html" title="السابق: COBIT و ITIL">‹ السابق</a>
+      
+      <span class="itg-nav-sep" aria-hidden="true"></span>
+      <a class="itg-nav-btn" href="../Ch6/ITG%20LEC06%20-%20s.pdf" target="_blank" rel="noopener" title="فتح ملف PDF للمحاضرة">PDF</a>
+      <a class="itg-nav-btn itg-nav-hide-sm" href="../Ch6/ITG%20LEC06%20-%20s.pdf" download title="تنزيل ملف PDF للمحاضرة">↓ تنزيل PDF</a>
+      
+      <a class="itg-nav-btn itg-nav-hide-sm" href="%D8%A7%D9%84%D8%B9%D9%86%D8%A7%D8%B5%D8%B1_%D8%A7%D9%84%D8%A3%D8%B3%D8%A7%D8%B3%D9%8A%D8%A9_%D9%84%D8%AD%D9%88%D9%83%D9%85%D8%A9_%D8%AA%D9%82%D9%86%D9%8A%D8%A9_%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA.html" download title="تنزيل هذه الصفحة">↓ الصفحة</a>
+    </div>
+  </div>
+</nav>
+
+  <a href="#main-content" class="skip-link">انتقل إلى المحتوى الرئيسي</a>
+
+  <!-- Navy Title Band -->
+  <header class="title-band">
+    <div class="container">
+      <div class="title-band-inner">
+        <div>
+          <div class="kicker">
+            <span>الميثاق المرجعي للحوكمة المؤسسية</span>
+            <span>·</span>
+            <bdi dir="ltr">IT Governance — LEC 06</bdi>
+          </div>
+          <h1>الركائز الأساسية لحوكمة تقنية المعلومات</h1>
+          <p class="lede">
+            عرض تحليلي شامل لمنظومة توجيه التقنية لخدمة الأهداف الاستراتيجية للمؤسسة، عبر ربط المبادرات الرقمية بالأعمال، وتعظيم القيمة للمستفيدين، وحماية الأصول من المخاطر، وترشيد الموارد، وقياس الأداء المستمر مع توزيع واضح للمسؤوليات.
+          </p>
+        </div>
+
+        <div class="charter-meta-panel" aria-label="ملخص نطاق الميثاق">
+          <div class="charter-meta-row">
+            <span class="charter-meta-label">الإطار المرجعي</span>
+            <span class="charter-meta-val"><bdi dir="ltr">ITGI / COBIT Focus Areas</bdi></span>
+          </div>
+          <div class="charter-meta-row">
+            <span class="charter-meta-label">نطاق التغطية</span>
+            <span class="charter-meta-val">الركائز الخمس والأدوار المؤسسية</span>
+          </div>
+          <div class="charter-meta-row">
+            <span class="charter-meta-label">محاور المساءلة</span>
+            <span class="charter-meta-val">الإدارة العليا · قادة الأعمال · فرق التقنية</span>
+          </div>
+          <div class="charter-meta-row">
+            <span class="charter-meta-label">الغرض التنفيذي</span>
+            <span class="charter-meta-val">تحويل التقنية إلى قيمة منضبطة</span>
+          </div>
+        </div>
+      </div>
+
+      <nav class="charter-nav" aria-label="أقسام الدليل">
+        <a href="#sec-concept">المفهوم والتمييز</a>
+        <a href="#sec-architecture">المنظومة التفاعلية</a>
+        <a href="#sec-pillars">الركائز الخمس بالتفصيل</a>
+        <a href="#sec-roles">توزيع الأدوار ومصفوفة <bdi dir="ltr">RACI</bdi></a>
+        <a href="#sec-maturity">مُقيّم النضج التفاعلي</a>
+        <a href="#sec-checklist">قائمة التحقق التنفيذية</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="page-grid">
+
+    <!-- Key Figures Strip -->
+    <section aria-label="المؤشرات المرجعية للمنظومة">
+      <div class="figures-strip">
+        <div class="figure-card">
+          <span class="figure-label">الركائز الحاكمة للمنظومة</span>
+          <span class="figure-value tabular">٥ ركائز</span>
+          <span class="figure-delta">دورة مترابطة لا تعمل بمعزل</span>
+        </div>
+        <div class="figure-card">
+          <span class="figure-label">ثنائية القرار المؤسسي</span>
+          <span class="figure-value tabular">التوجيه مقابل التنفيذ</span>
+          <span class="figure-delta figure-delta--positive">فصل الرقابة عن التشغيل اليومي</span>
+        </div>
+        <div class="figure-card">
+          <span class="figure-label">الأطراف الفاعلة في النظام</span>
+          <span class="figure-value tabular">٤ مستويات</span>
+          <span class="figure-delta">من مجلس الإدارة إلى فرق العمليات</span>
+        </div>
+        <div class="figure-card">
+          <span class="figure-label">آلية الضبط المستمر</span>
+          <span class="figure-value tabular">تغذية راجعة دائمة</span>
+          <span class="figure-delta figure-delta--positive">ربط قياس الأداء بالمواءمة</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 1: Concept & Governance vs Management -->
+    <section id="sec-concept" class="section-block reveal-on-scroll">
+      <div class="section-head">
+        <span class="kicker">المحور التمهيدي · الإطار المفاهيمي</span>
+        <h2>لماذا توجد حوكمة تقنية المعلومات؟ والفرق الجوهري بين الحوكمة والإدارة</h2>
+        <p class="section-subtitle">
+          تُعرَّف حوكمة تقنية المعلومات بأنها جزء لا يتجزأ من حوكمة المؤسسة، وتتمثل في القيادة والهياكل التنظيمية والعمليات التي تضمن أن تدعم تقنية المعلومات استراتيجية المؤسسة وأهدافها وتمتد بها.
+        </p>
+      </div>
+
+      <div class="split-layout">
+        <div class="section-block" style="gap: var(--space-md);">
+          <p>
+            لا تُعنى حوكمة تقنية المعلومات (<bdi dir="ltr">IT Governance</bdi>) بالقرارات التقنية التفصيلية وحدها، بل تركز على <strong>صناعة القرار الرشيد وتحديد المساءلة</strong> لضمان تحقيق النتائج المرغوبة من الاستثمارات الرقمية. فعندما تنفصل المشاريع التقنية عن رؤية المؤسسة، تتحول الأنظمة إلى عبء مالي ومصدر مخاطر غير محسوب.
+          </p>
+          <p>
+            ومن أهم أسس هذا النظام الفصل الواضح بين <strong>الحوكمة</strong> (تقييم الاحتياجات، تحديد الاتجاه العام، ومراقبة الالتزام والنتائج) و<strong>الإدارة</strong> (تخطيط الحلول، بناؤها، تشغيلها، ومتابعة تنفيذها يوميًا). هذا التوازن يمنح الإدارة العليا رؤية واضحة دون إغراقها في التفاصيل الفنية، ويمنح فرق التقنية تفويضًا منضبطًا بالعمل.
+          </p>
+          <div class="charter-note">
+            <strong>القاعدة الذهبية في الحوكمة:</strong> مجلس الإدارة والإدارة العليا يملكان سلطة <em>التوجيه والمساءلة</em> (<bdi dir="ltr">Evaluate, Direct, Monitor</bdi>)، بينما تتولى قيادة التقنية وفرقها مسؤولية <em>التخطيط والتشغيل</em> (<bdi dir="ltr">Plan, Build, Run, Monitor</bdi>).
+          </div>
+        </div>
+
+        <aside class="editorial-aside" aria-label="الأهداف الكلية للحوكمة">
+          <h3>ما الذي تحققه الحوكمة الفعّالة للمؤسسة؟</h3>
+          <ul class="clean-list">
+            <li>تحويل التقنية من مجرد مركز تكلفة إلى <strong>شريك استراتيجي صانع للقيمة</strong>.</li>
+            <li>توحيد أولويات الإنفاق الرقمي مع الأهداف المؤسسية العليا ومنع المشاريع العشوائية.</li>
+            <li>حماية الأصول والبيانات الحساسة عبر ضوابط مخاطر متناسبة مع شهية المؤسسة للمخاطر.</li>
+            <li>ترشيد استغلال الكفاءات البشرية والبنية التحتية لتجنب التكرار والهدر المالي.</li>
+            <li>ترسيخ الشفافية عبر قياس موضوعي للأداء واتفاقيات مستوى خدمة ملزمة.</li>
+          </ul>
+        </aside>
+      </div>
+
+      <div class="table-wrap" role="region" aria-label="مقارنة بين الحوكمة والإدارة">
+        <table class="charter-table">
+          <thead>
+            <tr>
+              <th>بُعد المقارنة</th>
+              <th>حوكمة تقنية المعلومات (<bdi dir="ltr">IT Governance</bdi>)</th>
+              <th>إدارة تقنية المعلومات (<bdi dir="ltr">IT Management</bdi>)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>السؤال المركزي</strong></td>
+              <td>هل نفعل <em>الأشياء الصحيحة</em> التي تخدم أهداف المؤسسة وتحمي مصالحها؟</td>
+              <td>هل نفعل الأشياء <em>بالطريقة الصحيحة</em> وبكفاءة تشغيلية وجودة عالية؟</td>
+            </tr>
+            <tr>
+              <td><strong>نطاق المسؤولية</strong></td>
+              <td>مجلس الإدارة والإدارة التنفيذية العليا بالتنسيق مع قادة الأعمال.</td>
+              <td>الرئيس التنفيذي للمعلومات (<bdi dir="ltr">CIO</bdi>) ومديرو الإدارات والفرق التقنية.</td>
+            </tr>
+            <tr>
+              <td><strong>الأفق الزمني</strong></td>
+              <td>استراتيجي متوسط وطويل الأمد، مع مراجعات دورية للأثر والقيمة.</td>
+              <td>تكتيكي وتشغيلي يومي وشهري، مرتبط بالمشاريع ومستويات الخدمة.</td>
+            </tr>
+            <tr>
+              <td><strong>العمليات الأساسية</strong></td>
+              <td>التقييم (<bdi dir="ltr">Evaluate</bdi>)، التوجيه (<bdi dir="ltr">Direct</bdi>)، المراقبة (<bdi dir="ltr">Monitor</bdi>).</td>
+              <td>التخطيط (<bdi dir="ltr">Plan</bdi>)، البناء (<bdi dir="ltr">Build</bdi>)، التشغيل (<bdi dir="ltr">Run</bdi>)، المتابعة (<bdi dir="ltr">Monitor</bdi>).</td>
+            </tr>
+            <tr>
+              <td><strong>المخرجات الرئيسية</strong></td>
+              <td>السياسات العليا، حدود المخاطر، اعتماد المحافظ، ومساءلة تحقق المنافع.</td>
+              <td>تطوير الأنظمة، تشغيل الشبكات، الدعم الفني، وتنفيذ ضوابط الأمن.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 2: Interactive Five-Pillar Architecture -->
+    <section id="sec-architecture" class="section-block reveal-on-scroll">
+      <div class="section-head">
+        <span class="kicker">المحور الثاني · الترابط البنيوي</span>
+        <h2>المنظومة التكاملية للركائز الخمس: محركان للقيمة، ضابطان للحماية، وحلقة قياس</h2>
+        <p class="section-subtitle">
+          لا تعمل ركائز حوكمة تقنية المعلومات الخمس كقائمة منفصلة؛ بل تشكّل دورة مستمرة. انقر على أي ركيزة في المخطط أو في أزرار الاختيار السريع لاستعراض دورها التفاعلي داخل المنظومة.
+        </p>
+      </div>
+
+      <div class="pillar-quick-tabs" role="group" aria-label="اختيار الركيزة في المخطط التفاعلي">
+        <button type="button" class="btn btn-secondary" data-pillar-btn="alignment" aria-pressed="true" onclick="selectPillar('alignment')">
+          ١. المواءمة الاستراتيجية
+        </button>
+        <button type="button" class="btn btn-secondary" data-pillar-btn="value" aria-pressed="false" onclick="selectPillar('value')">
+          ٢. تقديم القيمة
+        </button>
+        <button type="button" class="btn btn-secondary" data-pillar-btn="risk" aria-pressed="false" onclick="selectPillar('risk')">
+          ٣. إدارة المخاطر
+        </button>
+        <button type="button" class="btn btn-secondary" data-pillar-btn="resource" aria-pressed="false" onclick="selectPillar('resource')">
+          ٤. إدارة الموارد
+        </button>
+        <button type="button" class="btn btn-secondary" data-pillar-btn="performance" aria-pressed="false" onclick="selectPillar('performance')">
+          ٥. قياس الأداء
+        </button>
+      </div>
+
+      <div class="pillar-explorer">
+        <!-- SVG Diagram Stage -->
+        <div class="diagram-stage">
+          <svg class="pillar-svg" viewBox="0 0 540 420" role="img" aria-label="مخطط تفاعلي يوضح ترابط الركائز الخمس لحوكمة تقنية المعلومات">
+            <defs>
+              <marker id="brassArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--outline)" />
+              </marker>
+              <marker id="navyArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--primary)" />
+              </marker>
+            </defs>
+
+            <!-- Outer Cycle Ring -->
+            <circle cx="270" cy="215" r="142" fill="none" stroke="var(--outline-variant)" stroke-width="1.5" stroke-dasharray="5 5" />
+
+            <!-- Spokes from center to 5 pillars -->
+            <line x1="270" y1="215" x2="270" y2="78" stroke="var(--outline)" stroke-width="1.4" marker-end="url(#brassArrow)" />
+            <line x1="270" y1="215" x2="430" y2="165" stroke="var(--outline)" stroke-width="1.4" marker-end="url(#brassArrow)" />
+            <line x1="270" y1="215" x2="375" y2="335" stroke="var(--outline)" stroke-width="1.4" marker-end="url(#brassArrow)" />
+            <line x1="270" y1="215" x2="165" y2="335" stroke="var(--outline)" stroke-width="1.4" marker-end="url(#brassArrow)" />
+            <line x1="270" y1="215" x2="110" y2="165" stroke="var(--outline)" stroke-width="1.4" marker-end="url(#brassArrow)" />
+
+            <!-- Directional Flow Arrows around perimeter -->
+            <path d="M 332 72 Q 395 95 422 135" fill="none" stroke="var(--primary)" stroke-width="1.5" marker-end="url(#navyArrow)" />
+            <path d="M 442 206 Q 438 265 402 308" fill="none" stroke="var(--primary)" stroke-width="1.5" marker-end="url(#navyArrow)" />
+            <path d="M 328 362 Q 270 378 212 362" fill="none" stroke="var(--primary)" stroke-width="1.5" marker-end="url(#navyArrow)" />
+            <path d="M 138 308 Q 102 265 98 206" fill="none" stroke="var(--primary)" stroke-width="1.5" marker-end="url(#navyArrow)" />
+            <path d="M 118 135 Q 145 95 208 72" fill="none" stroke="var(--primary)" stroke-width="1.5" marker-end="url(#navyArrow)" />
+
+            <!-- Center Hub -->
+            <g>
+              <rect x="198" y="182" width="144" height="66" rx="2" fill="var(--primary)" stroke="var(--outline)" stroke-width="2" />
+              <text x="270" y="210" text-anchor="middle" fill="var(--on-primary)" font-family="var(--font-headline)" font-size="15" font-weight="700">حوكمة تقنية المعلومات</text>
+              <text x="270" y="232" text-anchor="middle" fill="var(--title-brass)" font-family="var(--font-mono)" font-size="10">VALUE &amp; TRUST</text>
+            </g>
+
+            <!-- Node 1: Strategic Alignment (Top) -->
+            <g class="svg-node-btn is-active" data-pillar-node="alignment" tabindex="0" role="button" aria-label="١. المواءمة الاستراتيجية" onclick="selectPillar('alignment')" onkeydown="handleNodeKey(event, 'alignment')">
+              <rect class="node-bg" x="182" y="16" width="176" height="62" rx="2" />
+              <text class="node-num" x="270" y="34" text-anchor="middle">01 · محرك التوجيه</text>
+              <text class="node-title" x="270" y="53" text-anchor="middle">المواءمة الاستراتيجية</text>
+              <text class="node-en" x="270" y="69" text-anchor="middle">Strategic Alignment</text>
+            </g>
+
+            <!-- Node 2: Value Delivery (Right) -->
+            <g class="svg-node-btn" data-pillar-node="value" tabindex="0" role="button" aria-label="٢. تقديم القيمة" onclick="selectPillar('value')" onkeydown="handleNodeKey(event, 'value')">
+              <rect class="node-bg" x="358" y="138" width="172" height="62" rx="2" />
+              <text class="node-num" x="444" y="156" text-anchor="middle">02 · محرك الأثر</text>
+              <text class="node-title" x="444" y="175" text-anchor="middle">تقديم القيمة</text>
+              <text class="node-en" x="444" y="191" text-anchor="middle">Value Delivery</text>
+            </g>
+
+            <!-- Node 3: Risk Management (Bottom Right) -->
+            <g class="svg-node-btn" data-pillar-node="risk" tabindex="0" role="button" aria-label="٣. إدارة المخاطر" onclick="selectPillar('risk')" onkeydown="handleNodeKey(event, 'risk')">
+              <rect class="node-bg" x="308" y="330" width="176" height="62" rx="2" />
+              <text class="node-num" x="396" y="348" text-anchor="middle">03 · ضابط الحماية</text>
+              <text class="node-title" x="396" y="367" text-anchor="middle">إدارة المخاطر</text>
+              <text class="node-en" x="396" y="383" text-anchor="middle">Risk Management</text>
+            </g>
+
+            <!-- Node 4: Resource Management (Bottom Left) -->
+            <g class="svg-node-btn" data-pillar-node="resource" tabindex="0" role="button" aria-label="٤. إدارة الموارد" onclick="selectPillar('resource')" onkeydown="handleNodeKey(event, 'resource')">
+              <rect class="node-bg" x="56" y="330" width="176" height="62" rx="2" />
+              <text class="node-num" x="144" y="348" text-anchor="middle">04 · ضابط الكفاءة</text>
+              <text class="node-title" x="144" y="367" text-anchor="middle">إدارة الموارد</text>
+              <text class="node-en" x="144" y="383" text-anchor="middle">Resource Management</text>
+            </g>
+
+            <!-- Node 5: Performance Measurement (Left) -->
+            <g class="svg-node-btn" data-pillar-node="performance" tabindex="0" role="button" aria-label="٥. قياس الأداء" onclick="selectPillar('performance')" onkeydown="handleNodeKey(event, 'performance')">
+              <rect class="node-bg" x="10" y="138" width="172" height="62" rx="2" />
+              <text class="node-num" x="96" y="156" text-anchor="middle">05 · حلقة التحقق</text>
+              <text class="node-title" x="96" y="175" text-anchor="middle">قياس الأداء</text>
+              <text class="node-en" x="96" y="191" text-anchor="middle">Performance Measurement</text>
+            </g>
+          </svg>
+
+          <div class="diagram-caption">
+            <span>تصنيف <bdi dir="ltr">ITGI</bdi>: محركا المخرجات (المواءمة والقيمة) + محورا التمكين والضبط (المخاطر والموارد) + القياس المستمر.</span>
+            <span class="tabular" id="diagram-step-counter">الركيزة ١ من ٥</span>
+          </div>
+        </div>
+
+        <!-- Inspector Panel -->
+        <div class="card-wrapper">
+          <div id="pillar-inspector" class="pillar-inspector" aria-live="polite">
+            <div class="inspector-header">
+              <div>
+                <span class="kicker" id="insp-kicker">الركيزة الأولى · <bdi dir="ltr">Strategic Alignment</bdi></span>
+                <h3 id="insp-title">المواءمة الاستراتيجية</h3>
+              </div>
+              <span class="stamp-tag" id="insp-badge">محرك التوجيه</span>
+            </div>
+
+            <div class="inspector-question" id="insp-question">
+              السؤال الحاكم: هل تدعم استراتيجية تقنية المعلومات واستثماراتها الأهداف العامة للمؤسسة، وهل تتطور معها؟
+            </div>
+
+            <p id="insp-summary">
+              تركز هذه الركيزة على ضمان الترابط الوثيق بين خطط العمل المؤسسية وخطط تقنية المعلومات، والتحقق من أن المشاريع والعمليات التقنية الحالية والمستقبلية تخدم مباشرةً الأولويات الاستراتيجية للمؤسسة وتمنحها ميزة تنافسية.
+            </p>
+
+            <div class="inspector-grid">
+              <div class="inspector-box">
+                <div class="inspector-box-title">آليات التطبيق العملي</div>
+                <ul class="clean-list" id="insp-mechanisms"></ul>
+              </div>
+              <div class="inspector-box">
+                <div class="inspector-box-title">مؤشرات التحقق (<bdi dir="ltr">KPIs</bdi>)</div>
+                <ul class="clean-list" id="insp-kpis"></ul>
+              </div>
+            </div>
+
+            <div class="inspector-box">
+              <div class="inspector-box-title">مؤشرات الخطر عند ضعف الركيزة</div>
+              <p id="insp-warning" style="color: var(--error); font-size: 0.94rem;"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Comprehensive Deep-Dive of the Five Pillars -->
+    <section id="sec-pillars" class="section-block reveal-on-scroll">
+      <div class="section-head">
+        <span class="kicker">المحور الثالث · التحليل المعمق للمحتوى</span>
+        <h2>الشرح الشامل للركائز الخمس لحوكمة تقنية المعلومات</h2>
+        <p class="section-subtitle">
+          يتناول هذا القسم كل ركيزة بالتفصيل التنظيمي والعملي: مفهومها، عناصرها التنفيذية، العلاقة بالعمليات اليومية، ومعايير نجاحها داخل المؤسسات.
+        </p>
+      </div>
+
+      <div class="pillars-chapters">
+
+        <!-- Pillar 1 -->
+        <article class="pillar-chapter" id="pillar-1">
+          <div class="chapter-head">
+            <div class="chapter-title-wrap">
+              <span class="chapter-num">الركيزة الأولى · <bdi dir="ltr">01 / Strategic Alignment</bdi></span>
+              <h3>المواءمة الاستراتيجية: ربط التقنية بالأهداف العامة للمؤسسة</h3>
+            </div>
+            <span class="stamp-tag stamp-tag--navy">توجيه المحفظة والاستراتيجية</span>
+          </div>
+
+          <div class="chapter-body">
+            <div class="chapter-pillars-list">
+              <p>
+                لا تقتصر المواءمة الاستراتيجية على توافق الأهداف المكتوبة في الخطط السنوية، بل تعني بناء <strong>شراكة مستمرة بين قيادة الأعمال وقيادة التقنية</strong> بحيث تتشكل الاستراتيجية الرقمية بوصفها امتدادًا طبيعيًا لاستراتيجية المؤسسة، لا مسارًا تقنيًا منفصلاً.
+              </p>
+              <div class="mechanism-item">
+                <h4>١. ربط خطط تقنية المعلومات بالأهداف المؤسسية</h4>
+                <p>كل مبادرة تقنية أو مشروع تحول رقمي يجب أن يرتبط ارتباطًا مباشرًا بهدف مؤسسي محدد (مثل التوسع في الخدمات، تسريع الإجراءات، أو رفع رضا المستفيدين) مع بيان أثره المتوقع قبل اعتماده.</p>
+              </div>
+              <div class="mechanism-item">
+                <h4>٢. تحديد ومواءمة مقترح القيمة (<bdi dir="ltr">Value Proposition</bdi>)</h4>
+                <p>توضيح الدور المحدد للتقنية في كل وحدة عمل: هل يُنتظر منها أتمتة عمليات قائمة، أم تمكين نماذج عمل وخدمات رقمية جديدة كليًا؟</p>
+              </div>
+              <div class="mechanism-item">
+                <h4>٣. مواءمة عمليات تقنية المعلومات مع عمليات الأعمال</h4>
+                <p>ضمان تكامل البنية التحتية والتطبيقات وإجراءات التشغيل التقني مع تدفق العمل الفعلي داخل الإدارات، وتجنب استحداث أنظمة تفرض إجراءات معقدة على الموظفين والمستفيدين.</p>
+              </div>
+            </div>
+
+            <div class="chapter-sidebar">
+              <div>
+                <div class="sidebar-metric-label">مخرجات المواءمة المطلوبة</div>
+                <ul class="clean-list">
+                  <li>خطة استراتيجية تقنية معتمدة ومشتقة من الخطة الاستراتيجية العامة.</li>
+                  <li>لجنة توجيهية مشتركة (<bdi dir="ltr">IT Steering Committee</bdi>) تضم قادة الأعمال والتقنية.</li>
+                  <li>معايير واضحة لترتيب أولويات المشاريع (<bdi dir="ltr">Portfolio Prioritization</bdi>).</li>
+                </ul>
+              </div>
+              <div class="charter-note" style="padding: var(--space-sm) var(--space-md);">
+                <strong>اختبار المواءمة:</strong> إذا عجز مدير المشروع التقني عن شرح الأثر المؤسسي لمشروعه بلغة الأعمال خلال دقيقتين، فإن المواءمة مفقودة.
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Pillar 2 -->
+        <article class="pillar-chapter" id="pillar-2">
+          <div class="chapter-head">
+            <div class="chapter-title-wrap">
+              <span class="chapter-num">الركيزة الثانية · <bdi dir="ltr">02 / Value Delivery</bdi></span>
+              <h3>تقديم القيمة: ضمان تحقيق المنافع الفعلية للمستفيدين</h3>
+            </div>
+            <span class="stamp-tag stamp-tag--positive">تعظيم العائد وجودة المخرجات</span>
+          </div>
+
+          <div class="chapter-body">
+            <div class="chapter-pillars-list">
+              <p>
+                تُعنى ركيزة تقديم القيمة بضمان تنفيذ عرض القيمة طوال دورة حياة التنفيذ، والتأكد من أن تقنية المعلومات تحقق <strong>المنافع الموعودة مقارنة بالتكاليف</strong>، مع تحسين التكلفة وإثبات القيمة الجوهرية للتقنية أمام المستفيدين والإدارة العليا.
+              </p>
+              <div class="mechanism-item">
+                <h4>١. تسليم المشاريع وفق النطاق والوقت والميزانية</h4>
+                <p>التحول من مجرد «إطلاق الأنظمة» إلى «تسليم قدرات تشغيلية جاهزة» تلتزم بالجدول الزمني والتكلفة المعتمدة ومعايير الجودة المتفق عليها.</p>
+              </div>
+              <div class="mechanism-item">
+                <h4>٢. إدارة تحقق المنافع (<bdi dir="ltr">Benefits Realization</bdi>)</h4>
+                <p>القيمة لا تتحقق لحظة تشغيل النظام فقط، بل بعد استخدامه الفعلي؛ لذا تُلزم الحوكمة قادة الأعمال بقياس المنافع بعد الإطلاق (توفير الوقت، خفض الأخطاء، زيادة الإيرادات أو رضا المستفيدين).</p>
+              </div>
+              <div class="mechanism-item">
+                <h4>٣. تحسين التكلفة والتركيز على المستفيد</h4>
+                <p>موازنة الإنفاق التقني بين التشغيل الاعتيادي والمشاريع الابتكارية، وضمان أن يشعر المستفيد الداخلي والخارجي بتحسن ملموس في سهولة الخدمة وسرعتها وموثوقيتها.</p>
+              </div>
+            </div>
+
+            <div class="chapter-sidebar">
+              <div>
+                <div class="sidebar-metric-label">عناصر دراسة الجدوى الملزمة (<bdi dir="ltr">Business Case</bdi>)</div>
+                <ul class="clean-list">
+                  <li>المنافع المالية وغير المالية القابلة للقياس.</li>
+                  <li>التكلفة الإجمالية للملكية (<bdi dir="ltr">TCO</bdi>) وليس تكلفة الشراء الأولية فقط.</li>
+                  <li>العائد على الاستثمار (<bdi dir="ltr">ROI</bdi>) وفترة الاسترداد المتوقعة.</li>
+                  <li>تحديد «مالك المنفعة» من قادة الأعمال المسؤول عن جني العائد.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Pillar 3 -->
+        <article class="pillar-chapter" id="pillar-3">
+          <div class="chapter-head">
+            <div class="chapter-title-wrap">
+              <span class="chapter-num">الركيزة الثالثة · <bdi dir="ltr">03 / Risk Management</bdi></span>
+              <h3>إدارة المخاطر: حماية الأصول الرقمية وضمان استمرارية الأعمال</h3>
+            </div>
+            <span class="stamp-tag">الأمن السيبراني والامتثال</span>
+          </div>
+
+          <div class="chapter-body">
+            <div class="chapter-pillars-list">
+              <p>
+                بينما تركز المواءمة والقيمة على تحقيق المكاسب، تركز إدارة المخاطر على <strong>الحفاظ على القيمة وحماية الأصول</strong>. وتتطلب هذه الركيزة وعيًا حقيقيًا بالمخاطر لدى كبار المسؤولين، وفهمًا واضحًا لشهية المؤسسة للمخاطر (<bdi dir="ltr">Risk Appetite</bdi>)، وشفافية حول التهديدات الحرجة.
+              </p>
+              <div class="mechanism-item">
+                <h4>١. حماية الأصول المعلوماتية والبنية التحتية</h4>
+                <p>حصر الأصول الرقمية الحرجة والبيانات المصنفة، وتطبيق ضوابط الأمن السيبراني (السرية، السلامة، والتوافر <bdi dir="ltr">CIA Triad</bdi>) لحمايتها من الاختراق، الفقدان، أو العبث الداخلي والخارجي.</p>
+              </div>
+              <div class="mechanism-item">
+                <h4>٢. الامتثال للأنظمة واللوائح (<bdi dir="ltr">Compliance</bdi>)</h4>
+                <p>الالتزام بالتشريعات الوطنية، أنظمة حماية البيانات والخصوصية، والمعايير القطاعية والتعاقدية، وتفادي الغرامات التنظيمية أو الأضرار بالسمعة المؤسسية.</p>
+              </div>
+              <div class="mechanism-item">
+                <h4>٣. استمرارية الأعمال والتعافي من الكوارث (<bdi dir="ltr">BCP &amp; DRP</bdi>)</h4>
+                <p>وضع خطط مختبرة دوريًا تضمن استمرار الخدمات الحيوية عند الأعطال الكبرى أو الهجمات، وفق أهداف واضحة لزمن الاستعادة (<bdi dir="ltr">RTO</bdi>) ونقطة الاستعادة (<bdi dir="ltr">RPO</bdi>).</p>
+              </div>
+            </div>
+
+            <div class="chapter-sidebar">
+              <div>
+                <div class="sidebar-metric-label">خطوات حوكمة المخاطر التقنية</div>
+                <ul class="clean-list">
+                  <li>تحديد مستوى المخاطر المقبول رسميًا من قِبل الإدارة العليا.</li>
+                  <li>تقييم الاحتمالية والأثر لكل تهديد سيبراني أو تشغيلي أو مورّد.</li>
+                  <li>اختيار استراتيجية المعالجة: التخفيف، النقل (التأمين)، التجنب، أو القبول الموثق.</li>
+                  <li>تضمين مسؤولية إدارة المخاطر في التوصيف الوظيفي للقيادات.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Pillar 4 -->
+        <article class="pillar-chapter" id="pillar-4">
+          <div class="chapter-head">
+            <div class="chapter-title-wrap">
+              <span class="chapter-num">الركيزة الرابعة · <bdi dir="ltr">04 / Resource Management</bdi></span>
+              <h3>إدارة الموارد: حسن التوظيف وتجنب الهدر المالي والبشري</h3>
+            </div>
+            <span class="stamp-tag stamp-tag--navy">الاستثمار الأمثل في القدرات</span>
+          </div>
+
+          <div class="chapter-body">
+            <div class="chapter-pillars-list">
+              <p>
+                تتمحور إدارة الموارد حول الاستثمار الأمثل وإدارة الموارد التقنية الحرجة بكفاءة عالية، لمنع تكرار الأنظمة، وتبديد الميزانيات في تراخيص غير مستخدمة، أو استنزاف الكفاءات البشرية في مهام منخفضة الأثر.
+              </p>
+              <div class="mechanism-item">
+                <h4>١. الأبعاد الأربعة للموارد التقنية</h4>
+                <p>تشمل الحوكمة الرشيدة أربعة أصول متكاملة: <strong>الأفراد</strong> (المهارات والتدريب والاحتفاظ بالكفاءات)، <strong>التطبيقات</strong> (الأنظمة البرمجية وتكاملها)، <strong>البنية التحتية</strong> (الخوادم والسحابة والشبكات)، و<strong>المعلومات</strong> (البيانات باعتبارها أصلًا مؤسسيًا).</p>
+              </div>
+              <div class="mechanism-item">
+                <h4>٢. القضاء على الهدر المالي والتكرار</h4>
+                <p>ترشيد محافظ التطبيقات (<bdi dir="ltr">Application Rationalization</bdi>) لإيقاف الأنظمة المتكررة أو المتقادمة، وإعادة التفاوض على عقود البرمجيات، ومراقبة استهلاك الموارد السحابية.</p>
+              </div>
+              <div class="mechanism-item">
+                <h4>٣. إدارة المعرفة وتخطيط القدرات البشرية</h4>
+                <p>تجنب الاعتماد على فرد واحد في معرفة نظام حرج، وبناء خطط تدريب وإحلال مستمرة، والموازنة الذكية بين القدرات الداخلية والاستعانة بالمصادر الخارجية (<bdi dir="ltr">Outsourcing</bdi>).</p>
+              </div>
+            </div>
+
+            <div class="chapter-sidebar">
+              <div>
+                <div class="sidebar-metric-label">ضوابط ترشيد الموارد</div>
+                <ul class="clean-list">
+                  <li>جرد موحد للتطبيقات والتراخيص والأصول المادية والسحابية.</li>
+                  <li>تحليل الفجوات في المهارات الرقمية سنويًا قبل اعتماد المشاريع.</li>
+                  <li>الفصل الواضح بين النفقات الرأسمالية (<bdi dir="ltr">CAPEX</bdi>) والتشغيلية (<bdi dir="ltr">OPEX</bdi>).</li>
+                  <li>تطبيق معايير إعادة استخدام المكونات والمنصات المشتركة.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Pillar 5 -->
+        <article class="pillar-chapter" id="pillar-5">
+          <div class="chapter-head">
+            <div class="chapter-title-wrap">
+              <span class="chapter-num">الركيزة الخامسة · <bdi dir="ltr">05 / Performance Measurement</bdi></span>
+              <h3>قياس الأداء: متابعة النجاح وتقييم النتائج باستمرار</h3>
+            </div>
+            <span class="stamp-tag stamp-tag--positive">الرقابة الموضوعية والتحسين المستمر</span>
+          </div>
+
+          <div class="chapter-body">
+            <div class="chapter-pillars-list">
+              <p>
+                ما لا يمكن قياسه بدقة لا يمكن توجيهه أو محاسبة المسؤولين عنه. تتابع ركيزة قياس الأداء مدى التقدم في تنفيذ الاستراتيجية، ومستويات إنجاز المشاريع، واستخدام الموارد، وأداء العمليات، وجودة تقديم الخدمات باستخدام مؤشرات كمية ونوعية تتجاوز المقاييس المالية التقليدية.
+              </p>
+              <div class="mechanism-item">
+                <h4>١. التمييز بين مؤشرات الأهداف ومؤشرات الأداء</h4>
+                <p>تعتمد الحوكمة على نوعين متكاملين: <strong>مؤشرات الأهداف الرئيسية (<bdi dir="ltr">KGIs</bdi>)</strong> التي تقيس النتيجة النهائية المتأخرة (مثل خفض زمن الخدمة)، و<strong>مؤشرات الأداء الرئيسية (<bdi dir="ltr">KPIs</bdi>)</strong> التي تقيس كفاءة العمليات وتنبئ مبكرًا باحتمال تحقق الهدف أو تعثره.</p>
+              </div>
+              <div class="mechanism-item">
+                <h4>٢. اتفاقيات مستوى الخدمة (<bdi dir="ltr">SLAs</bdi>)</h4>
+                <p>تحديد تعهدات رقمية قابلة للقياس بين تقنية المعلومات وإدارات الأعمال (نسبة التوافر، سرعة الاستجابة للحوادث، وزمن حل الأعطال) ومراجعتها دوريًا.</p>
+              </div>
+              <div class="mechanism-item">
+                <h4>٣. بطاقة الأداء المتوازن لتقنية المعلومات (<bdi dir="ltr">IT Balanced Scorecard</bdi>)</h4>
+                <p>أداة حوكمة تربط قياس الأداء اليومي بالرؤية الاستراتيجية عبر أربعة منظورات متوازنة تمنع التركيز الأحادي على التكلفة على حساب الجودة أو الابتكار:</p>
+              </div>
+            </div>
+
+            <div class="chapter-sidebar">
+              <div>
+                <div class="sidebar-metric-label">شروط المؤشر الجيد في الحوكمة</div>
+                <ul class="clean-list">
+                  <li><strong>مرتبط بالقرار:</strong> يقود إلى إجراء تصحيحي واضح عند الانحراف.</li>
+                  <li><strong>موضوعي وقابل للتحقق:</strong> يستند إلى بيانات آلية موثوقة لا تقديرات شخصية.</li>
+                  <li><strong>متوازن:</strong> يجمع بين مؤشرات التكلفة، الجودة، المخاطر، ورضا المستفيد.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- IT Balanced Scorecard 4 Perspectives -->
+          <div class="bsc-mini-grid" aria-label="الأبعاد الأربعة لبطاقة الأداء المتوازن لتقنية المعلومات">
+            <div class="bsc-cell">
+              <h4>١. المساهمة المؤسسية (<bdi dir="ltr">Corporate Contribution</bdi>)</h4>
+              <p>كيف تنظر الإدارة العليا إلى التقنية؟ تقيس المواءمة، قيمة الاستثمار، وضبط الميزانية والمخاطر.</p>
+            </div>
+            <div class="bsc-cell">
+              <h4>٢. التوجه نحو المستفيدين (<bdi dir="ltr">User Orientation</bdi>)</h4>
+              <p>كيف يرى المستخدمون والعملاء خدمات التقنية؟ تقيس رضا المستفيد، توافر الأنظمة، وجودة الدعم.</p>
+            </div>
+            <div class="bsc-cell">
+              <h4>٣. التميز التشغيلي (<bdi dir="ltr">Operational Excellence</bdi>)</h4>
+              <p>ما مدى كفاءة وفعالية العمليات الداخلية؟ تقيس جودة التطوير، سرعة المعالجة، وأمن التشغيل.</p>
+            </div>
+            <div class="bsc-cell">
+              <h4>٤. التوجه المستقبلي (<bdi dir="ltr">Future Orientation</bdi>)</h4>
+              <p>هل التقنية مستعدة لتحديات الغد؟ تقيس تدريب الكفاءات، تحديث التقنيات، والقدرة على الابتكار.</p>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- Section 4: Roles, Responsibilities & RACI Matrix -->
+    <section id="sec-roles" class="section-block reveal-on-scroll">
+      <div class="section-head">
+        <span class="kicker">المحور الرابع · المساءلة وتوزيع الاختصاصات</span>
+        <h2>توزيع الأدوار والمسؤوليات بين الإدارة العليا وقادة الأعمال وفرق التقنية</h2>
+        <p class="section-subtitle">
+          تنهار أفضل استراتيجيات الحوكمة عندما تتداخل الصلاحيات أو يغيب صاحب القرار النهائي. يحدد هذا النظام أدوار كل مستوى بوضوح، وتضبط مصفوفة <bdi dir="ltr">RACI</bdi> حدود المسؤولية في المبادرات الرقمية.
+        </p>
+      </div>
+
+      <!-- 4 Stakeholder Cards -->
+      <div class="roles-grid">
+        <div class="role-card">
+          <span class="kicker">المستوى الأول · التوجيه والرقابة</span>
+          <h3>مجلس الإدارة والإدارة العليا</h3>
+          <p>
+            يمتلكون المساءلة النهائية عن نجاح حوكمة التقنية. دورهم استراتيجي ورقابي يتمثل في رسم التوجه، اعتماد الميزانيات الكبرى، وتحديد سقف المخاطر.
+          </p>
+          <ul class="clean-list">
+            <li>اعتماد استراتيجية تقنية المعلومات ومواءمتها مع رؤية المؤسسة.</li>
+            <li>تحديد شهية المخاطر (<bdi dir="ltr">Risk Appetite</bdi>) وإقرار السياسات العليا.</li>
+            <li>مراقبة تحقق القيمة ومراجعة تقارير الأداء والامتثال الدورية.</li>
+          </ul>
+        </div>
+
+        <div class="role-card">
+          <span class="kicker">المستوى الثاني · رعاية القيمة</span>
+          <h3>قادة الأعمال وملاك العمليات</h3>
+          <p>
+            هم الشريك الفعلي الذي تخدمه التقنية. لا ينفذون البرمجة، لكنهم مسؤولون عن تحديد المتطلبات الحقيقية، قيادة التغيير داخل إداراتهم، وتحقيق المنافع.
+          </p>
+          <ul class="clean-list">
+            <li>تحديد احتياجات العمل وصياغة دراسات الجدوى للمبادرات الرقمية.</li>
+            <li>رعاية المشاريع وتبني الأنظمة الجديدة وتدريب الفرق التشغيلية.</li>
+            <li>المساءلة عن جني القيمة الفعلية للمستفيدين بعد إطلاق الخدمة.</li>
+          </ul>
+        </div>
+
+        <div class="role-card">
+          <span class="kicker">المستوى الثالث · الهندسة والتشغيل</span>
+          <h3>قيادة وفرق تقنية المعلومات</h3>
+          <p>
+            بقيادة <bdi dir="ltr">CIO</bdi> وفرق التطوير والبنية التحتية والأمن؛ يتولون ترجمة التوجيهات إلى معمارية تقنية موثوقة وخدمات تشغيلية آمنة ومستقرة.
+          </p>
+          <ul class="clean-list">
+            <li>تصميم الحلول التقنية وبناء الأنظمة أو تكاملها وفق المعايير.</li>
+            <li>إدارة الموارد التقنية، البنية التحتية، والدعم الفني المستمر.</li>
+            <li>تطبيق ضوابط الأمن السيبراني وتقديم تقارير مؤشرات الأداء.</li>
+          </ul>
+        </div>
+
+        <div class="role-card">
+          <span class="kicker">المستوى الرابع · التحقق المستقل</span>
+          <h3>إدارة المخاطر والتدقيق والامتثال</h3>
+          <p>
+            تعمل كخط دفاع مستقل يوفر تأكيدًا موضوعيًا للإدارة العليا بأن الضوابط تعمل بفعالية وأن المبادرات تلتزم باللوائح والسياسات المعتمدة.
+          </p>
+          <ul class="clean-list">
+            <li>فحص فعالية ضوابط الأمن واستمرارية الأعمال بشكل دوري.</li>
+            <li>رصد فجوات الامتثال وتقييم المخاطر الناشئة للمشاريع الكبرى.</li>
+            <li>رفع تقارير مراجعة مستقلة للجان الحوكمة والتدقيق.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- RACI Legend + Filter -->
+      <div class="raci-legend" aria-label="دليل رموز مصفوفة RACI">
+        <div class="raci-legend-item">
+          <span class="raci-badge raci-r">R</span>
+          <span><strong>منفّذ (<bdi dir="ltr">Responsible</bdi>):</strong> الجهة التي تنجز العمل فعليًا.</span>
+        </div>
+        <div class="raci-legend-item">
+          <span class="raci-badge raci-a">A</span>
+          <span><strong>مساءَل نهائيًا (<bdi dir="ltr">Accountable</bdi>):</strong> صاحب الاعتماد والقرار النهائي (جهة واحدة فقط لكل نشاط).</span>
+        </div>
+        <div class="raci-legend-item">
+          <span class="raci-badge raci-c">C</span>
+          <span><strong>مستشار (<bdi dir="ltr">Consulted</bdi>):</strong> يُؤخذ رأيه وخبراته قبل القرار (اتصال ثنائي الاتجاه).</span>
+        </div>
+        <div class="raci-legend-item">
+          <span class="raci-badge raci-i">I</span>
+          <span><strong>مُبلَّغ (<bdi dir="ltr">Informed</bdi>):</strong> يُحاط علمًا بالنتائج والقرارات المعتمدة.</span>
+        </div>
+      </div>
+
+      <div class="btn-row" role="group" aria-label="تصفية جدول الأدوار حسب الطرف المعني">
+        <span class="kicker">تصفية التركيز حسب الدور:</span>
+        <button type="button" class="btn btn-secondary filter-btn" data-role-filter="all" aria-pressed="true" onclick="filterRaci('all')">جميع الأطراف</button>
+        <button type="button" class="btn btn-secondary filter-btn" data-role-filter="exec" aria-pressed="false" onclick="filterRaci('exec')">الإدارة العليا</button>
+        <button type="button" class="btn btn-secondary filter-btn" data-role-filter="biz" aria-pressed="false" onclick="filterRaci('biz')">قادة الأعمال</button>
+        <button type="button" class="btn btn-secondary filter-btn" data-role-filter="it" aria-pressed="false" onclick="filterRaci('it')">فرق التقنية</button>
+        <button type="button" class="btn btn-secondary filter-btn" data-role-filter="risk" aria-pressed="false" onclick="filterRaci('risk')">المخاطر والتدقيق</button>
+      </div>
+
+      <div class="table-wrap" role="region" aria-label="مصفوفة توزيع المسؤوليات RACI">
+        <table class="charter-table" id="raci-table">
+          <thead>
+            <tr>
+              <th>القرار / النشاط الحاكم</th>
+              <th>الركيزة المرتبطة</th>
+              <th data-col="exec">الإدارة العليا</th>
+              <th data-col="biz">قادة الأعمال</th>
+              <th data-col="it">فرق التقنية</th>
+              <th data-col="risk">المخاطر والتدقيق</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>اعتماد الاستراتيجية التقنية ومحفظة المشاريع</strong></td>
+              <td>المواءمة الاستراتيجية</td>
+              <td data-col="exec"><span class="raci-badge raci-a">A</span></td>
+              <td data-col="biz"><span class="raci-badge raci-c">C</span></td>
+              <td data-col="it"><span class="raci-badge raci-r">R</span></td>
+              <td data-col="risk"><span class="raci-badge raci-i">I</span></td>
+            </tr>
+            <tr>
+              <td><strong>إعداد دراسة الجدوى وضمان تحقق القيمة للمستفيد</strong></td>
+              <td>تقديم القيمة</td>
+              <td data-col="exec"><span class="raci-badge raci-i">I</span></td>
+              <td data-col="biz"><span class="raci-badge raci-a">A</span> / <span class="raci-badge raci-r">R</span></td>
+              <td data-col="it"><span class="raci-badge raci-c">C</span></td>
+              <td data-col="risk"><span class="raci-badge raci-i">I</span></td>
+            </tr>
+            <tr>
+              <td><strong>تحديد شهية المخاطر وحماية الأصول الرقمية</strong></td>
+              <td>إدارة المخاطر</td>
+              <td data-col="exec"><span class="raci-badge raci-a">A</span></td>
+              <td data-col="biz"><span class="raci-badge raci-c">C</span></td>
+              <td data-col="it"><span class="raci-badge raci-r">R</span></td>
+              <td data-col="risk"><span class="raci-badge raci-c">C</span></td>
+            </tr>
+            <tr>
+              <td><strong>تخطيط الميزانية التقنية وتوزيع الموارد والكفاءات</strong></td>
+              <td>إدارة الموارد</td>
+              <td data-col="exec"><span class="raci-badge raci-a">A</span></td>
+              <td data-col="biz"><span class="raci-badge raci-c">C</span></td>
+              <td data-col="it"><span class="raci-badge raci-r">R</span></td>
+              <td data-col="risk"><span class="raci-badge raci-i">I</span></td>
+            </tr>
+            <tr>
+              <td><strong>بناء الحلول الرقمية وتشغيل البنية التحتية وفق <bdi dir="ltr">SLA</bdi></strong></td>
+              <td>تقديم القيمة والموارد</td>
+              <td data-col="exec"><span class="raci-badge raci-i">I</span></td>
+              <td data-col="biz"><span class="raci-badge raci-c">C</span></td>
+              <td data-col="it"><span class="raci-badge raci-a">A</span> / <span class="raci-badge raci-r">R</span></td>
+              <td data-col="risk"><span class="raci-badge raci-i">I</span></td>
+            </tr>
+            <tr>
+              <td><strong>قياس الأداء ومراجعة الامتثال وتقييم النتائج</strong></td>
+              <td>قياس الأداء والمخاطر</td>
+              <td data-col="exec"><span class="raci-badge raci-i">I</span></td>
+              <td data-col="biz"><span class="raci-badge raci-c">C</span></td>
+              <td data-col="it"><span class="raci-badge raci-r">R</span></td>
+              <td data-col="risk"><span class="raci-badge raci-a">A</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 5: Interactive Governance Maturity Assessment -->
+    <section id="sec-maturity" class="section-block reveal-on-scroll">
+      <div class="section-head">
+        <span class="kicker">المحور الخامس · أداة تشخيص إرشادية</span>
+        <h2>مُقيّم نضج حوكمة تقنية المعلومات عبر الركائز الخمس</h2>
+        <p class="section-subtitle">
+          نموذج تقييم تفاعلي يتيح لك محاكاة مستوى النضج الحالي للمؤسسة (من ١ = مبدئي إلى ٥ = مُحسَّن) ومقارنته بالمستوى المستهدف (٤ من ٥)، لاكتشاف الفجوات ذات الأولوية وتوصيات المعالجة المناسبة.
+        </p>
+      </div>
+
+      <div class="btn-row" role="group" aria-label="سيناريوهات جاهزة للمحاكاة">
+        <span class="kicker">سيناريوهات إرشادية للمعاينة:</span>
+        <button type="button" class="btn btn-secondary" onclick="applyPreset('early')">بداية التحول الرقمي</button>
+        <button type="button" class="btn btn-secondary" onclick="applyPreset('imbalanced')">توسع سريع بلا ضبط مخاطر</button>
+        <button type="button" class="btn btn-secondary" onclick="applyPreset('mature')">حوكمة مؤسسية ناضجة</button>
+        <button type="button" class="btn btn-danger-outline" id="btn-reset-maturity" onclick="resetAssessment(this)">إعادة ضبط التقييم</button>
+        <span class="inline-status" id="state-status" aria-live="polite"></span>
+      </div>
+
+      <div class="maturity-layout">
+        <!-- Sliders Column -->
+        <div class="maturity-controls">
+          <div class="slider-field">
+            <div class="slider-label-row">
+              <label for="slider-alignment">١. المواءمة الاستراتيجية</label>
+              <span class="slider-readout tabular" id="readout-alignment">٣ / ٥ · محدَّد</span>
+            </div>
+            <input class="charter-range" type="range" id="slider-alignment" min="1" max="5" step="1" value="3" oninput="updateMaturityScore('alignment', this.value)">
+          </div>
+
+          <div class="slider-field">
+            <div class="slider-label-row">
+              <label for="slider-value">٢. تقديم القيمة</label>
+              <span class="slider-readout tabular" id="readout-value">٣ / ٥ · محدَّد</span>
+            </div>
+            <input class="charter-range" type="range" id="slider-value" min="1" max="5" step="1" value="3" oninput="updateMaturityScore('value', this.value)">
+          </div>
+
+          <div class="slider-field">
+            <div class="slider-label-row">
+              <label for="slider-risk">٣. إدارة المخاطر</label>
+              <span class="slider-readout tabular" id="readout-risk">٢ / ٥ · متكرر</span>
+            </div>
+            <input class="charter-range" type="range" id="slider-risk" min="1" max="5" step="1" value="2" oninput="updateMaturityScore('risk', this.value)">
+          </div>
+
+          <div class="slider-field">
+            <div class="slider-label-row">
+              <label for="slider-resource">٤. إدارة الموارد</label>
+              <span class="slider-readout tabular" id="readout-resource">٣ / ٥ · محدَّد</span>
+            </div>
+            <input class="charter-range" type="range" id="slider-resource" min="1" max="5" step="1" value="3" oninput="updateMaturityScore('resource', this.value)">
+          </div>
+
+          <div class="slider-field">
+            <div class="slider-label-row">
+              <label for="slider-performance">٥. قياس الأداء</label>
+              <span class="slider-readout tabular" id="readout-performance">٢ / ٥ · متكرر</span>
+            </div>
+            <input class="charter-range" type="range" id="slider-performance" min="1" max="5" step="1" value="2" oninput="updateMaturityScore('performance', this.value)">
+          </div>
+
+          <p style="font-size: var(--label-size); color: var(--on-surface-variant); margin-top: var(--space-xs);">
+            مقياس النضج القياسي: ١ مبدئي وعشوائي · ٢ متكرر يعتمد على الأفراد · ٣ موثق ومحدَّد · ٤ مُدار ومقاس كميًا · ٥ مُحسَّن ومستدام.
+          </p>
+        </div>
+
+        <!-- Radar Output Column -->
+        <div class="maturity-output">
+          <div class="radar-container">
+            <svg id="maturity-radar-svg" class="radar-svg" viewBox="0 0 420 350" role="img" aria-label="مخطط رادار يقارن نضج الركائز الخمس بالمستوى المستهدف">
+              <!-- Populated dynamically via JS -->
+            </svg>
+          </div>
+
+          <div class="diagnostic-summary">
+            <div class="diag-stat">
+              <div class="diag-stat-label">متوسط النضج العام</div>
+              <div class="diag-stat-val tabular" id="diag-avg">٢.٦ / ٥</div>
+            </div>
+            <div class="diag-stat">
+              <div class="diag-stat-label">أبرز فجوة تحتاج تدخل</div>
+              <div class="diag-stat-val" id="diag-weakest" style="font-size: 1.15rem; color: var(--error);">إدارة المخاطر</div>
+            </div>
+            <div class="diag-stat">
+              <div class="diag-stat-label">نقطة القوة النسبية</div>
+              <div class="diag-stat-val" id="diag-strongest" style="font-size: 1.15rem; color: var(--secondary);">المواءمة</div>
+            </div>
+          </div>
+
+          <div class="recommendations-list" id="diag-recommendations" aria-live="polite">
+            <!-- Populated dynamically via JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 6: Executive Readiness Checklist -->
+    <section id="sec-checklist" class="section-block reveal-on-scroll">
+      <div class="section-head">
+        <span class="kicker">المحور السادس · التطبيق العملي</span>
+        <h2>قائمة التحقق التنفيذية لنجاح المبادرات الرقمية</h2>
+        <p class="section-subtitle">
+          تحقق من توفر الضوابط الثمانية التالية قبل اعتماد أي مبادرة تقنية كبرى أو أثناء مراجعة منظومة الحوكمة السنوية. تُحفظ اختياراتك تلقائيًا داخل الجلسة.
+        </p>
+      </div>
+
+      <div style="display: grid; gap: var(--space-sm);">
+        <div style="display: flex; justify-content: space-between; align-items: baseline;">
+          <span class="kicker">نسبة استيفاء ضوابط الحوكمة</span>
+          <span class="tabular" id="checklist-score-label" style="font-weight: 700; color: var(--primary);">٠ من ٨ ضوابط مستوفاة (٠٪)</span>
+        </div>
+        <div class="checklist-progress-bar" aria-hidden="true">
+          <div class="checklist-progress-fill" id="checklist-progress-fill"></div>
+        </div>
+      </div>
+
+      <div class="checklist-grid" id="checklist-grid">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="charter-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>المرجع العلمي:</strong> مبني على محتوى المحاضرة السادسة لحوكمة تقنية المعلومات (<bdi dir="ltr">ITG LEC06</bdi>) — الركائز الخمس للحوكمة (المواءمة الاستراتيجية، تقديم القيمة، إدارة المخاطر، إدارة الموارد، قياس الأداء) ومنظومة توزيع الأدوار والمسؤوليات.
+      </div>
+      <div class="tabular">نموذج التقييم الإرشادي مخصص للتشخيص التعليمي والتنظيمي.</div>
+    </div>
+  </footer>
+
+  <api-shim></api-shim>
+  <script>
+    const PILLAR_DATA = {
+      alignment: {
+        kicker: `الركيزة الأولى · Strategic Alignment`,
+        title: `المواءمة الاستراتيجية`,
+        badge: `محرك التوجيه`,
+        question: `السؤال الحاكم: هل ترتبط استراتيجية تقنية المعلومات ومشاريعها بالأهداف العليا للمؤسسة، وهل تتكيف مع تغيرات الأعمال؟`,
+        summary: `تضمن المواءمة الاستراتيجية أن تكون قرارات الاستثمار التقني نابعة من احتياجات العمل الفعلية وليس من دوافع تقنية معزولة، عبر تخطيط مشترك بين القيادة العليا وإدارات الأعمال وفرق التقنية.`,
+        mechanisms: [
+          `ربط كل مشروع رقمي بهدف استراتيجي مؤسسي موثق.`,
+          `تشكيل لجنة توجيهية مشتركة للأعمال والتقنية.`,
+          `توحيد البنية المؤسسية للبيانات والتطبيقات مع إجراءات العمل.`
+        ],
+        kpis: [
+          `نسبة المبادرات التقنية المرتبطة بأهداف استراتيجية معتمدة.`,
+          `مستوى رضا قادة الأعمال عن استجابة التقنية لأولوياتهم.`,
+          `نسبة مشاركة قيادة التقنية في لجان التخطيط الاستراتيجي.`
+        ],
+        warning: `ظهور أنظمة «تقنية الظل» (Shadow IT)، تنفيذ مشاريع مكلفة لا تستخدمها الإدارات، وتعارض أولويات فرق التقنية مع خطط الأعمال.`
+      },
+      value: {
+        kicker: `الركيزة الثانية · Value Delivery`,
+        title: `تقديم القيمة`,
+        badge: `محرك الأثر`,
+        question: `السؤال الحاكم: هل تحقق الاستثمارات الرقمية المنافع الموعودة للمستفيدين فعليًا ضمن الوقت والتكلفة والجودة المعتمدة؟`,
+        summary: `تركز على تسليم عرض القيمة المتفق عليه طوال دورة حياة المشروع، والتأكد من أن التقنية تخفض التكاليف أو ترفع الكفاءة أو تحسن تجربة المستفيد بشكل قابل للقياس بعد التشغيل.`,
+        mechanisms: [
+          `إعداد دراسة جدوى شاملة (Business Case) قبل أي إنفاق رئيسي.`,
+          `متابعة تحقق المنافع بعد الإطلاق (Post-Implementation Review).`,
+          `قياس جودة الخدمات الرقمية من منظور المستفيد النهائي.`
+        ],
+        kpis: [
+          `نسبة المشاريع المنجزة ضمن النطاق والميزانية والجدول الزمني.`,
+          `نسبة المنافع المتحققة فعليًا مقارنة بالمخطط في دراسة الجدوى.`,
+          `العائد على الاستثمار التقني (ROI) ومعدل تبني المستخدمين.`
+        ],
+        warning: `تجاوز الميزانيات وتأخر التسليم، تشغيل أنظمة معقدة يتجنبها الموظفون، أو عجز التقنية عن إثبات أثرها المالي والخدمي.`
+      },
+      risk: {
+        kicker: `الركيزة الثالثة · Risk Management`,
+        title: `إدارة المخاطر`,
+        badge: `ضابط الحماية`,
+        question: `السؤال الحاكم: هل تدرك القيادة المخاطر السيبرانية والتشغيلية والتنظيمية، وهل الأصول الرقمية محمية بما يتناسب مع شهية المخاطر؟`,
+        summary: `تهدف إلى حماية الأصول المعلوماتية والسمعة المؤسسية عبر تحديد شهية المخاطر بوضوح، وتطبيق ضوابط الأمن والامتثال، وبناء خطط استمرارية الأعمال والتعافي من الكوارث.`,
+        mechanisms: [
+          `إقرار إطار رسمي لشهية المخاطر ومستوى التحمل من الإدارة العليا.`,
+          `تقييم دوري للثغرات الأمنية ومخاطر الموردين والامتثال النظامي.`,
+          `اختبار خطط استمرارية الأعمال والتعافي من الكوارث بانتظام.`
+        ],
+        kpis: [
+          `نسبة الأنظمة الحرجة المغطاة بخطط تعافٍ مختبرة ومحدثة.`,
+          `متوسط زمن اكتشاف الحوادث الأمنية واحتوائها (MTTD / MTTR).`,
+          `نسبة الالتزام بضوابط الامتثال وحماية البيانات.`
+        ],
+        warning: `انقطاعات مفاجئة دون خطة بديلة، تسرب بيانات حساسة، غرامات تنظيمية، أو غياب سجل محدث للمخاطر التقنية الحرجة.`
+      },
+      resource: {
+        kicker: `الركيزة الرابعة · Resource Management`,
+        title: `إدارة الموارد`,
+        badge: `ضابط الكفاءة`,
+        question: `السؤال الحاكم: هل توظَّف الميزانيات والبنية التحتية والتطبيقات والكفاءات البشرية بأقصى كفاءة لتجنب الهدر المالي والبشري؟`,
+        summary: `تضبط الاستثمار الأمثل في الأصول التقنية الأربعة: الأفراد، التطبيقات، البنية التحتية، والمعلومات. وتمنع تكرار الأنظمة أو تراكم تراخيص غير مستغلة أو استنزاف الكفاءات.`,
+        mechanisms: [
+          `ترشيد محفظة التطبيقات وإيقاف الأنظمة المكررة أو المهجورة.`,
+          `تخطيط الكفاءات البشرية، التدريب المستمر، وتوثيق المعرفة التقنية.`,
+          `حوكمة عقود الموردين والاستعانة بمصادر خارجية والموارد السحابية.`
+        ],
+        kpis: [
+          `نسبة الاستغلال الفعلي للتراخيص البرمجية والموارد السحابية.`,
+          `معدل دوران الكفاءات التقنية الحرجة وتغطية فجوات المهارات.`,
+          `نسبة التوفير المحقق عبر توحيد المنصات وإعادة استخدام الأصول.`
+        ],
+        warning: `شراء أنظمة متشابهة لإدارات مختلفة، ارتفاع فواتير الصيانة والتشغيل (OPEX) دون مبرر، واعتماد المؤسسة على فرد واحد لنظام حرج.`
+      },
+      performance: {
+        kicker: `الركيزة الخامسة · Performance Measurement`,
+        title: `قياس الأداء`,
+        badge: `حلقة التحقق`,
+        question: `السؤال الحاكم: كيف نتابع نجاح الاستراتيجية وكفاءة العمليات ومستوى الخدمات باستمرار لاتخاذ قرارات تصحيحية مبكرة؟`,
+        summary: `توفر التغذية الراجعة المستمرة عبر مؤشرات أداء متوازنة (IT Balanced Scorecard) واتفاقيات مستوى خدمة (SLAs)، بحيث تُقيَّم النتائج بموضوعية وتُغذى القرارات الاستراتيجية بالبيانات.`,
+        mechanisms: [
+          `اعتماد بطاقة الأداء المتوازن بأبعادها الأربعة (المساهمة، المستفيد، التشغيل، المستقبل).`,
+          `الربط بين مؤشرات الأهداف المتأخرة (KGIs) ومؤشرات الأداء الاستباقية (KPIs).`,
+          `مراجعة تقارير اتفاقيات مستوى الخدمة (SLAs) شهريًا مع قادة الأعمال.`
+        ],
+        kpis: [
+          `نسبة الالتزام بمستويات الخدمة المتفق عليها (SLA Compliance).`,
+          `نسبة الأهداف الاستراتيجية التقنية المحققة ضمن المستهدف الربعي.`,
+          `نسبة دقة واكتمال لوحات القياس التنفيذية المرفوعة للإدارة العليا.`
+        ],
+        warning: `غياب لوحات قياس موحدة، الاكتفاء بمؤشرات فنية جافة لا تفهمها الإدارة، أو اكتشاف فشل المشاريع بعد انتهاء ميزانيتها.`
+      }
+    };
+
+    const MATURITY_LABELS = {
+      1: `١ / ٥ · مبدئي`,
+      2: `٢ / ٥ · متكرر`,
+      3: `٣ / ٥ · محدَّد`,
+      4: `٤ / ٥ · مُدار`,
+      5: `٥ / ٥ · مُحسَّن`
+    };
+
+    const PILLAR_NAMES_AR = {
+      alignment: `المواءمة الاستراتيجية`,
+      value: `تقديم القيمة`,
+      risk: `إدارة المخاطر`,
+      resource: `إدارة الموارد`,
+      performance: `قياس الأداء`
+    };
+
+    const PILLAR_ADVICE = {
+      alignment: `فعّل لجنة توجيهية مشتركة بين قادة الأعمال والتقنية، واشترط ربط كل مشروع جديد بهدف مؤسسي واضح قبل الاعتماد.`,
+      value: `طبّق مراجعة ما بعد التنفيذ (Post-Implementation Review) لقياس المنافع الفعلية مقارنة بتكلفة الملكية الإجمالية.`,
+      risk: `اعتمد وثيقة شهية المخاطر من الإدارة العليا، وأجرِ اختبارًا مجدولًا لخطط استمرارية الأعمال وحماية الأصول الحرجة.`,
+      resource: `أجرِ جردًا شاملًا للتطبيقات والتراخيص لإزالة التكرار، وضع خطة سد فجوات المهارات وتوثيق المعرفة التقنية.`,
+      performance: `ابنِ بطاقة أداء متوازن لتقنية المعلومات تربط مؤشرات التشغيل باتفاقيات مستوى الخدمة (SLAs) ومستهدفات الأعمال.`
+    };
+
+    const CHECKLIST_ITEMS = [
+      { id: `chk-1`, title: `ارتباط كل مبادرة رقمية بهدف مؤسسي معتمد في الخطة العامة`, meta: `الركيزة: المواءمة الاستراتيجية · المسؤول: الإدارة العليا وقادة الأعمال` },
+      { id: `chk-2`, title: `وجود دراسة جدوى توضح التكلفة الإجمالية والعائد ومالك المنفعة`, meta: `الركيزة: تقديم القيمة · المسؤول: قادة الأعمال` },
+      { id: `chk-3`, title: `تحديد شهية المخاطر المؤسسية وتوثيق ضوابط حماية الأصول والبيانات`, meta: `الركيزة: إدارة المخاطر · المسؤول: الإدارة العليا والمخاطر` },
+      { id: `chk-4`, title: `توفر خطط استمرارية الأعمال والتعافي من الكوارث واختبارها دوريًا`, meta: `الركيزة: إدارة المخاطر · المسؤول: فرق التقنية والمخاطر` },
+      { id: `chk-5`, title: `مراجعة الميزانية والكفاءات ومنع تكرار الأنظمة أو الهدر في التراخيص`, meta: `الركيزة: إدارة الموارد · المسؤول: قيادة التقنية` },
+      { id: `chk-6`, title: `اعتماد اتفاقيات مستوى الخدمة (SLAs) ومؤشرات الأداء المتوازنة`, meta: `الركيزة: قياس الأداء · المسؤول: فرق التقنية وقادة الأعمال` },
+      { id: `chk-7`, title: `وضوح جهة واحدة مساءَلة نهائيًا (A) في مصفوفة RACI لكل قرار`, meta: `الأدوار والمسؤوليات · المسؤول: مكتب الحوكمة والإدارة العليا` },
+      { id: `chk-8`, title: `جدولة مراجعة ما بعد الإطلاق للتحقق من القيمة الفعلية للمستفيدين`, meta: `تقديم القيمة وقياس الأداء · المسؤول: قادة الأعمال والتدقيق` }
+    ];
+
+    let appState = {
+      selectedPillar: `alignment`,
+      raciFilter: `all`,
+      maturity: {
+        alignment: 3,
+        value: 3,
+        risk: 2,
+        resource: 3,
+        performance: 2
+      },
+      checkedIds: []
+    };
+
+    function selectPillar(key) {
+      const data = PILLAR_DATA[key];
+      if (!data) return;
+      appState.selectedPillar = key;
+
+      const orderMap = { alignment: `١`, value: `٢`, risk: `٣`, resource: `٤`, performance: `٥` };
+      const counter = document.getElementById(`diagram-step-counter`);
+      if (counter) counter.textContent = `الركيزة ${orderMap[key]} من ٥`;
+
+      document.querySelectorAll(`[data-pillar-btn]`).forEach((btn) => {
+        btn.setAttribute(`aria-pressed`, btn.dataset.pillarBtn === key ? `true` : `false`);
+      });
+
+      document.querySelectorAll(`[data-pillar-node]`).forEach((node) => {
+        if (node.dataset.pillarNode === key) {
+          node.classList.add(`is-active`);
+        } else {
+          node.classList.remove(`is-active`);
+        }
+      });
+
+      const kickerEl = document.getElementById(`insp-kicker`);
+      const titleEl = document.getElementById(`insp-title`);
+      const badgeEl = document.getElementById(`insp-badge`);
+      const qEl = document.getElementById(`insp-question`);
+      const sumEl = document.getElementById(`insp-summary`);
+      const mechEl = document.getElementById(`insp-mechanisms`);
+      const kpiEl = document.getElementById(`insp-kpis`);
+      const warnEl = document.getElementById(`insp-warning`);
+
+      if (kickerEl) kickerEl.textContent = data.kicker;
+      if (titleEl) titleEl.textContent = data.title;
+      if (badgeEl) badgeEl.textContent = data.badge;
+      if (qEl) qEl.textContent = data.question;
+      if (sumEl) sumEl.textContent = data.summary;
+      if (warnEl) warnEl.textContent = data.warning;
+
+      if (mechEl) {
+        mechEl.innerHTML = data.mechanisms.map((item) => `<li>${item}</li>`).join(``);
+      }
+      if (kpiEl) {
+        kpiEl.innerHTML = data.kpis.map((item) => `<li>${item}</li>`).join(``);
+      }
+
+      persistState();
+    }
+
+    function handleNodeKey(event, key) {
+      if (event.key === `Enter` || event.key === ` `) {
+        event.preventDefault();
+        selectPillar(key);
+      }
+    }
+
+    function filterRaci(role) {
+      appState.raciFilter = role;
+      document.querySelectorAll(`[data-role-filter]`).forEach((btn) => {
+        btn.setAttribute(`aria-pressed`, btn.dataset.roleFilter === role ? `true` : `false`);
+      });
+
+      const table = document.getElementById(`raci-table`);
+      if (!table) return;
+
+      const cols = [`exec`, `biz`, `it`, `risk`];
+      cols.forEach((col) => {
+        const cells = table.querySelectorAll(`[data-col="${col}"]`);
+        cells.forEach((cell) => {
+          if (role === `all` || role === col) {
+            cell.classList.remove(`row-dimmed`);
+          } else {
+            cell.classList.add(`row-dimmed`);
+          }
+        });
+      });
+    }
+
+    function updateMaturityScore(key, rawValue) {
+      const val = Math.min(5, Math.max(1, parseInt(rawValue, 10) || 1));
+      appState.maturity[key] = val;
+
+      const slider = document.getElementById(`slider-${key}`);
+      if (slider) slider.value = String(val);
+
+      const readout = document.getElementById(`readout-${key}`);
+      if (readout) readout.textContent = MATURITY_LABELS[val];
+
+      renderMaturityAnalysis();
+      persistState();
+    }
+
+    function applyPreset(presetName) {
+      const presets = {
+        early: { alignment: 2, value: 2, risk: 1, resource: 2, performance: 1 },
+        imbalanced: { alignment: 4, value: 4, risk: 2, resource: 2, performance: 3 },
+        mature: { alignment: 5, value: 4, risk: 5, resource: 4, performance: 5 }
+      };
+      const chosen = presets[presetName];
+      if (!chosen) return;
+
+      Object.keys(chosen).forEach((k) => {
+        appState.maturity[k] = chosen[k];
+        const slider = document.getElementById(`slider-${k}`);
+        if (slider) slider.value = String(chosen[k]);
+        const readout = document.getElementById(`readout-${k}`);
+        if (readout) readout.textContent = MATURITY_LABELS[chosen[k]];
+      });
+
+      const status = document.getElementById(`state-status`);
+      if (status) status.textContent = `تم تحميل السيناريو الإرشادي.`;
+
+      renderMaturityAnalysis();
+      persistState();
+    }
+
+    function resetAssessment(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `انقر مرة أخرى للتأكيد`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `إعادة ضبط التقييم`;
+
+      appState.maturity = { alignment: 3, value: 3, risk: 2, resource: 3, performance: 2 };
+      appState.checkedIds = [];
+
+      Object.keys(appState.maturity).forEach((k) => {
+        const slider = document.getElementById(`slider-${k}`);
+        if (slider) slider.value = String(appState.maturity[k]);
+        const readout = document.getElementById(`readout-${k}`);
+        if (readout) readout.textContent = MATURITY_LABELS[appState.maturity[k]];
+      });
+
+      renderChecklist();
+      renderMaturityAnalysis();
+      persistState();
+
+      const status = document.getElementById(`state-status`);
+      if (status) status.textContent = `تمت إعادة ضبط التقييم وقائمة التحقق.`;
+    }
+
+    function toArabicDigits(numStr) {
+      const map = { '0': '٠', '1': '١', '2': '٢', '3': '٣', '4': '٤', '5': '٥', '6': '٦', '7': '٧', '8': '٨', '9': '٩', '.': '٫' };
+      return String(numStr).replace(/[0-9.]/g, (d) => map[d] || d);
+    }
+
+    function renderMaturityAnalysis() {
+      const keys = [`alignment`, `value`, `risk`, `resource`, `performance`];
+      const scores = keys.map((k) => appState.maturity[k]);
+      const avg = (scores.reduce((acc, s) => acc + s, 0) / keys.length).toFixed(1);
+
+      let minKey = keys[0];
+      let maxKey = keys[0];
+      keys.forEach((k) => {
+        if (appState.maturity[k] < appState.maturity[minKey]) minKey = k;
+        if (appState.maturity[k] > appState.maturity[maxKey]) maxKey = k;
+      });
+
+      const avgEl = document.getElementById(`diag-avg`);
+      const weakEl = document.getElementById(`diag-weakest`);
+      const strongEl = document.getElementById(`diag-strongest`);
+      if (avgEl) avgEl.textContent = `${toArabicDigits(avg)} / ٥`;
+      if (weakEl) weakEl.textContent = `${PILLAR_NAMES_AR[minKey]} (${toArabicDigits(appState.maturity[minKey])})`;
+      if (strongEl) strongEl.textContent = `${PILLAR_NAMES_AR[maxKey]} (${toArabicDigits(appState.maturity[maxKey])})`;
+
+      // Build recommendations
+      const recWrap = document.getElementById(`diag-recommendations`);
+      if (recWrap) {
+        const belowTarget = keys.filter((k) => appState.maturity[k] < 4);
+        if (belowTarget.length === 0) {
+          recWrap.innerHTML = `<div class="rec-item rec-item--good"><strong>جاهزية حوكمة عالية:</strong> جميع الركائز الخمس بلغت المستوى المستهدف (٤ فأعلى). ركّز على المراجعة الدورية لبطاقة الأداء المتوازن وتحديث ضوابط المخاطر الناشئة.</div>`;
+        } else {
+          const sortedGaps = [...belowTarget].sort((a, b) => appState.maturity[a] - appState.maturity[b]).slice(0, 3);
+          recWrap.innerHTML = sortedGaps.map((k) => {
+            const cls = appState.maturity[k] <= 2 ? `rec-item rec-item--alert` : `rec-item`;
+            return `<div class="${cls}"><strong>أولوية تطوير — ${PILLAR_NAMES_AR[k]} (${toArabicDigits(appState.maturity[k])} من ٥):</strong> ${PILLAR_ADVICE[k]}</div>`;
+          }).join(``);
+        }
+      }
+
+      drawRadarChart(keys);
+    }
+
+    function drawRadarChart(keys) {
+      const svg = document.getElementById(`maturity-radar-svg`);
+      if (!svg) return;
+
+      const cx = 210;
+      const cy = 175;
+      const maxR = 110;
+      const total = keys.length;
+      const angles = keys.map((_, i) => (-Math.PI / 2) + (i * 2 * Math.PI) / total);
+
+      function pointAt(angle, level) {
+        const r = (level / 5) * maxR;
+        return {
+          x: (cx + r * Math.cos(angle)).toFixed(1),
+          y: (cy + r * Math.sin(angle)).toFixed(1)
+        };
+      }
+
+      let markup = ``;
+
+      // Concentric pentagons (levels 1..5)
+      for (let lvl = 1; lvl <= 5; lvl++) {
+        const pts = angles.map((a) => {
+          const p = pointAt(a, lvl);
+          return `${p.x},${p.y}`;
+        }).join(` `);
+        const strokeColor = lvl === 4 ? `var(--outline)` : `var(--outline-variant)`;
+        const dash = lvl === 4 ? `stroke-dasharray="4 3"` : ``;
+        markup += `<polygon points="${pts}" fill="none" stroke="${strokeColor}" stroke-width="1" ${dash} />`;
+      }
+
+      // Axis lines
+      angles.forEach((a) => {
+        const p = pointAt(a, 5);
+        markup += `<line x1="${cx}" y1="${cy}" x2="${p.x}" y2="${p.y}" stroke="var(--outline-variant)" stroke-width="1" />`;
+      });
+
+      // Target level 4 polygon
+      const targetPts = angles.map((a) => {
+        const p = pointAt(a, 4);
+        return `${p.x},${p.y}`;
+      }).join(` `);
+      markup += `<polygon points="${targetPts}" fill="none" stroke="var(--data-2)" stroke-width="1.5" stroke-dasharray="5 3" />`;
+
+      // Actual scores polygon
+      const actualPts = angles.map((a, i) => {
+        const p = pointAt(a, appState.maturity[keys[i]]);
+        return `${p.x},${p.y}`;
+      }).join(` `);
+      markup += `<polygon points="${actualPts}" fill="color-mix(in srgb, var(--data-1) 18%, transparent)" stroke="var(--data-1)" stroke-width="2.2" />`;
+
+      // Data vertex points & Labels
+      const shortLabels = {
+        alignment: `المواءمة الاستراتيجية`,
+        value: `تقديم القيمة`,
+        risk: `إدارة المخاطر`,
+        resource: `إدارة الموارد`,
+        performance: `قياس الأداء`
+      };
+
+      angles.forEach((a, i) => {
+        const key = keys[i];
+        const score = appState.maturity[key];
+        const pt = pointAt(a, score);
+        markup += `<circle cx="${pt.x}" cy="${pt.y}" r="4.5" fill="var(--data-1)" stroke="var(--surface-container-low)" stroke-width="1.5" />`;
+
+        const lblPt = pointAt(a, 5.95);
+        let anchor = `middle`;
+        if (Math.cos(a) > 0.25) anchor = `start`;
+        if (Math.cos(a) < -0.25) anchor = `end`;
+        const dy = Math.sin(a) > 0.6 ? 12 : (Math.sin(a) < -0.6 ? -4 : 4);
+
+        markup += `<text x="${lblPt.x}" y="${Number(lblPt.y) + dy}" text-anchor="${anchor}" fill="var(--on-surface)" font-family="var(--font-body)" font-size="11.5" font-weight="700">${shortLabels[key]}</text>`;
+      });
+
+      // Legend at bottom
+      markup += `<line x1="88" y1="336" x2="108" y2="336" stroke="var(--data-1)" stroke-width="2.5" />`;
+      markup += `<text x="114" y="340" fill="var(--on-surface)" font-family="var(--font-body)" font-size="11">الوضع الحالي</text>`;
+      markup += `<line x1="215" y1="336" x2="235" y2="336" stroke="var(--data-2)" stroke-width="1.5" stroke-dasharray="5 3" />`;
+      markup += `<text x="241" y="340" fill="var(--tertiary)" font-family="var(--font-body)" font-size="11">المستهدف القياسي (٤ / ٥)</text>`;
+
+      svg.innerHTML = markup;
+    }
+
+    function renderChecklist() {
+      const grid = document.getElementById(`checklist-grid`);
+      if (!grid) return;
+
+      grid.innerHTML = CHECKLIST_ITEMS.map((item) => {
+        const isChecked = appState.checkedIds.includes(item.id);
+        return `
+          <label class="check-card ${isChecked ? `is-checked` : ``}" for="${item.id}">
+            <input type="checkbox" id="${item.id}" ${isChecked ? `checked` : ``} onchange="toggleCheckItem('${item.id}', this.checked)">
+            <div>
+              <span class="check-card-title">${item.title}</span>
+              <span class="check-card-meta">${item.meta}</span>
+            </div>
+          </label>
+        `;
+      }).join(``);
+
+      updateChecklistProgress();
+    }
+
+    function toggleCheckItem(id, checked) {
+      if (checked) {
+        if (!appState.checkedIds.includes(id)) appState.checkedIds.push(id);
+      } else {
+        appState.checkedIds = appState.checkedIds.filter((item) => item !== id);
+      }
+      renderChecklist();
+      persistState();
+    }
+
+    function updateChecklistProgress() {
+      const count = appState.checkedIds.length;
+      const total = CHECKLIST_ITEMS.length;
+      const pct = Math.round((count / total) * 100);
+
+      const label = document.getElementById(`checklist-score-label`);
+      const bar = document.getElementById(`checklist-progress-fill`);
+      if (label) label.textContent = `${toArabicDigits(count)} من ${toArabicDigits(total)} ضوابط مستوفاة (${toArabicDigits(pct)}٪)`;
+      if (bar) bar.style.width = `${pct}%`;
+    }
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          // Ignore persistence errors in restricted preview
+        }
+      }
+    }
+
+    function setupScrollReveal() {
+      const items = document.querySelectorAll(`.reveal-on-scroll`);
+      if (!(`IntersectionObserver` in window)) {
+        items.forEach((el) => el.classList.add(`is-visible`));
+        return;
+      }
+      const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add(`is-visible`);
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+
+      items.forEach((el) => observer.observe(el));
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (saved.selectedPillar && PILLAR_DATA[saved.selectedPillar]) {
+              appState.selectedPillar = saved.selectedPillar;
+            }
+            if (saved.maturity && typeof saved.maturity === `object`) {
+              Object.keys(appState.maturity).forEach((k) => {
+                const n = parseInt(saved.maturity[k], 10);
+                if (n >= 1 && n <= 5) appState.maturity[k] = n;
+              });
+            }
+            if (Array.isArray(saved.checkedIds)) {
+              appState.checkedIds = saved.checkedIds.filter((id) => typeof id === `string`);
+            }
+          }
+        } catch (err) {
+          // Continue with defaults
+        }
+      }
+
+      // Sync UI from state
+      Object.keys(appState.maturity).forEach((k) => {
+        const slider = document.getElementById(`slider-${k}`);
+        if (slider) slider.value = String(appState.maturity[k]);
+        const readout = document.getElementById(`readout-${k}`);
+        if (readout) readout.textContent = MATURITY_LABELS[appState.maturity[k]];
+      });
+
+      selectPillar(appState.selectedPillar);
+      filterRaci(appState.raciFilter);
+      renderMaturityAnalysis();
+      renderChecklist();
+      setupScrollReveal();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+<div id="itg-pdf-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="itg-pdf-title">
+  <div class="itg-pdf-modal">
+    <div class="itg-pdf-head">
+      <h3 class="itg-pdf-title" id="itg-pdf-title">معاينة ملف PDF</h3>
+      <div class="itg-pdf-actions">
+        <a class="itg-pdf-btn itg-pdf-btn-gold" id="itg-pdf-newtab" href="#" target="_blank" rel="noopener">↗ فتح في علامة تبويب جديدة</a>
+        <a class="itg-pdf-btn" id="itg-pdf-download" href="#" download>↓ تنزيل PDF</a>
+        <button type="button" class="itg-pdf-btn" id="itg-pdf-close" aria-label="إغلاق المعاينة">✕ إغلاق</button>
+      </div>
+    </div>
+    <iframe class="itg-pdf-frame" id="itg-pdf-frame" title="عارض ملف PDF"></iframe>
+    <div class="itg-pdf-foot">
+      <span>إذا لم يظهر الملف داخل الإطار على متصفح الهاتف، استخدم <a id="itg-pdf-foot-tab" href="#" target="_blank" rel="noopener">فتح في علامة تبويب جديدة</a> أو <a id="itg-pdf-foot-dl" href="#" download>تنزيل الملف</a>.</span>
+      <span dir="ltr" id="itg-pdf-fname"></span>
+    </div>
+  </div>
+</div>
+<script id="itg-pdf-modal-script">
+  (function () {
+    const backdrop = document.getElementById('itg-pdf-modal-backdrop');
+    if (!backdrop) return;
+    const frame = document.getElementById('itg-pdf-frame');
+    const titleEl = document.getElementById('itg-pdf-title');
+    const fnameEl = document.getElementById('itg-pdf-fname');
+    const newTabBtn = document.getElementById('itg-pdf-newtab');
+    const dlBtn = document.getElementById('itg-pdf-download');
+    const footTab = document.getElementById('itg-pdf-foot-tab');
+    const footDl = document.getElementById('itg-pdf-foot-dl');
+    const closeBtn = document.getElementById('itg-pdf-close');
+
+    function openPdf(href, title) {
+      let decoded = href;
+      try { decoded = decodeURIComponent(href.split('/').pop() || href); } catch (e) {}
+      titleEl.textContent = title || decoded;
+      fnameEl.textContent = decoded;
+      frame.src = href;
+      newTabBtn.href = href;
+      dlBtn.href = href;
+      footTab.href = href;
+      footDl.href = href;
+      backdrop.classList.add('is-open');
+      document.body.classList.add('itg-pdf-open');
+      closeBtn.focus();
+    }
+
+    function closePdf() {
+      backdrop.classList.remove('is-open');
+      document.body.classList.remove('itg-pdf-open');
+      frame.src = 'about:blank';
+    }
+
+    document.addEventListener('click', function (e) {
+      const link = e.target.closest('a[href]');
+      if (!link || link.hasAttribute('download')) return;
+      if (link.closest('#itg-pdf-modal-backdrop')) return;
+      const href = link.getAttribute('href') || '';
+      if (!/\.pdf($|[?#])/i.test(href)) return;
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.button === 1) return;
+      e.preventDefault();
+      openPdf(href, link.getAttribute('title') || document.title);
+    });
+
+    closeBtn.addEventListener('click', closePdf);
+    backdrop.addEventListener('click', function (e) {
+      if (e.target === backdrop) closePdf();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && backdrop.classList.contains('is-open')) closePdf();
+    });
+  })();
+</script>
+</body>
+</html>

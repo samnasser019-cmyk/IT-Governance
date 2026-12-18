@@ -1,0 +1,1347 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="design-style" content="charter">
+  <meta name="description" content="البوابة الموحدة لمقرر حوكمة تقنية المعلومات: تصفح الفصول التفاعلية، ملفات PDF للمحاضرات، والمرجع التكميلي مع إمكانية الفتح والتنزيل المباشر.">
+  <title>حوكمة تقنية المعلومات — البوابة المرجعية الموحدة</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      /* Charter palette */
+      --background: #f7f4ec;
+      --surface-container-low: #fffdf8;
+      --surface-container: #ece5d4;
+      --surface-container-high: #e3dac4;
+
+      /* Ink */
+      --on-surface: #1c1f26;
+      --on-surface-variant: #4f5360;
+
+      /* Rules */
+      --outline: #b08d57;
+      --outline-variant: #d9cfb8;
+
+      /* Accents */
+      --primary: #14213d;
+      --primary-deep: #0d1629;
+      --on-primary: #f7f4ec;
+      --primary-container: #e3e6ee;
+      --secondary: #2d5a4a;
+      --secondary-wash: #e5eee9;
+      --tertiary: #8a6a35;
+
+      /* Fonts */
+      --font-headline: 'Amiri', 'Libre Caslon Text', serif;
+      --font-body: 'IBM Plex Sans Arabic', 'Inter', system-ui, sans-serif;
+
+      /* Shape & motion */
+      --rounded: 0.125rem;
+      --brass-rule: 2px solid var(--outline);
+      --hairline: 1px solid var(--outline-variant);
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: 1rem;
+      line-height: 1.65;
+      scroll-behavior: smooth;
+    }
+
+    a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1220px, 92%);
+      margin: 0 auto;
+    }
+
+    /* Sticky Top Nav */
+    .portal-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--primary-deep);
+      color: var(--on-primary);
+      border-bottom: var(--brass-rule);
+      box-shadow: 0 2px 10px rgba(13, 22, 41, 0.2);
+    }
+    .portal-topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.6rem 0;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      color: var(--on-primary);
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      background: #f7f4ec;
+      border: 1px solid var(--outline);
+      border-radius: 50%;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .brand-mark img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .top-links {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+    .top-links a {
+      color: #e6dfd0;
+      padding: 0.28rem 0.68rem;
+      font-size: 0.85rem;
+      border: 1px solid rgba(176, 141, 87, 0.35);
+      border-radius: var(--rounded);
+      transition: background 140ms var(--ease-out), color 140ms var(--ease-out), border-color 140ms var(--ease-out);
+    }
+    .top-links a:hover {
+      background: rgba(176, 141, 87, 0.22);
+      border-color: var(--outline);
+      color: #fff;
+    }
+
+    /* Opening Navy Title Band */
+    .title-band {
+      background: linear-gradient(180deg, var(--primary) 0%, #101b33 100%);
+      color: var(--on-primary);
+      border-bottom: 3px solid var(--outline);
+      padding: 3.4rem 0 3rem;
+    }
+    .kicker {
+      display: inline-block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #e6d5b8;
+      border-bottom: 1px solid rgba(176, 141, 87, 0.6);
+      padding-bottom: 0.25rem;
+      margin-bottom: 1rem;
+    }
+    .title-band h1 {
+      font-family: var(--font-headline);
+      font-size: clamp(2.2rem, 1.5rem + 2.6vw, 3.35rem);
+      font-weight: 700;
+      line-height: 1.25;
+      margin: 0 0 1rem;
+      color: #fffdf8;
+    }
+    .title-band .lede {
+      font-size: clamp(1.02rem, 0.96rem + 0.25vw, 1.16rem);
+      color: rgba(247, 244, 236, 0.86);
+      max-width: 72ch;
+      margin: 0 0 1.8rem;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+    }
+    .hero-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.62rem 1.2rem;
+      font-size: 0.94rem;
+      font-weight: 600;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      transition: transform 140ms var(--ease-out), background 140ms var(--ease-out), color 140ms var(--ease-out);
+    }
+    .hero-btn:hover { transform: translateY(-1px); }
+    .hero-btn-gold {
+      background: var(--outline);
+      color: var(--primary-deep);
+    }
+    .hero-btn-gold:hover { background: #c5a066; }
+    .hero-btn-ghost {
+      background: rgba(255, 253, 248, 0.08);
+      color: var(--on-primary);
+    }
+    .hero-btn-ghost:hover { background: rgba(255, 253, 248, 0.16); }
+
+    /* Figures Strip */
+    .figures-strip {
+      margin-top: -1.4rem;
+      position: relative;
+      z-index: 2;
+    }
+    .figures-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: var(--brass-rule);
+      box-shadow: 0 6px 20px rgba(20, 33, 61, 0.07);
+    }
+    .figure-card {
+      padding: 1.15rem 1.25rem;
+      border-left: var(--hairline);
+    }
+    .figure-card:last-child { border-left: none; }
+    .figure-value {
+      display: block;
+      font-family: var(--font-headline);
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--primary);
+      line-height: 1.1;
+    }
+    .figure-label {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+      margin-top: 0.25rem;
+    }
+
+    /* Sections */
+    .section {
+      padding: 3rem 0 1rem;
+    }
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      border-bottom: var(--brass-rule);
+      padding-bottom: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+    .section-kicker {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--tertiary);
+      display: block;
+      margin-bottom: 0.15rem;
+    }
+    .section-head h2 {
+      font-family: var(--font-headline);
+      font-size: clamp(1.55rem, 1.25rem + 1vw, 2.05rem);
+      margin: 0;
+      color: var(--primary);
+    }
+    .section-note {
+      font-size: 0.88rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Search & Filter Toolbar */
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      padding: 0.85rem 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .search-box {
+      flex: 1 1 280px;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .search-box input {
+      width: 100%;
+      padding: 0.52rem 0.8rem;
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: inherit;
+      font-size: 0.92rem;
+    }
+    .search-box input:focus {
+      outline: 2px solid var(--primary);
+      border-color: var(--primary);
+    }
+    .filter-pills {
+      display: flex;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+    .filter-pill {
+      padding: 0.42rem 0.85rem;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      background: transparent;
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      transition: all 140ms var(--ease-out);
+    }
+    .filter-pill:hover {
+      border-color: var(--outline);
+      color: var(--primary);
+    }
+    .filter-pill.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Chapter Cards Grid */
+    .chapters-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.25rem;
+    }
+    .chapter-card {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: 3px solid var(--primary);
+      padding: 1.35rem 1.4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+      transition: transform 160ms var(--ease-out), box-shadow 160ms var(--ease-out), border-color 160ms var(--ease-out);
+    }
+    .chapter-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(20, 33, 61, 0.08);
+      border-top-color: var(--outline);
+    }
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+    .ch-badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-container);
+      padding: 0.18rem 0.55rem;
+      border-radius: var(--rounded);
+      border-right: 2px solid var(--outline);
+    }
+    .ch-num {
+      font-family: var(--font-headline);
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--outline);
+      line-height: 1;
+    }
+    .card-title {
+      font-family: var(--font-headline);
+      font-size: 1.42rem;
+      font-weight: 700;
+      line-height: 1.35;
+      margin: 0;
+      color: var(--primary);
+    }
+    .card-title a:hover {
+      text-decoration: underline;
+      text-decoration-color: var(--outline);
+      text-underline-offset: 4px;
+    }
+    .card-desc {
+      margin: 0;
+      font-size: 0.94rem;
+      color: var(--on-surface-variant);
+      flex: 1;
+    }
+    .card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+    .tag {
+      font-size: 0.76rem;
+      font-weight: 500;
+      color: var(--secondary);
+      background: var(--secondary-wash);
+      padding: 0.15rem 0.5rem;
+      border-radius: var(--rounded);
+    }
+    .card-primary-row {
+      margin-top: 0.25rem;
+    }
+    .card-secondary-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      padding: 0.48rem 0.85rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      border-radius: var(--rounded);
+      transition: all 140ms var(--ease-out);
+      cursor: pointer;
+    }
+    .btn-primary {
+      width: 100%;
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 1px solid var(--primary);
+      padding: 0.58rem 1rem;
+      font-size: 0.92rem;
+    }
+    .btn-primary:hover {
+      background: var(--primary-deep);
+      border-color: var(--outline);
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--primary);
+      border: var(--hairline);
+      flex: 1 1 auto;
+      font-size: 0.8rem;
+      padding: 0.38rem 0.65rem;
+    }
+    .btn-outline:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .card-extra-file {
+      border-top: 1px dashed var(--outline-variant);
+      padding-top: 0.65rem;
+      margin-top: 0.1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      font-size: 0.8rem;
+    }
+    .extra-label {
+      color: var(--tertiary);
+      font-weight: 600;
+    }
+    .extra-actions {
+      display: flex;
+      gap: 0.6rem;
+    }
+    .btn-link {
+      color: var(--primary);
+      font-weight: 600;
+      text-decoration: underline;
+      text-decoration-color: var(--outline);
+      text-underline-offset: 3px;
+    }
+    .btn-link:hover { color: var(--secondary); }
+
+    /* Supplementary Reference Card */
+    .ref-card {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-right: 4px solid var(--secondary);
+      padding: 1.5rem 1.65rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .ref-content { flex: 1 1 380px; }
+    .ref-badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--secondary);
+      background: var(--secondary-wash);
+      padding: 0.18rem 0.55rem;
+      border-radius: var(--rounded);
+      margin-bottom: 0.55rem;
+    }
+    .ref-card h3 {
+      font-family: var(--font-headline);
+      font-size: 1.5rem;
+      margin: 0 0 0.4rem;
+      color: var(--primary);
+    }
+    .ref-card p {
+      margin: 0 0 0.45rem;
+      font-size: 0.94rem;
+      color: var(--on-surface-variant);
+    }
+    .ref-filename {
+      font-size: 0.8rem;
+      color: var(--tertiary);
+      word-break: break-all;
+    }
+    .ref-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      min-width: 190px;
+    }
+    .btn-secondary {
+      background: var(--secondary);
+      color: #fffdf8;
+      border: 1px solid var(--secondary);
+      padding: 0.58rem 1rem;
+    }
+    .btn-secondary:hover { background: #22463a; }
+
+    /* Complete Downloads Ledger Table */
+    .table-wrap {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: var(--brass-rule);
+      overflow-x: auto;
+    }
+    table.ledger {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+    table.ledger thead th {
+      background: var(--surface-container);
+      color: var(--primary);
+      font-weight: 700;
+      text-align: right;
+      padding: 0.78rem 0.95rem;
+      border-bottom: 2px solid var(--outline);
+      white-space: nowrap;
+    }
+    table.ledger tbody td {
+      padding: 0.72rem 0.95rem;
+      border-bottom: var(--hairline);
+      vertical-align: middle;
+    }
+    table.ledger tbody tr:last-child td { border-bottom: none; }
+    table.ledger tbody tr:hover { background: rgba(236, 229, 212, 0.35); }
+    .col-name .row-title {
+      display: block;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    .col-name .row-sub {
+      display: block;
+      font-size: 0.76rem;
+      color: var(--on-surface-variant);
+      word-break: break-word;
+    }
+    .num {
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface-variant);
+    }
+    .type-badge {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 0.16rem 0.5rem;
+      border-radius: var(--rounded);
+      white-space: nowrap;
+    }
+    .badge-html { background: var(--primary-container); color: var(--primary); }
+    .badge-pdf { background: #f3ece0; color: var(--tertiary); }
+    .badge-ref { background: var(--secondary-wash); color: var(--secondary); }
+    .col-actions {
+      white-space: nowrap;
+    }
+    .tbl-btn {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.28rem 0.62rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      color: var(--primary);
+      background: #fff;
+      margin-left: 0.25rem;
+      transition: all 130ms ease;
+    }
+    .tbl-btn:hover {
+      border-color: var(--outline);
+      background: var(--surface-container);
+    }
+    .tbl-btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .tbl-btn-primary:hover {
+      background: var(--primary-deep);
+      color: #fff;
+    }
+
+    .empty-state {
+      display: none;
+      text-align: center;
+      padding: 2.2rem 1rem;
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      color: var(--on-surface-variant);
+    }
+
+    /* In-page PDF Viewer Modal */
+    .pdf-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      background: rgba(13, 22, 41, 0.78);
+      backdrop-filter: blur(2px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+    .pdf-modal-backdrop.is-open {
+      display: flex;
+    }
+    .pdf-modal {
+      width: min(1160px, 98vw);
+      height: min(92vh, 960px);
+      background: var(--surface-container-low);
+      border: 2px solid var(--outline);
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+      overflow: hidden;
+    }
+    .pdf-modal-head {
+      background: var(--primary-deep);
+      color: var(--on-primary);
+      border-bottom: 2px solid var(--outline);
+      padding: 0.65rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .pdf-modal-title-wrap {
+      min-width: 0;
+      flex: 1 1 220px;
+    }
+    .pdf-modal-title {
+      font-family: var(--font-headline);
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin: 0;
+      color: #fffdf8;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .pdf-modal-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+    .pdf-modal-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.35rem 0.75rem;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      border-radius: var(--rounded);
+      border: 1px solid rgba(176, 141, 87, 0.55);
+      background: rgba(255, 253, 248, 0.08);
+      color: #f7f4ec;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 140ms ease, border-color 140ms ease;
+    }
+    .pdf-modal-btn:hover {
+      background: rgba(176, 141, 87, 0.25);
+      border-color: #e6d5b8;
+      color: #fff;
+    }
+    .pdf-modal-btn-gold {
+      background: var(--outline);
+      color: var(--primary-deep);
+      border-color: var(--outline);
+    }
+    .pdf-modal-btn-gold:hover {
+      background: #c8a46b;
+      color: var(--primary-deep);
+    }
+    .pdf-modal-btn-close {
+      background: transparent;
+      border-color: rgba(247, 244, 236, 0.3);
+      font-size: 0.9rem;
+      padding: 0.32rem 0.65rem;
+    }
+    .pdf-modal-body {
+      flex: 1;
+      background: #e9e4d8;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+    .pdf-modal-frame {
+      width: 100%;
+      flex: 1;
+      border: 0;
+      background: #fff;
+    }
+    .pdf-modal-foot {
+      padding: 0.42rem 0.9rem;
+      background: var(--surface-container);
+      border-top: var(--hairline);
+      font-size: 0.78rem;
+      color: var(--on-surface-variant);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .pdf-modal-foot a {
+      color: var(--primary);
+      font-weight: 600;
+      text-decoration: underline;
+      text-decoration-color: var(--outline);
+    }
+    body.pdf-modal-open {
+      overflow: hidden;
+    }
+
+    /* Footer */
+    .portal-footer {
+      margin-top: 3.5rem;
+      background: var(--primary-deep);
+      color: rgba(247, 244, 236, 0.82);
+      border-top: 3px solid var(--outline);
+      padding: 1.75rem 0;
+      font-size: 0.86rem;
+    }
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .footer-inner a {
+      color: #e6d5b8;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    @media (max-width: 900px) {
+      .figures-grid { grid-template-columns: repeat(2, 1fr); }
+      .figure-card:nth-child(2) { border-left: none; }
+      .figure-card:nth-child(1), .figure-card:nth-child(2) { border-bottom: var(--hairline); }
+      .chapters-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .title-band { padding: 2.4rem 0 2.6rem; }
+      .figures-grid { grid-template-columns: 1fr 1fr; }
+      .ref-actions { width: 100%; }
+      .portal-topbar-inner { gap: 0.5rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body id="top">
+
+  <nav class="portal-topbar" aria-label="التنقل الرئيسي">
+    <div class="container portal-topbar-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark"><img src="assets/apple-touch-icon.png" alt="شعار حوكمة تقنية المعلومات"></span>
+        <span>بوابة حوكمة تقنية المعلومات</span>
+      </a>
+      <div class="top-links">
+        <a href="#chapters">الفصول (6)</a>
+        <a href="#reference">المرجع التكميلي</a>
+        <a href="#downloads">سجل التنزيلات (14)</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="title-band">
+    <div class="container">
+      <span class="kicker">البوابة المرجعية الموحدة للمقرر · <bdi dir="ltr">IT Governance Portal</bdi></span>
+      <h1>حوكمة تقنية المعلومات</h1>
+      <p class="lede">
+        منصة موحدة تجمع الفصول التفاعلية الستة وملفات المحاضرات المرجعية (<bdi dir="ltr">PDF</bdi>) مع شريط تنقل علوي داخل كل فصل يتيح لك الانتقال المباشر بين الفصول أو العودة إلى الرئيسية، إضافة إلى إمكانية الفتح والتنزيل المباشر لأي ملف أو صفحة.
+      </p>
+      <div class="hero-actions">
+        <a class="hero-btn hero-btn-gold" href="Ch1/%D8%A7%D9%84%D8%AD%D9%88%D9%83%D9%85%D8%A9_%D8%A7%D9%84%D9%85%D8%A4%D8%B3%D8%B3%D9%8A%D8%A9__%D8%A7%D9%84%D9%85%D9%81%D9%87%D9%88%D9%85%D8%8C_%D8%A7%D9%84%D8%A3%D8%B7%D8%B1%D8%A7%D9%81%D8%8C_%D8%A7%D9%84%D9%85%D8%A8%D8%A7%D8%AF%D8%A6%D8%8C_%D9%88%D8%A7%D9%84%D8%A3%D9%86%D9%88%D8%A7%D8%B9.html">ابدأ بالفصل الأول ←</a>
+        <a class="hero-btn hero-btn-ghost" href="#reference">المرجع التكميلي: AI &amp; COBIT</a>
+        <a class="hero-btn hero-btn-ghost" href="#downloads">↓ قائمة التنزيلات الكاملة</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="figures-strip" aria-label="ملخص محتويات المقرر">
+    <div class="container">
+      <div class="figures-grid">
+        <div class="figure-card">
+          <span class="figure-value">6</span>
+          <span class="figure-label">فصول تفاعلية عربية</span>
+        </div>
+        <div class="figure-card">
+          <span class="figure-value">8</span>
+          <span class="figure-label">ملفات PDF مرجعية</span>
+        </div>
+        <div class="figure-card">
+          <span class="figure-value">14</span>
+          <span class="figure-label">إجمالي الملفات المتاحة للتنزيل</span>
+        </div>
+        <div class="figure-card">
+          <span class="figure-value">20.1 <small style="font-size:0.95rem">MB</small></span>
+          <span class="figure-label">الحجم الكلي للمحتوى</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+
+    <section class="section" id="chapters">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">المنهج التفاعلي الكامل</span>
+          <h2>الفصول الدراسية</h2>
+        </div>
+        <span class="section-note">كل فصل يحتوي على شريط تنقل علوي للانتقال السريع والعودة للرئيسية</span>
+      </div>
+
+      <div class="toolbar" role="search">
+        <div class="search-box">
+          <input id="portal-search" type="search" placeholder="ابحث عن فصل أو موضوع (مثال: COBIT، ITIL، RACI، EGIT، الذكاء الاصطناعي)..." aria-label="البحث في الفصول والملفات">
+        </div>
+        <div class="filter-pills" role="group" aria-label="تصفية العرض">
+          <button type="button" class="filter-pill is-active" data-filter="all">الكل</button>
+          <button type="button" class="filter-pill" data-filter="chapter">الفصول فقط (6)</button>
+          <button type="button" class="filter-pill" data-filter="reference">المرجع الإضافي</button>
+        </div>
+      </div>
+
+      <div class="chapters-grid" id="chapters-grid">
+        <article class="chapter-card" data-category="chapter" data-search="Ch1 الفصل 1 الحوكمة المؤسسية: المفهوم، الأطراف، المبادئ، والأنواع يؤسس لفهم الحوكمة بوصفها نظام التوجيه والرقابة وبناء الثقة المؤسسية، مستعرضاً الأطراف المشاركة، الأهداف، المبادئ، صعوبات التطبيق، وأنواع الحوكمة. المفهوم الأطراف المشاركة المبادئ أنواع الحوكمة 01.pdf ">
+          <div class="card-head">
+            <span class="ch-badge">Ch1 · المحاضرة الأولى</span>
+            <span class="ch-num" aria-hidden="true">01</span>
+          </div>
+          <h3 class="card-title"><a href="Ch1/%D8%A7%D9%84%D8%AD%D9%88%D9%83%D9%85%D8%A9_%D8%A7%D9%84%D9%85%D8%A4%D8%B3%D8%B3%D9%8A%D8%A9__%D8%A7%D9%84%D9%85%D9%81%D9%87%D9%88%D9%85%D8%8C_%D8%A7%D9%84%D8%A3%D8%B7%D8%B1%D8%A7%D9%81%D8%8C_%D8%A7%D9%84%D9%85%D8%A8%D8%A7%D8%AF%D8%A6%D8%8C_%D9%88%D8%A7%D9%84%D8%A3%D9%86%D9%88%D8%A7%D8%B9.html">الحوكمة المؤسسية: المفهوم، الأطراف، المبادئ، والأنواع</a></h3>
+          <p class="card-desc">يؤسس لفهم الحوكمة بوصفها نظام التوجيه والرقابة وبناء الثقة المؤسسية، مستعرضاً الأطراف المشاركة، الأهداف، المبادئ، صعوبات التطبيق، وأنواع الحوكمة.</p>
+          <div class="card-tags">
+            <span class="tag">المفهوم</span>
+            <span class="tag">الأطراف المشاركة</span>
+            <span class="tag">المبادئ</span>
+            <span class="tag">أنواع الحوكمة</span>
+          </div>
+          <div class="card-primary-row">
+            <a class="btn btn-primary" href="Ch1/%D8%A7%D9%84%D8%AD%D9%88%D9%83%D9%85%D8%A9_%D8%A7%D9%84%D9%85%D8%A4%D8%B3%D8%B3%D9%8A%D8%A9__%D8%A7%D9%84%D9%85%D9%81%D9%87%D9%88%D9%85%D8%8C_%D8%A7%D9%84%D8%A3%D8%B7%D8%B1%D8%A7%D9%81%D8%8C_%D8%A7%D9%84%D9%85%D8%A8%D8%A7%D8%AF%D8%A6%D8%8C_%D9%88%D8%A7%D9%84%D8%A3%D9%86%D9%88%D8%A7%D8%B9.html">فتح الصفحة التفاعلية ←</a>
+          </div>
+          <div class="card-secondary-row">
+            <a class="btn btn-outline" href="Ch1/01.pdf" target="_blank" rel="noopener">فتح PDF (2.65 MB)</a>
+            <a class="btn btn-outline" href="Ch1/01.pdf" download>↓ تنزيل PDF</a>
+            <a class="btn btn-outline" href="Ch1/%D8%A7%D9%84%D8%AD%D9%88%D9%83%D9%85%D8%A9_%D8%A7%D9%84%D9%85%D8%A4%D8%B3%D8%B3%D9%8A%D8%A9__%D8%A7%D9%84%D9%85%D9%81%D9%87%D9%88%D9%85%D8%8C_%D8%A7%D9%84%D8%A3%D8%B7%D8%B1%D8%A7%D9%81%D8%8C_%D8%A7%D9%84%D9%85%D8%A8%D8%A7%D8%AF%D8%A6%D8%8C_%D9%88%D8%A7%D9%84%D8%A3%D9%86%D9%88%D8%A7%D8%B9.html" download>↓ تنزيل HTML (97 KB)</a>
+          </div>
+
+        </article>
+        <article class="chapter-card" data-category="chapter" data-search="Ch2 الفصل 2 مقدمة في حوكمة تقنية المعلومات من المواءمة الإستراتيجية إلى الامتثال والتدقيق: إطار قيادة التكنولوجيا لتعظيم القيمة وتحجيم المخاطر عبر هيكل تنظيمي واضح وأدوار (RACI). القيمة المواءمة التدقيق RACI ITG LEC02 - s.pdf ">
+          <div class="card-head">
+            <span class="ch-badge">Ch2 · المحاضرة الثانية</span>
+            <span class="ch-num" aria-hidden="true">02</span>
+          </div>
+          <h3 class="card-title"><a href="Ch2/%D9%85%D9%82%D8%AF%D9%85%D8%A9_%D9%81%D9%8A_%D8%AD%D9%88%D9%83%D9%85%D8%A9_%D8%AA%D9%82%D9%86%D9%8A%D8%A9_%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA.html">مقدمة في حوكمة تقنية المعلومات</a></h3>
+          <p class="card-desc">من المواءمة الإستراتيجية إلى الامتثال والتدقيق: إطار قيادة التكنولوجيا لتعظيم القيمة وتحجيم المخاطر عبر هيكل تنظيمي واضح وأدوار (RACI).</p>
+          <div class="card-tags">
+            <span class="tag">القيمة</span>
+            <span class="tag">المواءمة</span>
+            <span class="tag">التدقيق</span>
+            <span class="tag">RACI</span>
+          </div>
+          <div class="card-primary-row">
+            <a class="btn btn-primary" href="Ch2/%D9%85%D9%82%D8%AF%D9%85%D8%A9_%D9%81%D9%8A_%D8%AD%D9%88%D9%83%D9%85%D8%A9_%D8%AA%D9%82%D9%86%D9%8A%D8%A9_%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA.html">فتح الصفحة التفاعلية ←</a>
+          </div>
+          <div class="card-secondary-row">
+            <a class="btn btn-outline" href="Ch2/ITG%20LEC02%20-%20s.pdf" target="_blank" rel="noopener">فتح PDF (3.43 MB)</a>
+            <a class="btn btn-outline" href="Ch2/ITG%20LEC02%20-%20s.pdf" download>↓ تنزيل PDF</a>
+            <a class="btn btn-outline" href="Ch2/%D9%85%D9%82%D8%AF%D9%85%D8%A9_%D9%81%D9%8A_%D8%AD%D9%88%D9%83%D9%85%D8%A9_%D8%AA%D9%82%D9%86%D9%8A%D8%A9_%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA.html" download>↓ تنزيل HTML (110 KB)</a>
+          </div>
+
+        </article>
+        <article class="chapter-card" data-category="chapter" data-search="Ch3 الفصل 3 حوكمة تقنية المعلومات المؤسسية يفكك الحدود الفاصلة بين الحوكمة والإدارة، ويوضح كيف يحوّل التنسيق المحكم التكنولوجيا إلى رافعة استراتيجية لخلق القيمة وكفاءة التنفيذ. الحوكمة مقابل الإدارة التوجيه الاستراتيجي خلق القيمة ITG LEC03 - s.pdf ">
+          <div class="card-head">
+            <span class="ch-badge">Ch3 · المحاضرة الثالثة</span>
+            <span class="ch-num" aria-hidden="true">03</span>
+          </div>
+          <h3 class="card-title"><a href="Ch3/%D8%AD%D9%88%D9%83%D9%85%D8%A9_%D8%AA%D9%82%D9%86%D9%8A%D8%A9_%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA_%D8%A7%D9%84%D9%85%D8%A4%D8%B3%D8%B3%D9%8A%D8%A9.html">حوكمة تقنية المعلومات المؤسسية</a></h3>
+          <p class="card-desc">يفكك الحدود الفاصلة بين الحوكمة والإدارة، ويوضح كيف يحوّل التنسيق المحكم التكنولوجيا إلى رافعة استراتيجية لخلق القيمة وكفاءة التنفيذ.</p>
+          <div class="card-tags">
+            <span class="tag">الحوكمة مقابل الإدارة</span>
+            <span class="tag">التوجيه الاستراتيجي</span>
+            <span class="tag">خلق القيمة</span>
+          </div>
+          <div class="card-primary-row">
+            <a class="btn btn-primary" href="Ch3/%D8%AD%D9%88%D9%83%D9%85%D8%A9_%D8%AA%D9%82%D9%86%D9%8A%D8%A9_%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA_%D8%A7%D9%84%D9%85%D8%A4%D8%B3%D8%B3%D9%8A%D8%A9.html">فتح الصفحة التفاعلية ←</a>
+          </div>
+          <div class="card-secondary-row">
+            <a class="btn btn-outline" href="Ch3/ITG%20LEC03%20-%20s.pdf" target="_blank" rel="noopener">فتح PDF (3.22 MB)</a>
+            <a class="btn btn-outline" href="Ch3/ITG%20LEC03%20-%20s.pdf" download>↓ تنزيل PDF</a>
+            <a class="btn btn-outline" href="Ch3/%D8%AD%D9%88%D9%83%D9%85%D8%A9_%D8%AA%D9%82%D9%86%D9%8A%D8%A9_%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA_%D8%A7%D9%84%D9%85%D8%A4%D8%B3%D8%B3%D9%8A%D8%A9.html" download>↓ تنزيل HTML (82 KB)</a>
+          </div>
+
+        </article>
+        <article class="chapter-card" data-category="chapter" data-search="Ch4 الفصل 4 حوكمة تكنولوجيا المعلومات المؤسسية (EGIT) دليل تحليلي لتطور التقنية من الدعم الفني إلى الشريك الاستراتيجي، نماذج صنع القرار والعوامل الظرفية، آليات التنفيذ الثلاثية، وعوائق التطبيق. EGIT نماذج القرار آليات التنفيذ العوائق ITG LEC04 - s.pdf ">
+          <div class="card-head">
+            <span class="ch-badge">Ch4 · المحاضرة الرابعة</span>
+            <span class="ch-num" aria-hidden="true">04</span>
+          </div>
+          <h3 class="card-title"><a href="Ch4/%D8%AD%D9%88%D9%83%D9%85%D8%A9_%D8%AA%D9%83%D9%86%D9%88%D9%84%D9%88%D8%AC%D9%8A%D8%A7_%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA_%D8%A7%D9%84%D9%85%D8%A4%D8%B3%D8%B3%D9%8A%D8%A9_(EGIT).html">حوكمة تكنولوجيا المعلومات المؤسسية (EGIT)</a></h3>
+          <p class="card-desc">دليل تحليلي لتطور التقنية من الدعم الفني إلى الشريك الاستراتيجي، نماذج صنع القرار والعوامل الظرفية، آليات التنفيذ الثلاثية، وعوائق التطبيق.</p>
+          <div class="card-tags">
+            <span class="tag">EGIT</span>
+            <span class="tag">نماذج القرار</span>
+            <span class="tag">آليات التنفيذ</span>
+            <span class="tag">العوائق</span>
+          </div>
+          <div class="card-primary-row">
+            <a class="btn btn-primary" href="Ch4/%D8%AD%D9%88%D9%83%D9%85%D8%A9_%D8%AA%D9%83%D9%86%D9%88%D9%84%D9%88%D8%AC%D9%8A%D8%A7_%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA_%D8%A7%D9%84%D9%85%D8%A4%D8%B3%D8%B3%D9%8A%D8%A9_(EGIT).html">فتح الصفحة التفاعلية ←</a>
+          </div>
+          <div class="card-secondary-row">
+            <a class="btn btn-outline" href="Ch4/ITG%20LEC04%20-%20s.pdf" target="_blank" rel="noopener">فتح PDF (3.65 MB)</a>
+            <a class="btn btn-outline" href="Ch4/ITG%20LEC04%20-%20s.pdf" download>↓ تنزيل PDF</a>
+            <a class="btn btn-outline" href="Ch4/%D8%AD%D9%88%D9%83%D9%85%D8%A9_%D8%AA%D9%83%D9%86%D9%88%D9%84%D9%88%D8%AC%D9%8A%D8%A7_%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA_%D8%A7%D9%84%D9%85%D8%A4%D8%B3%D8%B3%D9%8A%D8%A9_(EGIT).html" download>↓ تنزيل HTML (131 KB)</a>
+          </div>
+
+        </article>
+        <article class="chapter-card" data-category="chapter" data-search="Ch5 الفصل 5 أطر حوكمة تقنية المعلومات: COBIT 2019 و ITIL 4 يستعرض المنظومة الثلاثية المتكاملة: معيار ISO/IEC 38500، وإطار COBIT 2019 بأهدافه الأربعين، وإطار ITIL 4 بممارساته الأربع والثلاثين. COBIT 2019 ITIL 4 ISO/IEC 38500 الأهداف ITG LEC05 - s.pdf ITG LEC05 - COBIT + ITIL.pdf">
+          <div class="card-head">
+            <span class="ch-badge">Ch5 · المحاضرة الخامسة</span>
+            <span class="ch-num" aria-hidden="true">05</span>
+          </div>
+          <h3 class="card-title"><a href="Ch5/%D8%A3%D9%87%D8%AF%D8%A7%D9%81_%D8%AD%D9%88%D9%83%D9%85%D8%A9_%D9%88%D8%AA%D9%82%D9%86%D9%8A%D8%A9_%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA_COBIT_%D9%88_ITIL.html">أطر حوكمة تقنية المعلومات: COBIT 2019 و ITIL 4</a></h3>
+          <p class="card-desc">يستعرض المنظومة الثلاثية المتكاملة: معيار ISO/IEC 38500، وإطار COBIT 2019 بأهدافه الأربعين، وإطار ITIL 4 بممارساته الأربع والثلاثين.</p>
+          <div class="card-tags">
+            <span class="tag">COBIT 2019</span>
+            <span class="tag">ITIL 4</span>
+            <span class="tag">ISO/IEC 38500</span>
+            <span class="tag">الأهداف</span>
+          </div>
+          <div class="card-primary-row">
+            <a class="btn btn-primary" href="Ch5/%D8%A3%D9%87%D8%AF%D8%A7%D9%81_%D8%AD%D9%88%D9%83%D9%85%D8%A9_%D9%88%D8%AA%D9%82%D9%86%D9%8A%D8%A9_%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA_COBIT_%D9%88_ITIL.html">فتح الصفحة التفاعلية ←</a>
+          </div>
+          <div class="card-secondary-row">
+            <a class="btn btn-outline" href="Ch5/ITG%20LEC05%20-%20s.pdf" target="_blank" rel="noopener">فتح PDF (3.25 MB)</a>
+            <a class="btn btn-outline" href="Ch5/ITG%20LEC05%20-%20s.pdf" download>↓ تنزيل PDF</a>
+            <a class="btn btn-outline" href="Ch5/%D8%A3%D9%87%D8%AF%D8%A7%D9%81_%D8%AD%D9%88%D9%83%D9%85%D8%A9_%D9%88%D8%AA%D9%82%D9%86%D9%8A%D8%A9_%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA_COBIT_%D9%88_ITIL.html" download>↓ تنزيل HTML (131 KB)</a>
+          </div>
+          <div class="card-extra-file">
+            <span class="extra-label">ملف إضافي: <bdi dir="ltr">ITG LEC05 - COBIT + ITIL.pdf</bdi> (193 KB)</span>
+            <div class="extra-actions">
+              <a class="btn-link" href="Ch5/ITG%20LEC05%20-%20COBIT%20%2B%20ITIL.pdf" target="_blank" rel="noopener">فتح الملخص</a>
+              <a class="btn-link" href="Ch5/ITG%20LEC05%20-%20COBIT%20%2B%20ITIL.pdf" download>↓ تنزيل الملخص</a>
+            </div>
+          </div>
+        </article>
+        <article class="chapter-card" data-category="chapter" data-search="Ch6 الفصل 6 العناصر والركائز الأساسية لحوكمة تقنية المعلومات عرض شامل للركائز الخمس: المواءمة الاستراتيجية، تسليم القيمة، إدارة المخاطر، إدارة الموارد، وقياس الأداء مع توزيع واضح للمسؤوليات. الركائز الخمس إدارة المخاطر إدارة الموارد قياس الأداء ITG LEC06 - s.pdf ">
+          <div class="card-head">
+            <span class="ch-badge">Ch6 · المحاضرة السادسة</span>
+            <span class="ch-num" aria-hidden="true">06</span>
+          </div>
+          <h3 class="card-title"><a href="Ch6/%D8%A7%D9%84%D8%B9%D9%86%D8%A7%D8%B5%D8%B1_%D8%A7%D9%84%D8%A3%D8%B3%D8%A7%D8%B3%D9%8A%D8%A9_%D9%84%D8%AD%D9%88%D9%83%D9%85%D8%A9_%D8%AA%D9%82%D9%86%D9%8A%D8%A9_%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA.html">العناصر والركائز الأساسية لحوكمة تقنية المعلومات</a></h3>
+          <p class="card-desc">عرض شامل للركائز الخمس: المواءمة الاستراتيجية، تسليم القيمة، إدارة المخاطر، إدارة الموارد، وقياس الأداء مع توزيع واضح للمسؤوليات.</p>
+          <div class="card-tags">
+            <span class="tag">الركائز الخمس</span>
+            <span class="tag">إدارة المخاطر</span>
+            <span class="tag">إدارة الموارد</span>
+            <span class="tag">قياس الأداء</span>
+          </div>
+          <div class="card-primary-row">
+            <a class="btn btn-primary" href="Ch6/%D8%A7%D9%84%D8%B9%D9%86%D8%A7%D8%B5%D8%B1_%D8%A7%D9%84%D8%A3%D8%B3%D8%A7%D8%B3%D9%8A%D8%A9_%D9%84%D8%AD%D9%88%D9%83%D9%85%D8%A9_%D8%AA%D9%82%D9%86%D9%8A%D8%A9_%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA.html">فتح الصفحة التفاعلية ←</a>
+          </div>
+          <div class="card-secondary-row">
+            <a class="btn btn-outline" href="Ch6/ITG%20LEC06%20-%20s.pdf" target="_blank" rel="noopener">فتح PDF (2.38 MB)</a>
+            <a class="btn btn-outline" href="Ch6/ITG%20LEC06%20-%20s.pdf" download>↓ تنزيل PDF</a>
+            <a class="btn btn-outline" href="Ch6/%D8%A7%D9%84%D8%B9%D9%86%D8%A7%D8%B5%D8%B1_%D8%A7%D9%84%D8%A3%D8%B3%D8%A7%D8%B3%D9%8A%D8%A9_%D9%84%D8%AD%D9%88%D9%83%D9%85%D8%A9_%D8%AA%D9%82%D9%86%D9%8A%D8%A9_%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA.html" download>↓ تنزيل HTML (123 KB)</a>
+          </div>
+
+        </article>
+      </div>
+      <div class="empty-state" id="empty-state">لا توجد نتائج مطابقة للبحث. جرّب كلمة أخرى مثل <strong>COBIT</strong> أو <strong>المخاطر</strong>.</div>
+    </section>
+
+    <section class="section" id="reference">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">قراءة إثرائية ومصدر متقدم</span>
+          <h2>المرجع التكميلي</h2>
+        </div>
+        <span class="section-note">ملف PDF مرجعي في المجلد الرئيسي للمشروع</span>
+      </div>
+
+      <article class="ref-card" data-category="reference" data-search="COBIT AI الذكاء الاصطناعي مرجع إضافي Leveraging_COBIT_for_Effective_AI_System_Governance_and_Management__0125.pdf">
+        <div class="ref-content">
+          <span class="ref-badge">PDF · مرجع إثرائي متقدم (652 KB)</span>
+          <h3>استثمار إطار <bdi dir="ltr">COBIT</bdi> لحوكمة وإدارة أنظمة الذكاء الاصطناعي بفعالية</h3>
+          <p>ورقة مرجعية تتناول كيفية توظيف مبادئ وأهداف إطار <bdi dir="ltr">COBIT</bdi> في حوكمة أنظمة الذكاء الاصطناعي وإدارة مخاطرها وضمان امتثالها وقيمتها المؤسسية.</p>
+          <div class="ref-filename" dir="ltr">Leveraging_COBIT_for_Effective_AI_System_Governance_and_Management__0125.pdf</div>
+        </div>
+        <div class="ref-actions">
+          <a class="btn btn-secondary" href="Leveraging_COBIT_for_Effective_AI_System_Governance_and_Management__0125.pdf" target="_blank" rel="noopener">فتح ملف PDF ↗</a>
+          <a class="btn btn-outline" href="Leveraging_COBIT_for_Effective_AI_System_Governance_and_Management__0125.pdf" download>↓ تنزيل المرجع (652 KB)</a>
+        </div>
+      </article>
+    </section>
+
+    <section class="section" id="downloads">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">مركز التحميل المباشر</span>
+          <h2>سجل جميع الملفات والتنزيلات</h2>
+        </div>
+        <span class="section-note">تصفية البحث أعلاه تطبق أيضاً على هذا الجدول</span>
+      </div>
+
+      <div class="table-wrap">
+        <table class="ledger">
+          <thead>
+            <tr>
+              <th>النوع</th>
+              <th>الملف / العنوان</th>
+              <th>المجلد</th>
+              <th>الحجم</th>
+              <th>إجراءات</th>
+            </tr>
+          </thead>
+          <tbody id="downloads-tbody">
+          <tr data-kind="html" data-search="Ch1 الفصل 1 الحوكمة المؤسسية: المفهوم، الأطراف، المبادئ، والأنواع يؤسس لفهم الحوكمة بوصفها نظام التوجيه والرقابة وبناء الثقة المؤسسية، مستعرضاً الأطراف المشاركة، الأهداف، المبادئ، صعوبات التطبيق، وأنواع الحوكمة. المفهوم الأطراف المشاركة المبادئ أنواع الحوكمة 01.pdf  html تفاعلي">
+            <td><span class="type-badge badge-html">HTML تفاعلي</span></td>
+            <td class="col-name"><span class="row-title">الحوكمة المؤسسية: المفهوم، الأطراف، المبادئ، والأنواع</span><span class="row-sub" dir="ltr">الحوكمة_المؤسسية__المفهوم،_الأطراف،_المبادئ،_والأنواع.html</span></td>
+            <td>Ch1</td>
+            <td class="num">97 KB</td>
+            <td class="col-actions">
+              <a class="tbl-btn" href="Ch1/%D8%A7%D9%84%D8%AD%D9%88%D9%83%D9%85%D8%A9_%D8%A7%D9%84%D9%85%D8%A4%D8%B3%D8%B3%D9%8A%D8%A9__%D8%A7%D9%84%D9%85%D9%81%D9%87%D9%88%D9%85%D8%8C_%D8%A7%D9%84%D8%A3%D8%B7%D8%B1%D8%A7%D9%81%D8%8C_%D8%A7%D9%84%D9%85%D8%A8%D8%A7%D8%AF%D8%A6%D8%8C_%D9%88%D8%A7%D9%84%D8%A3%D9%86%D9%88%D8%A7%D8%B9.html">فتح</a>
+              <a class="tbl-btn tbl-btn-primary" href="Ch1/%D8%A7%D9%84%D8%AD%D9%88%D9%83%D9%85%D8%A9_%D8%A7%D9%84%D9%85%D8%A4%D8%B3%D8%B3%D9%8A%D8%A9__%D8%A7%D9%84%D9%85%D9%81%D9%87%D9%88%D9%85%D8%8C_%D8%A7%D9%84%D8%A3%D8%B7%D8%B1%D8%A7%D9%81%D8%8C_%D8%A7%D9%84%D9%85%D8%A8%D8%A7%D8%AF%D8%A6%D8%8C_%D9%88%D8%A7%D9%84%D8%A3%D9%86%D9%88%D8%A7%D8%B9.html" download>↓ تنزيل</a>
+            </td>
+          </tr>
+          <tr data-kind="pdf" data-search="Ch1 الفصل 1 الحوكمة المؤسسية: المفهوم، الأطراف، المبادئ، والأنواع يؤسس لفهم الحوكمة بوصفها نظام التوجيه والرقابة وبناء الثقة المؤسسية، مستعرضاً الأطراف المشاركة، الأهداف، المبادئ، صعوبات التطبيق، وأنواع الحوكمة. المفهوم الأطراف المشاركة المبادئ أنواع الحوكمة 01.pdf  pdf محاضرة">
+            <td><span class="type-badge badge-pdf">PDF محاضرة</span></td>
+            <td class="col-name"><span class="row-title">ملف المحاضرة PDF — الحوكمة المؤسسية: المفهوم، الأطراف، المبادئ، والأنواع</span><span class="row-sub" dir="ltr">01.pdf</span></td>
+            <td>Ch1</td>
+            <td class="num">2.65 MB</td>
+            <td class="col-actions">
+              <a class="tbl-btn" href="Ch1/01.pdf" target="_blank" rel="noopener">فتح</a>
+              <a class="tbl-btn tbl-btn-primary" href="Ch1/01.pdf" download>↓ تنزيل</a>
+            </td>
+          </tr>
+          <tr data-kind="html" data-search="Ch2 الفصل 2 مقدمة في حوكمة تقنية المعلومات من المواءمة الإستراتيجية إلى الامتثال والتدقيق: إطار قيادة التكنولوجيا لتعظيم القيمة وتحجيم المخاطر عبر هيكل تنظيمي واضح وأدوار (RACI). القيمة المواءمة التدقيق RACI ITG LEC02 - s.pdf  html تفاعلي">
+            <td><span class="type-badge badge-html">HTML تفاعلي</span></td>
+            <td class="col-name"><span class="row-title">مقدمة في حوكمة تقنية المعلومات</span><span class="row-sub" dir="ltr">مقدمة_في_حوكمة_تقنية_المعلومات.html</span></td>
+            <td>Ch2</td>
+            <td class="num">110 KB</td>
+            <td class="col-actions">
+              <a class="tbl-btn" href="Ch2/%D9%85%D9%82%D8%AF%D9%85%D8%A9_%D9%81%D9%8A_%D8%AD%D9%88%D9%83%D9%85%D8%A9_%D8%AA%D9%82%D9%86%D9%8A%D8%A9_%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA.html">فتح</a>
+              <a class="tbl-btn tbl-btn-primary" href="Ch2/%D9%85%D9%82%D8%AF%D9%85%D8%A9_%D9%81%D9%8A_%D8%AD%D9%88%D9%83%D9%85%D8%A9_%D8%AA%D9%82%D9%86%D9%8A%D8%A9_%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA.html" download>↓ تنزيل</a>
+            </td>
+          </tr>
+          <tr data-kind="pdf" data-search="Ch2 الفصل 2 مقدمة في حوكمة تقنية المعلومات من المواءمة الإستراتيجية إلى الامتثال والتدقيق: إطار قيادة التكنولوجيا لتعظيم القيمة وتحجيم المخاطر عبر هيكل تنظيمي واضح وأدوار (RACI). القيمة المواءمة التدقيق RACI ITG LEC02 - s.pdf  pdf محاضرة">
+            <td><span class="type-badge badge-pdf">PDF محاضرة</span></td>
+            <td class="col-name"><span class="row-title">ملف المحاضرة PDF — مقدمة في حوكمة تقنية المعلومات</span><span class="row-sub" dir="ltr">ITG LEC02 - s.pdf</span></td>
+            <td>Ch2</td>
+            <td class="num">3.43 MB</td>
+            <td class="col-actions">
+              <a class="tbl-btn" href="Ch2/ITG%20LEC02%20-%20s.pdf" target="_blank" rel="noopener">فتح</a>
+              <a class="tbl-btn tbl-btn-primary" href="Ch2/ITG%20LEC02%20-%20s.pdf" download>↓ تنزيل</a>
+            </td>
+          </tr>
+          <tr data-kind="html" data-search="Ch3 الفصل 3 حوكمة تقنية المعلومات المؤسسية يفكك الحدود الفاصلة بين الحوكمة والإدارة، ويوضح كيف يحوّل التنسيق المحكم التكنولوجيا إلى رافعة استراتيجية لخلق القيمة وكفاءة التنفيذ. الحوكمة مقابل الإدارة التوجيه الاستراتيجي خلق القيمة ITG LEC03 - s.pdf  html تفاعلي">
+            <td><span class="type-badge badge-html">HTML تفاعلي</span></td>
+            <td class="col-name"><span class="row-title">حوكمة تقنية المعلومات المؤسسية</span><span class="row-sub" dir="ltr">حوكمة_تقنية_المعلومات_المؤسسية.html</span></td>
+            <td>Ch3</td>
+            <td class="num">82 KB</td>
+            <td class="col-actions">
+              <a class="tbl-btn" href="Ch3/%D8%AD%D9%88%D9%83%D9%85%D8%A9_%D8%AA%D9%82%D9%86%D9%8A%D8%A9_%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA_%D8%A7%D9%84%D9%85%D8%A4%D8%B3%D8%B3%D9%8A%D8%A9.html">فتح</a>
+              <a class="tbl-btn tbl-btn-primary" href="Ch3/%D8%AD%D9%88%D9%83%D9%85%D8%A9_%D8%AA%D9%82%D9%86%D9%8A%D8%A9_%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA_%D8%A7%D9%84%D9%85%D8%A4%D8%B3%D8%B3%D9%8A%D8%A9.html" download>↓ تنزيل</a>
+            </td>
+          </tr>
+          <tr data-kind="pdf" data-search="Ch3 الفصل 3 حوكمة تقنية المعلومات المؤسسية يفكك الحدود الفاصلة بين الحوكمة والإدارة، ويوضح كيف يحوّل التنسيق المحكم التكنولوجيا إلى رافعة استراتيجية لخلق القيمة وكفاءة التنفيذ. الحوكمة مقابل الإدارة التوجيه الاستراتيجي خلق القيمة ITG LEC03 - s.pdf  pdf محاضرة">
+            <td><span class="type-badge badge-pdf">PDF محاضرة</span></td>
+            <td class="col-name"><span class="row-title">ملف المحاضرة PDF — حوكمة تقنية المعلومات المؤسسية</span><span class="row-sub" dir="ltr">ITG LEC03 - s.pdf</span></td>
+            <td>Ch3</td>
+            <td class="num">3.22 MB</td>
+            <td class="col-actions">
+              <a class="tbl-btn" href="Ch3/ITG%20LEC03%20-%20s.pdf" target="_blank" rel="noopener">فتح</a>
+              <a class="tbl-btn tbl-btn-primary" href="Ch3/ITG%20LEC03%20-%20s.pdf" download>↓ تنزيل</a>
+            </td>
+          </tr>
+          <tr data-kind="html" data-search="Ch4 الفصل 4 حوكمة تكنولوجيا المعلومات المؤسسية (EGIT) دليل تحليلي لتطور التقنية من الدعم الفني إلى الشريك الاستراتيجي، نماذج صنع القرار والعوامل الظرفية، آليات التنفيذ الثلاثية، وعوائق التطبيق. EGIT نماذج القرار آليات التنفيذ العوائق ITG LEC04 - s.pdf  html تفاعلي">
+            <td><span class="type-badge badge-html">HTML تفاعلي</span></td>
+            <td class="col-name"><span class="row-title">حوكمة تكنولوجيا المعلومات المؤسسية (EGIT)</span><span class="row-sub" dir="ltr">حوكمة_تكنولوجيا_المعلومات_المؤسسية_(EGIT).html</span></td>
+            <td>Ch4</td>
+            <td class="num">131 KB</td>
+            <td class="col-actions">
+              <a class="tbl-btn" href="Ch4/%D8%AD%D9%88%D9%83%D9%85%D8%A9_%D8%AA%D9%83%D9%86%D9%88%D9%84%D9%88%D8%AC%D9%8A%D8%A7_%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA_%D8%A7%D9%84%D9%85%D8%A4%D8%B3%D8%B3%D9%8A%D8%A9_(EGIT).html">فتح</a>
+              <a class="tbl-btn tbl-btn-primary" href="Ch4/%D8%AD%D9%88%D9%83%D9%85%D8%A9_%D8%AA%D9%83%D9%86%D9%88%D9%84%D9%88%D8%AC%D9%8A%D8%A7_%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA_%D8%A7%D9%84%D9%85%D8%A4%D8%B3%D8%B3%D9%8A%D8%A9_(EGIT).html" download>↓ تنزيل</a>
+            </td>
+          </tr>
+          <tr data-kind="pdf" data-search="Ch4 الفصل 4 حوكمة تكنولوجيا المعلومات المؤسسية (EGIT) دليل تحليلي لتطور التقنية من الدعم الفني إلى الشريك الاستراتيجي، نماذج صنع القرار والعوامل الظرفية، آليات التنفيذ الثلاثية، وعوائق التطبيق. EGIT نماذج القرار آليات التنفيذ العوائق ITG LEC04 - s.pdf  pdf محاضرة">
+            <td><span class="type-badge badge-pdf">PDF محاضرة</span></td>
+            <td class="col-name"><span class="row-title">ملف المحاضرة PDF — حوكمة تكنولوجيا المعلومات المؤسسية (EGIT)</span><span class="row-sub" dir="ltr">ITG LEC04 - s.pdf</span></td>
+            <td>Ch4</td>
+            <td class="num">3.65 MB</td>
+            <td class="col-actions">
+              <a class="tbl-btn" href="Ch4/ITG%20LEC04%20-%20s.pdf" target="_blank" rel="noopener">فتح</a>
+              <a class="tbl-btn tbl-btn-primary" href="Ch4/ITG%20LEC04%20-%20s.pdf" download>↓ تنزيل</a>
+            </td>
+          </tr>
+          <tr data-kind="pdf" data-search="Ch5 أطر حوكمة تقنية المعلومات: COBIT 2019 و ITIL 4 ITG LEC05 - COBIT + ITIL.pdf COBIT ITIL ملخص">
+            <td><span class="type-badge badge-pdf">PDF ملخص</span></td>
+            <td class="col-name"><span class="row-title">ملخص COBIT + ITIL — Ch5</span><span class="row-sub" dir="ltr">ITG LEC05 - COBIT + ITIL.pdf</span></td>
+            <td>Ch5</td>
+            <td class="num">193 KB</td>
+            <td class="col-actions">
+              <a class="tbl-btn" href="Ch5/ITG%20LEC05%20-%20COBIT%20%2B%20ITIL.pdf" target="_blank" rel="noopener">فتح</a>
+              <a class="tbl-btn tbl-btn-primary" href="Ch5/ITG%20LEC05%20-%20COBIT%20%2B%20ITIL.pdf" download>↓ تنزيل</a>
+            </td>
+          </tr>
+          <tr data-kind="html" data-search="Ch5 الفصل 5 أطر حوكمة تقنية المعلومات: COBIT 2019 و ITIL 4 يستعرض المنظومة الثلاثية المتكاملة: معيار ISO/IEC 38500، وإطار COBIT 2019 بأهدافه الأربعين، وإطار ITIL 4 بممارساته الأربع والثلاثين. COBIT 2019 ITIL 4 ISO/IEC 38500 الأهداف ITG LEC05 - s.pdf ITG LEC05 - COBIT + ITIL.pdf html تفاعلي">
+            <td><span class="type-badge badge-html">HTML تفاعلي</span></td>
+            <td class="col-name"><span class="row-title">أطر حوكمة تقنية المعلومات: COBIT 2019 و ITIL 4</span><span class="row-sub" dir="ltr">أهداف_حوكمة_وتقنية_المعلومات_COBIT_و_ITIL.html</span></td>
+            <td>Ch5</td>
+            <td class="num">131 KB</td>
+            <td class="col-actions">
+              <a class="tbl-btn" href="Ch5/%D8%A3%D9%87%D8%AF%D8%A7%D9%81_%D8%AD%D9%88%D9%83%D9%85%D8%A9_%D9%88%D8%AA%D9%82%D9%86%D9%8A%D8%A9_%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA_COBIT_%D9%88_ITIL.html">فتح</a>
+              <a class="tbl-btn tbl-btn-primary" href="Ch5/%D8%A3%D9%87%D8%AF%D8%A7%D9%81_%D8%AD%D9%88%D9%83%D9%85%D8%A9_%D9%88%D8%AA%D9%82%D9%86%D9%8A%D8%A9_%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA_COBIT_%D9%88_ITIL.html" download>↓ تنزيل</a>
+            </td>
+          </tr>
+          <tr data-kind="pdf" data-search="Ch5 الفصل 5 أطر حوكمة تقنية المعلومات: COBIT 2019 و ITIL 4 يستعرض المنظومة الثلاثية المتكاملة: معيار ISO/IEC 38500، وإطار COBIT 2019 بأهدافه الأربعين، وإطار ITIL 4 بممارساته الأربع والثلاثين. COBIT 2019 ITIL 4 ISO/IEC 38500 الأهداف ITG LEC05 - s.pdf ITG LEC05 - COBIT + ITIL.pdf pdf محاضرة">
+            <td><span class="type-badge badge-pdf">PDF محاضرة</span></td>
+            <td class="col-name"><span class="row-title">ملف المحاضرة PDF — أطر حوكمة تقنية المعلومات: COBIT 2019 و ITIL 4</span><span class="row-sub" dir="ltr">ITG LEC05 - s.pdf</span></td>
+            <td>Ch5</td>
+            <td class="num">3.25 MB</td>
+            <td class="col-actions">
+              <a class="tbl-btn" href="Ch5/ITG%20LEC05%20-%20s.pdf" target="_blank" rel="noopener">فتح</a>
+              <a class="tbl-btn tbl-btn-primary" href="Ch5/ITG%20LEC05%20-%20s.pdf" download>↓ تنزيل</a>
+            </td>
+          </tr>
+          <tr data-kind="html" data-search="Ch6 الفصل 6 العناصر والركائز الأساسية لحوكمة تقنية المعلومات عرض شامل للركائز الخمس: المواءمة الاستراتيجية، تسليم القيمة، إدارة المخاطر، إدارة الموارد، وقياس الأداء مع توزيع واضح للمسؤوليات. الركائز الخمس إدارة المخاطر إدارة الموارد قياس الأداء ITG LEC06 - s.pdf  html تفاعلي">
+            <td><span class="type-badge badge-html">HTML تفاعلي</span></td>
+            <td class="col-name"><span class="row-title">العناصر والركائز الأساسية لحوكمة تقنية المعلومات</span><span class="row-sub" dir="ltr">العناصر_الأساسية_لحوكمة_تقنية_المعلومات.html</span></td>
+            <td>Ch6</td>
+            <td class="num">123 KB</td>
+            <td class="col-actions">
+              <a class="tbl-btn" href="Ch6/%D8%A7%D9%84%D8%B9%D9%86%D8%A7%D8%B5%D8%B1_%D8%A7%D9%84%D8%A3%D8%B3%D8%A7%D8%B3%D9%8A%D8%A9_%D9%84%D8%AD%D9%88%D9%83%D9%85%D8%A9_%D8%AA%D9%82%D9%86%D9%8A%D8%A9_%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA.html">فتح</a>
+              <a class="tbl-btn tbl-btn-primary" href="Ch6/%D8%A7%D9%84%D8%B9%D9%86%D8%A7%D8%B5%D8%B1_%D8%A7%D9%84%D8%A3%D8%B3%D8%A7%D8%B3%D9%8A%D8%A9_%D9%84%D8%AD%D9%88%D9%83%D9%85%D8%A9_%D8%AA%D9%82%D9%86%D9%8A%D8%A9_%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA.html" download>↓ تنزيل</a>
+            </td>
+          </tr>
+          <tr data-kind="pdf" data-search="Ch6 الفصل 6 العناصر والركائز الأساسية لحوكمة تقنية المعلومات عرض شامل للركائز الخمس: المواءمة الاستراتيجية، تسليم القيمة، إدارة المخاطر، إدارة الموارد، وقياس الأداء مع توزيع واضح للمسؤوليات. الركائز الخمس إدارة المخاطر إدارة الموارد قياس الأداء ITG LEC06 - s.pdf  pdf محاضرة">
+            <td><span class="type-badge badge-pdf">PDF محاضرة</span></td>
+            <td class="col-name"><span class="row-title">ملف المحاضرة PDF — العناصر والركائز الأساسية لحوكمة تقنية المعلومات</span><span class="row-sub" dir="ltr">ITG LEC06 - s.pdf</span></td>
+            <td>Ch6</td>
+            <td class="num">2.38 MB</td>
+            <td class="col-actions">
+              <a class="tbl-btn" href="Ch6/ITG%20LEC06%20-%20s.pdf" target="_blank" rel="noopener">فتح</a>
+              <a class="tbl-btn tbl-btn-primary" href="Ch6/ITG%20LEC06%20-%20s.pdf" download>↓ تنزيل</a>
+            </td>
+          </tr>
+          <tr data-kind="pdf" data-search="COBIT AI الذكاء الاصطناعي مرجع إضافي Leveraging_COBIT_for_Effective_AI_System_Governance_and_Management__0125.pdf">
+            <td><span class="type-badge badge-ref">PDF مرجع</span></td>
+            <td class="col-name"><span class="row-title">استثمار إطار COBIT لحوكمة وإدارة أنظمة الذكاء الاصطناعي بفعالية</span><span class="row-sub" dir="ltr">Leveraging_COBIT_for_Effective_AI_System_Governance_and_Management__0125.pdf</span></td>
+            <td>الرئيسي</td>
+            <td class="num">652 KB</td>
+            <td class="col-actions">
+              <a class="tbl-btn" href="Leveraging_COBIT_for_Effective_AI_System_Governance_and_Management__0125.pdf" target="_blank" rel="noopener">فتح</a>
+              <a class="tbl-btn tbl-btn-primary" href="Leveraging_COBIT_for_Effective_AI_System_Governance_and_Management__0125.pdf" download>↓ تنزيل</a>
+            </td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="portal-footer">
+    <div class="container footer-inner">
+      <div>مقرر <strong>حوكمة تقنية المعلومات</strong> — بوابة ويب ثابتة جاهزة للنشر على <bdi dir="ltr">GitHub</bdi> و<bdi dir="ltr">Netlify</bdi>.</div>
+      <div><a href="#top">العودة إلى الأعلى ↑</a></div>
+    </div>
+  </footer>
+
+  <!-- In-page PDF Viewer Modal -->
+  <div class="pdf-modal-backdrop" id="pdf-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="pdf-modal-title">
+    <div class="pdf-modal">
+      <div class="pdf-modal-head">
+        <div class="pdf-modal-title-wrap">
+          <h3 class="pdf-modal-title" id="pdf-modal-title">معاينة ملف PDF</h3>
+        </div>
+        <div class="pdf-modal-actions">
+          <a class="pdf-modal-btn pdf-modal-btn-gold" id="pdf-modal-newtab" href="#" target="_blank" rel="noopener">↗ فتح في علامة تبويب جديدة</a>
+          <a class="pdf-modal-btn" id="pdf-modal-download" href="#" download>↓ تنزيل PDF</a>
+          <button type="button" class="pdf-modal-btn pdf-modal-btn-close" id="pdf-modal-close" aria-label="إغلاق المعاينة">✕ إغلاق</button>
+        </div>
+      </div>
+      <div class="pdf-modal-body">
+        <iframe class="pdf-modal-frame" id="pdf-modal-frame" title="عارض ملف PDF"></iframe>
+      </div>
+      <div class="pdf-modal-foot">
+        <span>إذا لم يظهر الملف داخل الإطار على متصفح الهاتف، استخدم خيار <a id="pdf-modal-foot-tab" href="#" target="_blank" rel="noopener">فتح في علامة تبويب جديدة</a> أو <a id="pdf-modal-foot-dl" href="#" download>تنزيل الملف</a>.</span>
+        <span dir="ltr" id="pdf-modal-filename"></span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const searchInput = document.getElementById('portal-search');
+      const filterBtns = Array.from(document.querySelectorAll('.filter-pill'));
+      const cards = Array.from(document.querySelectorAll('.chapter-card'));
+      const refSection = document.getElementById('reference');
+      const chaptersGrid = document.getElementById('chapters-grid');
+      const rows = Array.from(document.querySelectorAll('#downloads-tbody tr'));
+      const emptyState = document.getElementById('empty-state');
+
+      let activeFilter = 'all';
+
+      function normalize(str) {
+        return (str || '').toLowerCase().trim();
+      }
+
+      function applyFilter() {
+        const q = normalize(searchInput.value);
+        let visibleCards = 0;
+
+        cards.forEach(card => {
+          const matchesQuery = !q || normalize(card.dataset.search).includes(q);
+          const matchesCat = activeFilter === 'all' || activeFilter === 'chapter';
+          const show = matchesQuery && matchesCat;
+          card.style.display = show ? '' : 'none';
+          if (show) visibleCards++;
+        });
+
+        const showRef = (activeFilter === 'all' || activeFilter === 'reference') &&
+          (!q || normalize(document.querySelector('.ref-card').dataset.search).includes(q));
+        refSection.style.display = showRef ? '' : 'none';
+
+        chaptersGrid.style.display = (activeFilter === 'reference') ? 'none' : '';
+        emptyState.style.display = (activeFilter !== 'reference' && visibleCards === 0) ? 'block' : 'none';
+
+        rows.forEach(row => {
+          const matchesQuery = !q || normalize(row.dataset.search).includes(q);
+          const isRef = row.querySelector('.badge-ref') !== null;
+          const matchesCat = activeFilter === 'all' ||
+            (activeFilter === 'chapter' && !isRef) ||
+            (activeFilter === 'reference' && isRef);
+          row.style.display = (matchesQuery && matchesCat) ? '' : 'none';
+        });
+      }
+
+      searchInput.addEventListener('input', applyFilter);
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          filterBtns.forEach(b => b.classList.remove('is-active'));
+          btn.classList.add('is-active');
+          activeFilter = btn.dataset.filter;
+          applyFilter();
+        });
+      });
+
+      // In-page PDF Viewer
+      const backdrop = document.getElementById('pdf-modal-backdrop');
+      const frame = document.getElementById('pdf-modal-frame');
+      const titleEl = document.getElementById('pdf-modal-title');
+      const fnameEl = document.getElementById('pdf-modal-filename');
+      const newTabBtn = document.getElementById('pdf-modal-newtab');
+      const dlBtn = document.getElementById('pdf-modal-download');
+      const footTab = document.getElementById('pdf-modal-foot-tab');
+      const footDl = document.getElementById('pdf-modal-foot-dl');
+      const closeBtn = document.getElementById('pdf-modal-close');
+
+      function openPdf(href, title) {
+        let decoded = href;
+        try { decoded = decodeURIComponent(href.split('/').pop() || href); } catch (e) {}
+        titleEl.textContent = title || decoded;
+        fnameEl.textContent = decoded;
+        frame.src = href;
+        newTabBtn.href = href;
+        dlBtn.href = href;
+        footTab.href = href;
+        footDl.href = href;
+        backdrop.classList.add('is-open');
+        document.body.classList.add('pdf-modal-open');
+        closeBtn.focus();
+      }
+
+      function closePdf() {
+        backdrop.classList.remove('is-open');
+        document.body.classList.remove('pdf-modal-open');
+        frame.src = 'about:blank';
+      }
+
+      document.addEventListener('click', function (e) {
+        const link = e.target.closest('a[href]');
+        if (!link) return;
+        if (link.hasAttribute('download')) return;
+        if (link.closest('#pdf-modal-backdrop')) return;
+        const href = link.getAttribute('href') || '';
+        if (!/\.pdf($|[?#])/i.test(href)) return;
+
+        // Allow Ctrl/Cmd/Shift-click to open in new tab natively
+        if (e.ctrlKey || e.metaKey || e.shiftKey || e.button === 1) return;
+
+        e.preventDefault();
+        const card = link.closest('.chapter-card, .ref-card, tr');
+        let label = '';
+        if (card) {
+          const t = card.querySelector('.card-title, h3, .row-title');
+          if (t) label = t.textContent.trim();
+        }
+        openPdf(href, label);
+      });
+
+      closeBtn.addEventListener('click', closePdf);
+      backdrop.addEventListener('click', function (e) {
+        if (e.target === backdrop) closePdf();
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && backdrop.classList.contains('is-open')) {
+          closePdf();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

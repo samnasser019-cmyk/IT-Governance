@@ -1,0 +1,2476 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="charter">
+  <title>حوكمة تكنولوجيا المعلومات المؤسسية (EGIT) — الدليل التحليلي التفاعلي</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="../assets/favicon-64.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Charter) */
+      --background: #f7f4ec;
+      --surface-container-low: #fffdf8;
+      --surface-container: #ece5d4;
+      --surface-container-high: #e3dac4;
+
+      /* Ink */
+      --on-surface: #1c1f26;
+      --on-surface-variant: #4f5360;
+
+      /* Rules */
+      --outline: #b08d57;
+      --outline-variant: #d9cfb8;
+
+      /* Accents */
+      --primary: #14213d;
+      --on-primary: #f7f4ec;
+      --primary-container: #e3e6ee;
+      --on-primary-container: #14213d;
+      --secondary: #2d5a4a;
+      --tertiary: #8a6a35;
+      --error: #9b2c2c;
+      --on-error: #f7f4ec;
+
+      /* Data series */
+      --data-1: #14213d;
+      --data-2: #8a6a35;
+      --data-3: #2d5a4a;
+      --data-4: #5b7aa0;
+      --data-context: #c2bba9;
+
+      /* Fonts (Arabic first per design_foundation.md) */
+      --font-headline: 'Amiri', serif;
+      --font-body: 'IBM Plex Sans Arabic', sans-serif;
+      --font-label: 'IBM Plex Sans Arabic', 'IBM Plex Mono', monospace;
+      --font-mono: 'IBM Plex Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.125rem;
+      --rounded-full: 0.125rem;
+
+      /* Style effects */
+      --brass-rule: 2px solid var(--outline);
+      --hairline: 1px solid var(--outline-variant);
+      --navy-rule: 1px solid var(--primary);
+      --leaf-underline: 0 1px 0 var(--outline-variant);
+      --title-brass-border: 3px solid var(--outline);
+      --title-brass-ink: color-mix(in srgb, var(--outline) 75%, var(--on-primary));
+      --title-lede-ink: color-mix(in srgb, var(--on-primary) 82%, var(--primary));
+      --focus-ring: 0 0 0 2px var(--background), 0 0 0 4px var(--focus);
+      --positive-wash: color-mix(in srgb, var(--secondary) 10%, var(--surface-container-low));
+      --warning-wash: color-mix(in srgb, var(--tertiary) 10%, var(--surface-container-low));
+      --error-wash: color-mix(in srgb, var(--error) 8%, var(--surface-container-low));
+
+      /* Shared semantic & focus tokens */
+      --positive: #2d5a4a;
+      --warning: #8a6a35;
+      --focus: #14213d;
+
+      /* Narrative Type Scale */
+      --display-size: clamp(2.15rem, 1.4rem + 3.1vw, 3.6rem);
+      --headline-size: clamp(1.65rem, 1.25rem + 1.5vw, 2.35rem);
+      --subhead-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.45rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.25vw, 1.15rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.15vw, 0.85rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.72;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    /* Focus accessibility */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .title-band :focus-visible {
+      outline: 2px solid var(--on-primary);
+      outline-offset: 2px;
+    }
+
+    /* Page layout */
+    .page-grid {
+      display: grid;
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1200px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Charter Treatment #1 & #2: Full-bleed Navy Title Band */
+    .title-band {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-bottom: var(--title-brass-border);
+      padding: var(--space-2xl) var(--space-lg) var(--space-xl);
+    }
+
+    .title-band-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .charter-kicker {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--title-brass-ink);
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    .charter-kicker-code {
+      font-family: var(--font-mono);
+      border: 1px solid var(--outline);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      color: var(--title-brass-ink);
+    }
+
+    .title-band h1 {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--display-size);
+      line-height: 1.22;
+      margin: 0;
+      color: var(--on-primary);
+      padding-bottom: var(--space-md);
+      border-bottom: 1px solid var(--outline);
+    }
+
+    .title-band h1 em {
+      font-style: normal;
+      color: var(--title-brass-ink);
+    }
+
+    .title-band .lede {
+      font-size: var(--subhead-size);
+      line-height: 1.65;
+      color: var(--title-lede-ink);
+      max-width: 68ch;
+      margin: 0;
+    }
+
+    /* Quick navigation strip inside title band */
+    .toc-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: 1px solid color-mix(in srgb, var(--outline) 45%, var(--primary));
+    }
+
+    .toc-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      color: var(--on-primary);
+      text-decoration: none;
+      font-size: var(--label-size);
+      font-weight: 500;
+      border: 1px solid color-mix(in srgb, var(--outline) 50%, var(--primary));
+      border-radius: var(--rounded);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .toc-link:hover {
+      background-color: color-mix(in srgb, var(--on-primary) 10%, var(--primary));
+      border-color: var(--outline);
+    }
+
+    .toc-num {
+      font-family: var(--font-mono);
+      color: var(--title-brass-ink);
+      font-weight: 600;
+    }
+
+    /* Charter Treatment #3 & #4: Figure Cards */
+    .figure-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .figure-card {
+      background-color: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .figure-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+
+    .figure-value {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: clamp(1.9rem, 1.5rem + 1.2vw, 2.5rem);
+      line-height: 1.15;
+      font-variant-numeric: tabular-nums lining-nums;
+      color: var(--on-surface);
+    }
+
+    .figure-delta {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--tertiary);
+    }
+
+    .figure-delta.positive {
+      color: var(--secondary);
+    }
+
+    /* Charter Treatment #5: Brass Section Rule & Section Layout */
+    .narrative-section {
+      display: grid;
+      gap: var(--space-lg);
+      scroll-margin-top: var(--space-lg);
+    }
+
+    .section-head {
+      border-top: var(--brass-rule);
+      padding-top: var(--space-md);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .section-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--tertiary);
+    }
+
+    .section-index {
+      font-family: var(--font-mono);
+      background-color: var(--surface-container);
+      color: var(--primary);
+      padding: 0.125rem var(--space-sm);
+      border-radius: var(--rounded);
+      font-weight: 600;
+    }
+
+    .section-head h2 {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--headline-size);
+      line-height: 1.28;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .section-standfirst {
+      margin: 0;
+      color: var(--on-surface-variant);
+      max-width: 68ch;
+      font-size: var(--body-size);
+    }
+
+    /* Asymmetric Editorial Grid inside sections */
+    .editorial-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .editorial-split-wide {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .prose-col {
+      display: grid;
+      gap: var(--space-md);
+      max-width: 65ch;
+    }
+
+    .prose-col p {
+      margin: 0;
+    }
+
+    .prose-col h3, .panel-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      line-height: 1.35;
+      margin: var(--space-sm) 0 0;
+      color: var(--primary);
+    }
+
+    .aside-note {
+      background-color: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .aside-note-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      color: var(--primary);
+      margin: 0;
+    }
+
+    /* Clean comparison / concept lists */
+    .ruled-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+    }
+
+    .ruled-list li {
+      padding: var(--space-sm) 0;
+      border-bottom: var(--hairline);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .ruled-list li:last-child {
+      border-bottom: none;
+    }
+
+    .list-term {
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    /* Interactive Panels */
+    .interactive-panel {
+      background-color: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-sm);
+    }
+
+    .panel-header h3 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .stamp-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      border: 1px solid var(--outline);
+      color: var(--tertiary);
+      background-color: transparent;
+      border-radius: var(--rounded);
+      padding: 0.125rem var(--space-sm);
+      font-size: var(--label-size);
+      font-weight: 600;
+    }
+
+    .stamp-tag.positive {
+      border-color: var(--secondary);
+      color: var(--secondary);
+    }
+
+    .stamp-tag.error {
+      border-color: var(--error);
+      color: var(--error);
+    }
+
+    /* Buttons (Charter: 2px squared corners, navy primary, outline secondary) */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .btn-primary, .btn-choice, .btn-secondary {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-weight: 500;
+      font-size: var(--label-size);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border: 1px solid var(--primary);
+    }
+
+    .btn-primary:hover {
+      background-color: color-mix(in srgb, var(--primary) 88%, var(--on-surface));
+    }
+
+    .btn-secondary {
+      background-color: transparent;
+      color: var(--primary);
+      border: var(--navy-rule);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--primary-container);
+    }
+
+    .btn-choice {
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      border: var(--hairline);
+      text-align: right;
+    }
+
+    .btn-choice:hover {
+      background-color: var(--surface-container);
+    }
+
+    .btn-choice[aria-pressed="true"],
+    .btn-secondary[aria-pressed="true"] {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary);
+      font-weight: 700;
+    }
+
+    /* Form Controls with visible labels above */
+    .controls-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    .field-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .field-group label {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+
+    .charter-select {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      padding-left: var(--space-xl);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+
+    .charter-select:focus-visible {
+      border-color: var(--primary);
+    }
+
+    /* Range sliders */
+    .slider-row {
+      display: grid;
+      gap: var(--space-xs);
+      padding: var(--space-sm) 0;
+      border-bottom: var(--hairline);
+    }
+
+    .slider-row:last-child {
+      border-bottom: none;
+    }
+
+    .slider-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .slider-header label {
+      font-weight: 600;
+      color: var(--primary);
+      font-size: 0.95rem;
+    }
+
+    .slider-val {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+      color: var(--tertiary);
+      font-size: 0.95rem;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      min-height: 44px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    /* Tables (Charter: no vertical lines, surface-container-high header, brass rule above summary) */
+    .table-scroll {
+      overflow-x: auto;
+      width: 100%;
+    }
+
+    .charter-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+    }
+
+    .charter-table thead th {
+      background-color: var(--surface-container-high);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-align: right;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--brass-rule);
+    }
+
+    .charter-table tbody td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--hairline);
+      vertical-align: top;
+      color: var(--on-surface);
+    }
+
+    .charter-table tbody tr:hover {
+      background-color: var(--surface-container);
+    }
+
+    .num-cell {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* Card grid & Container Queries */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .card-wrapper {
+      container-type: inline-size;
+    }
+
+    .card-inner {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    @container (min-width: 440px) {
+      .card-inner.split-ready {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      }
+    }
+
+    /* Comparison Dual Cards */
+    .dual-compare {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .compare-box {
+      background-color: var(--surface-container);
+      border-top: var(--brass-rule);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .compare-box.highlight {
+      background-color: var(--surface-container-low);
+      border-top: 2px solid var(--primary);
+      box-shadow: var(--leaf-underline);
+    }
+
+    /* SVG Diagram Containers */
+    .viz-frame {
+      background-color: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      min-height: 240px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .viz-frame svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Interactive Stage Box */
+    .detail-box {
+      background-color: var(--background);
+      border-right: 3px solid var(--primary);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .detail-box.positive-accent {
+      border-right-color: var(--secondary);
+      background-color: var(--positive-wash);
+    }
+
+    .detail-box.warning-accent {
+      border-right-color: var(--tertiary);
+      background-color: var(--warning-wash);
+    }
+
+    .detail-box.error-accent {
+      border-right-color: var(--error);
+      background-color: var(--error-wash);
+    }
+
+    /* Footer */
+    .charter-footer {
+      border-top: var(--brass-rule);
+      padding: var(--space-xl) var(--space-lg);
+      background-color: var(--surface-container);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+    }
+
+    .charter-footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    /* Scroll reveal animation */
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+    }
+
+    .reveal-item.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 820px) {
+      .editorial-split,
+      .editorial-split-wide {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        grid-template-columns: 1fr;
+        padding: var(--space-lg) var(--space-md) var(--space-2xl);
+        gap: var(--space-xl);
+      }
+      .title-band {
+        padding: var(--space-xl) var(--space-md) var(--space-lg);
+      }
+      .interactive-panel {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal-item {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+<style id="itg-portal-nav-style">
+  #itg-portal-nav {
+    position: sticky;
+    top: 0;
+    z-index: 9999;
+    background: #0d1629;
+    color: #f7f4ec;
+    border-bottom: 2px solid #b08d57;
+    font-family: 'IBM Plex Sans Arabic', 'Inter', system-ui, sans-serif;
+    font-size: 0.85rem;
+    line-height: 1.4;
+    direction: rtl;
+    box-shadow: 0 2px 10px rgba(13, 22, 41, 0.22);
+  }
+  #itg-portal-nav * {
+    box-sizing: border-box;
+  }
+  #itg-portal-nav .itg-nav-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0.5rem 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem;
+    flex-wrap: wrap;
+  }
+  #itg-portal-nav .itg-nav-group {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+  }
+  #itg-portal-nav a.itg-nav-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.32rem 0.7rem;
+    border-radius: 2px;
+    border: 1px solid rgba(176, 141, 87, 0.45);
+    background: rgba(255, 253, 248, 0.06);
+    color: #f7f4ec !important;
+    text-decoration: none !important;
+    font-weight: 500;
+    white-space: nowrap;
+    transition: background 140ms ease, border-color 140ms ease, color 140ms ease;
+  }
+  #itg-portal-nav a.itg-nav-btn:hover {
+    background: rgba(176, 141, 87, 0.22);
+    border-color: #e6d5b8;
+    color: #ffffff !important;
+  }
+  #itg-portal-nav a.itg-nav-btn.itg-nav-home {
+    background: #b08d57;
+    color: #0d1629 !important;
+    border-color: #b08d57;
+    font-weight: 700;
+  }
+  #itg-portal-nav a.itg-nav-btn.itg-nav-home:hover {
+    background: #c8a46b;
+    border-color: #c8a46b;
+    color: #0d1629 !important;
+  }
+  #itg-portal-nav a.itg-nav-btn.itg-nav-pill {
+    padding: 0.26rem 0.56rem;
+    font-size: 0.8rem;
+    border-color: rgba(247, 244, 236, 0.2);
+    background: transparent;
+  }
+  #itg-portal-nav a.itg-nav-btn.itg-nav-pill.is-active {
+    background: #f7f4ec;
+    color: #0d1629 !important;
+    border-color: #f7f4ec;
+    font-weight: 700;
+  }
+  #itg-portal-nav .itg-nav-sep {
+    width: 1px;
+    height: 18px;
+    background: rgba(176, 141, 87, 0.35);
+    margin: 0 0.15rem;
+  }
+  @media (max-width: 760px) {
+    #itg-portal-nav .itg-nav-inner {
+      padding: 0.45rem 0.65rem;
+      gap: 0.45rem;
+    }
+    #itg-portal-nav .itg-nav-sep,
+    #itg-portal-nav .itg-nav-hide-sm {
+      display: none;
+    }
+    #itg-portal-nav a.itg-nav-btn {
+      padding: 0.28rem 0.55rem;
+      font-size: 0.78rem;
+    }
+  }
+  @media print {
+    #itg-portal-nav { display: none !important; }
+  }
+</style>
+<style id="itg-pdf-modal-style">
+  #itg-pdf-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    background: rgba(13, 22, 41, 0.78);
+    backdrop-filter: blur(2px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    direction: rtl;
+    font-family: 'IBM Plex Sans Arabic', 'Inter', system-ui, sans-serif;
+  }
+  #itg-pdf-modal-backdrop * { box-sizing: border-box; }
+  #itg-pdf-modal-backdrop.is-open { display: flex; }
+  #itg-pdf-modal-backdrop .itg-pdf-modal {
+    width: min(1160px, 98vw);
+    height: min(92vh, 960px);
+    background: #fffdf8;
+    border: 2px solid #b08d57;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.42);
+    overflow: hidden;
+  }
+  #itg-pdf-modal-backdrop .itg-pdf-head {
+    background: #0d1629;
+    color: #f7f4ec;
+    border-bottom: 2px solid #b08d57;
+    padding: 0.65rem 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+  #itg-pdf-modal-backdrop .itg-pdf-title {
+    margin: 0;
+    font-family: 'Amiri', 'Libre Caslon Text', serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #fffdf8;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  #itg-pdf-modal-backdrop .itg-pdf-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    flex-wrap: wrap;
+  }
+  #itg-pdf-modal-backdrop .itg-pdf-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.34rem 0.72rem;
+    font-family: inherit;
+    font-size: 0.82rem;
+    font-weight: 600;
+    border-radius: 2px;
+    border: 1px solid rgba(176, 141, 87, 0.55);
+    background: rgba(255, 253, 248, 0.08);
+    color: #f7f4ec !important;
+    text-decoration: none !important;
+    cursor: pointer;
+    transition: background 140ms ease, border-color 140ms ease;
+  }
+  #itg-pdf-modal-backdrop .itg-pdf-btn:hover {
+    background: rgba(176, 141, 87, 0.25);
+    border-color: #e6d5b8;
+  }
+  #itg-pdf-modal-backdrop .itg-pdf-btn-gold {
+    background: #b08d57;
+    color: #0d1629 !important;
+    border-color: #b08d57;
+  }
+  #itg-pdf-modal-backdrop .itg-pdf-btn-gold:hover {
+    background: #c8a46b;
+  }
+  #itg-pdf-modal-backdrop .itg-pdf-frame {
+    width: 100%;
+    flex: 1;
+    border: 0;
+    background: #fff;
+  }
+  #itg-pdf-modal-backdrop .itg-pdf-foot {
+    padding: 0.42rem 0.9rem;
+    background: #ece5d4;
+    border-top: 1px solid #d9cfb8;
+    font-size: 0.78rem;
+    color: #4f5360;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+  #itg-pdf-modal-backdrop .itg-pdf-foot a {
+    color: #14213d;
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: #b08d57;
+  }
+  body.itg-pdf-open { overflow: hidden !important; }
+  @media print {
+    #itg-pdf-modal-backdrop { display: none !important; }
+  }
+</style>
+</head>
+<body>
+<nav id="itg-portal-nav" aria-label="التنقل بين فصول المقرر">
+  <div class="itg-nav-inner">
+    <div class="itg-nav-group">
+      <a class="itg-nav-btn itg-nav-home" href="../index.html">⌂ الرئيسية</a>
+      <span class="itg-nav-sep" aria-hidden="true"></span>
+      <div class="itg-nav-group" role="list" aria-label="الفصول">
+        <a class="itg-nav-btn itg-nav-pill" href="../Ch1/%D8%A7%D9%84%D8%AD%D9%88%D9%83%D9%85%D8%A9_%D8%A7%D9%84%D9%85%D8%A4%D8%B3%D8%B3%D9%8A%D8%A9__%D8%A7%D9%84%D9%85%D9%81%D9%87%D9%88%D9%85%D8%8C_%D8%A7%D9%84%D8%A3%D8%B7%D8%B1%D8%A7%D9%81%D8%8C_%D8%A7%D9%84%D9%85%D8%A8%D8%A7%D8%AF%D8%A6%D8%8C_%D9%88%D8%A7%D9%84%D8%A3%D9%86%D9%88%D8%A7%D8%B9.html" title="الفصل 1: الحوكمة المؤسسية">1</a>
+        <a class="itg-nav-btn itg-nav-pill" href="../Ch2/%D9%85%D9%82%D8%AF%D9%85%D8%A9_%D9%81%D9%8A_%D8%AD%D9%88%D9%83%D9%85%D8%A9_%D8%AA%D9%82%D9%86%D9%8A%D8%A9_%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA.html" title="الفصل 2: مقدمة في حوكمة IT">2</a>
+        <a class="itg-nav-btn itg-nav-pill" href="../Ch3/%D8%AD%D9%88%D9%83%D9%85%D8%A9_%D8%AA%D9%82%D9%86%D9%8A%D8%A9_%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA_%D8%A7%D9%84%D9%85%D8%A4%D8%B3%D8%B3%D9%8A%D8%A9.html" title="الفصل 3: الحوكمة المؤسسية لـ IT">3</a>
+        <a class="itg-nav-btn itg-nav-pill is-active" href="../Ch4/%D8%AD%D9%88%D9%83%D9%85%D8%A9_%D8%AA%D9%83%D9%86%D9%88%D9%84%D9%88%D8%AC%D9%8A%D8%A7_%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA_%D8%A7%D9%84%D9%85%D8%A4%D8%B3%D8%B3%D9%8A%D8%A9_(EGIT).html" title="الفصل 4: حوكمة EGIT" aria-current="page">4</a>
+        <a class="itg-nav-btn itg-nav-pill" href="../Ch5/%D8%A3%D9%87%D8%AF%D8%A7%D9%81_%D8%AD%D9%88%D9%83%D9%85%D8%A9_%D9%88%D8%AA%D9%82%D9%86%D9%8A%D8%A9_%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA_COBIT_%D9%88_ITIL.html" title="الفصل 5: COBIT و ITIL">5</a>
+        <a class="itg-nav-btn itg-nav-pill" href="../Ch6/%D8%A7%D9%84%D8%B9%D9%86%D8%A7%D8%B5%D8%B1_%D8%A7%D9%84%D8%A3%D8%B3%D8%A7%D8%B3%D9%8A%D8%A9_%D9%84%D8%AD%D9%88%D9%83%D9%85%D8%A9_%D8%AA%D9%82%D9%86%D9%8A%D8%A9_%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA.html" title="الفصل 6: الركائز الأساسية">6</a>
+      </div>
+    </div>
+    <div class="itg-nav-group">
+      <a class="itg-nav-btn" href="../Ch3/%D8%AD%D9%88%D9%83%D9%85%D8%A9_%D8%AA%D9%82%D9%86%D9%8A%D8%A9_%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA_%D8%A7%D9%84%D9%85%D8%A4%D8%B3%D8%B3%D9%8A%D8%A9.html" title="السابق: الحوكمة المؤسسية لـ IT">‹ السابق</a>
+      <a class="itg-nav-btn" href="../Ch5/%D8%A3%D9%87%D8%AF%D8%A7%D9%81_%D8%AD%D9%88%D9%83%D9%85%D8%A9_%D9%88%D8%AA%D9%82%D9%86%D9%8A%D8%A9_%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA_COBIT_%D9%88_ITIL.html" title="التالي: COBIT و ITIL">التالي ›</a>
+      <span class="itg-nav-sep" aria-hidden="true"></span>
+      <a class="itg-nav-btn" href="../Ch4/ITG%20LEC04%20-%20s.pdf" target="_blank" rel="noopener" title="فتح ملف PDF للمحاضرة">PDF</a>
+      <a class="itg-nav-btn itg-nav-hide-sm" href="../Ch4/ITG%20LEC04%20-%20s.pdf" download title="تنزيل ملف PDF للمحاضرة">↓ تنزيل PDF</a>
+      
+      <a class="itg-nav-btn itg-nav-hide-sm" href="%D8%AD%D9%88%D9%83%D9%85%D8%A9_%D8%AA%D9%83%D9%86%D9%88%D9%84%D9%88%D8%AC%D9%8A%D8%A7_%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA_%D8%A7%D9%84%D9%85%D8%A4%D8%B3%D8%B3%D9%8A%D8%A9_(EGIT).html" download title="تنزيل هذه الصفحة">↓ الصفحة</a>
+    </div>
+  </div>
+</nav>
+
+
+  <header class="title-band">
+    <div class="title-band-inner">
+      <div class="charter-kicker">
+        <span class="charter-kicker-code"><bdi dir="ltr">EGIT · LEC 04</bdi></span>
+        <span>ملف مرجعي في حوكمة تكنولوجيا المعلومات المؤسسية</span>
+      </div>
+      <h1>حوكمة تكنولوجيا المعلومات المؤسسية: <em>من الدعم الفني إلى الشريك الاستراتيجي</em></h1>
+      <p class="lede">
+        دليل تحليلي شامل يستعرض تطور دور التقنية في المنظمات الحديثة، والبحوث الأكاديمية لتوزيع صلاحيات صنع القرار والعوامل الظرفية، وتكامل الهياكل والعمليات وآليات التواصل، وعوائق التطبيق العملي، والمبادئ الحاكمة لإدارة الموارد التقنية بكفاءة وشفافية.
+      </p>
+      <nav class="toc-nav" aria-label="أقسام الدليل">
+        <a class="toc-link" href="#sec-evolution"><span class="toc-num">01</span> التطور الاستراتيجي</a>
+        <a class="toc-link" href="#sec-archetypes"><span class="toc-num">02</span> نماذج القرار والعوامل الظرفية</a>
+        <a class="toc-link" href="#sec-mechanisms"><span class="toc-num">03</span> آليات التنفيذ الثلاثية</a>
+        <a class="toc-link" href="#sec-barriers"><span class="toc-num">04</span> العوائق والمقاربة المرنة</a>
+        <a class="toc-link" href="#sec-principles"><span class="toc-num">05</span> المبادئ وإدارة الموارد</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-grid">
+
+    <!-- Executive Overview Figure Strip -->
+    <section aria-label="ملخص المرتكزات الرئيسية">
+      <div class="figure-grid">
+        <div class="figure-card">
+          <span class="figure-label">نماذج توزيع الصلاحيات</span>
+          <span class="figure-value">06</span>
+          <span class="figure-delta">من الملكية الأحادية إلى الفيدرالية (<bdi dir="ltr">Weill &amp; Ross</bdi>)</span>
+        </div>
+        <div class="figure-card">
+          <span class="figure-label">مجالات القرار الحرجة</span>
+          <span class="figure-value">05</span>
+          <span class="figure-delta">المبادئ، المعمارية، البنية، التطبيقات، والاستثمار</span>
+        </div>
+        <div class="figure-card">
+          <span class="figure-label">ركائز التنفيذ المتكامل</span>
+          <span class="figure-value">03</span>
+          <span class="figure-delta positive">الهياكل + العمليات + علاقات التواصل الفعالة</span>
+        </div>
+        <div class="figure-card">
+          <span class="figure-label">المبادئ المعيارية للحوكمة</span>
+          <span class="figure-value">06</span>
+          <span class="figure-delta">وفق دورة <bdi dir="ltr">Evaluate–Direct–Monitor</bdi></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 1: Strategic Evolution & EGIT Overview -->
+    <section id="sec-evolution" class="narrative-section reveal-item">
+      <div class="section-head">
+        <div class="section-kicker">
+          <span class="section-index">01</span>
+          <span>نظرة شاملة والتحول الاستراتيجي</span>
+        </div>
+        <h2>لم تعد تكنولوجيا المعلومات مركز تكلفة معزولاً، بل أصبحت شريكاً مؤسسياً يبتكر القيمة ويحمي الاستمرارية</h2>
+        <p class="section-standfirst">
+          تشكل حوكمة تكنولوجيا المعلومات المؤسسية (<bdi dir="ltr">Enterprise Governance of IT — EGIT</bdi>) جزءاً أصيلاً من حوكمة الشركات، وتنقل مسؤولية التقنية من مجرد تشغيل الخوادم إلى طاولة مجلس الإدارة.
+        </p>
+      </div>
+
+      <div class="editorial-split">
+        <div class="prose-col">
+          <p>
+            في العقود الأولى لاعتماد الحوسبة داخل المؤسسات، نُظر إلى إدارات تكنولوجيا المعلومات بوصفها وحدة مساندة تتولى صيانة الأجهزة وتشغيل الأنظمة ومعالجة الأعطال. غير أن التحول الرقمي جعل من البنية التحتية الرقمية والبيانات والتطبيقات العمود الفقري لعمليات المؤسسة وقدرتها التنافسية، مما فرض سؤالاً حوكماً جوهرياً: <strong>من يقرر استثمارات التقنية، وكيف نضمن أن تصب كل وحدة إنفاق تقني في خدمة الأهداف الاستراتيجية للعمل؟</strong>
+          </p>
+          <p>
+            تُعرَّف حوكمة تكنولوجيا المعلومات المؤسسية (<bdi dir="ltr">EGIT</bdi>) بأنها منظومة القيادة والهياكل التنظيمية والعمليات التي تضمن استدامة تكنولوجيا المعلومات وتوسيعها لاستراتيجيات المؤسسة وأهدافها، مع ضبط المخاطر التقنية وتعظيم القيمة المحققة من الاستثمارات الرقمية.
+          </p>
+
+          <h3>الفارق الجوهري بين الإدارة والحوكمة</h3>
+          <div class="dual-compare">
+            <div class="compare-box">
+              <span class="stamp-tag">النطاق التشغيلي</span>
+              <div class="list-term">إدارة تقنية المعلومات (<bdi dir="ltr">IT Management</bdi>)</div>
+              <p>تركز على التشغيل الداخلي الفعلي وتوفير الخدمات التقنية اليومية، وضمان جودة الأنظمة والاستجابة للأعطال وفق أولويات محددة مسبقاً.</p>
+            </div>
+            <div class="compare-box highlight">
+              <span class="stamp-tag positive">النطاق الاستراتيجي</span>
+              <div class="list-term">حوكمة تقنية المعلومات (<bdi dir="ltr">EGIT</bdi>)</div>
+              <p>تركز على التوجيه والرقابة، وتحديد حقوق القرار والمساءلة على مستوى مجلس الإدارة والإدارة التنفيذية، ومواءمة المحفظة التقنية مع مستقبل الأعمال.</p>
+            </div>
+          </div>
+        </div>
+
+        <aside class="aside-note">
+          <h3 class="aside-note-title">المسؤولية المزدوجة في قمة الهرم</h3>
+          <p>
+            تؤكد الأدبيات المؤسسية أن <bdi dir="ltr">EGIT</bdi> ليست شأناً تقنياً يُفوَّض بالكامل لمدير المعلومات (<bdi dir="ltr">CIO</bdi>)، بل هي مسؤولية مشتركة يتولاها مجلس الإدارة والإدارة التنفيذية عبر مسارين متلازمين:
+          </p>
+          <ul class="ruled-list">
+            <li>
+              <span class="list-term">خلق القيمة (<bdi dir="ltr">Value Creation</bdi>)</span>
+              <span>تمكين نماذج عمل جديدة، وتسريع الوصول للسوق، وتحسين تجربة المستفيدين عبر التقنية.</span>
+            </li>
+            <li>
+              <span class="list-term">حماية القيمة (<bdi dir="ltr">Value Preservation</bdi>)</span>
+              <span>ضبط مخاطر الأمن السيبراني، والامتثال التشريعي، واستمرارية الأعمال ومنع هدر الموارد.</span>
+            </li>
+          </ul>
+        </aside>
+      </div>
+
+      <!-- Interactive Anchor 1: Evolution Stepper -->
+      <div class="interactive-panel" id="evolution-module">
+        <div class="panel-header">
+          <h3>خط التحول المؤسسي للتكنولوجيا: استكشف المراحل الأربع</h3>
+          <span class="stamp-tag">مخطط تطوري تفاعلي</span>
+        </div>
+
+        <div class="btn-row" role="group" aria-label="مراحل تطور دور التكنولوجيا">
+          <button type="button" class="btn-choice" id="evo-btn-0" onclick="selectEvolutionStage(0)" aria-pressed="true">1. الدعم الفني والأتمتة</button>
+          <button type="button" class="btn-choice" id="evo-btn-1" onclick="selectEvolutionStage(1)" aria-pressed="false">2. نظم المعلومات الإدارية</button>
+          <button type="button" class="btn-choice" id="evo-btn-2" onclick="selectEvolutionStage(2)" aria-pressed="false">3. المواءمة الاستراتيجية</button>
+          <button type="button" class="btn-choice" id="evo-btn-3" onclick="selectEvolutionStage(3)" aria-pressed="false">4. الشريك الاستراتيجي والحوكمة (<bdi dir="ltr">EGIT</bdi>)</button>
+        </div>
+
+        <div class="editorial-split">
+          <div class="viz-frame" aria-label="مخطط بصري لتصاعد الأهمية الاستراتيجية للتقنية">
+            <svg viewBox="0 0 540 230" role="img" aria-label="منحنى تطور تكنولوجيا المعلومات من الدعم الفني إلى الشريك الاستراتيجي">
+              <line x1="50" y1="190" x2="500" y2="190" stroke="var(--outline)" stroke-width="2" />
+              <line x1="50" y1="30" x2="50" y2="190" stroke="var(--outline-variant)" stroke-width="1.5" />
+              <line x1="50" y1="110" x2="500" y2="110" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="4 4" />
+              <line x1="50" y1="60" x2="500" y2="60" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="4 4" />
+
+              <path d="M 85 168 C 165 164, 210 132, 235 124 C 300 104, 345 86, 375 76 C 415 62, 445 48, 470 42" fill="none" stroke="var(--data-1)" stroke-width="2.5" />
+
+              <!-- Stage Nodes -->
+              <g id="evo-node-0" style="cursor:pointer" onclick="selectEvolutionStage(0)">
+                <circle cx="85" cy="168" r="10" fill="var(--primary)" stroke="var(--outline)" stroke-width="2" />
+                <text x="85" y="212" text-anchor="middle" font-size="12" fill="var(--on-surface)">الدعم الفني</text>
+              </g>
+              <g id="evo-node-1" style="cursor:pointer" onclick="selectEvolutionStage(1)">
+                <circle cx="220" cy="128" r="8" fill="var(--surface-container-low)" stroke="var(--data-1)" stroke-width="2" />
+                <text x="220" y="212" text-anchor="middle" font-size="12" fill="var(--on-surface)">نظم المعلومات</text>
+              </g>
+              <g id="evo-node-2" style="cursor:pointer" onclick="selectEvolutionStage(2)">
+                <circle cx="355" cy="82" r="8" fill="var(--surface-container-low)" stroke="var(--data-1)" stroke-width="2" />
+                <text x="355" y="212" text-anchor="middle" font-size="12" fill="var(--on-surface)">المواءمة</text>
+              </g>
+              <g id="evo-node-3" style="cursor:pointer" onclick="selectEvolutionStage(3)">
+                <circle cx="470" cy="42" r="8" fill="var(--surface-container-low)" stroke="var(--data-1)" stroke-width="2" />
+                <text x="470" y="212" text-anchor="middle" font-size="12" fill="var(--on-surface)">الشريك (EGIT)</text>
+              </g>
+
+              <text x="495" y="24" text-anchor="end" font-size="11" fill="var(--tertiary)" font-weight="700">تأثير استراتيجي وقيمة مؤسسية عالية</text>
+              <text x="495" y="180" text-anchor="end" font-size="11" fill="var(--on-surface-variant)">كفاءة تشغيلية وخفض تكاليف</text>
+            </svg>
+          </div>
+
+          <div class="detail-box" id="evo-detail-box" aria-live="polite">
+            <span class="stamp-tag" id="evo-stage-tag">المرحلة الأولى</span>
+            <h4 class="panel-title" id="evo-stage-title" style="margin:0;">أتمتة العمليات والدعم الفني</h4>
+            <p id="evo-stage-desc" style="margin:0;">
+              تُعامل التقنية هنا بوصفها أداة خلفية لتسريع المهام الروتينية وتقليل الأخطاء اليدوية في المحاسبة والسجلات. ينحصر القرار داخل قسم تقنية المعلومات بناءً على طلبات تشغيلية متفرقة.
+            </p>
+            <ul class="ruled-list">
+              <li><span class="list-term">طبيعة النظرة الإدارية:</span> <span id="evo-stage-view">مركز تكلفة يجب ضبط نفقاته إلى الحد الأدنى.</span></li>
+              <li><span class="list-term">مرجعية القرار:</span> <span id="evo-stage-owner">مسؤول تقنية المعلومات بصلاحيات تنفيذية ضيقة.</span></li>
+              <li><span class="list-term">مؤشر النجاح:</span> <span id="evo-stage-kpi">استقرار التشغيل وتوافر الأجهزة بأقل تكلفة ممكنة.</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: Academic Research on Decision Rights & Contingency Factors -->
+    <section id="sec-archetypes" class="narrative-section reveal-item">
+      <div class="section-head">
+        <div class="section-kicker">
+          <span class="section-index">02</span>
+          <span>البحوث الأكاديمية وتوزيع صلاحيات القرار</span>
+        </div>
+        <h2>النماذج السياسية لتوزيع قرارات التقنية تتشكل وفق العوامل الظرفية لكل مؤسسة، لا وفق وصفة جامدة</h2>
+        <p class="section-standfirst">
+          أرست أبحاث <bdi dir="ltr">Weill &amp; Ross</bdi> إطاراً مرجعياً يفصل بين حق تقديم المدخلات وحق اتخاذ القرار النهائي عبر ستة نماذج حوكمية، تحكمها خمسة عوامل ظرفية حاسمة.
+        </p>
+      </div>
+
+      <div class="prose-col" style="max-width: 75ch;">
+        <p>
+          ركّزت الدراسات الأكاديمية في حوكمة تكنولوجيا المعلومات على سؤال محوري: <strong>كيف نوزّع صلاحيات صنع القرار التقني داخل المؤسسة لضمان السلوك المرغوب فيه؟</strong> استعار الباحثون مصطلحات النظم السياسية لوصف ستة نماذج (<bdi dir="ltr">Archetypes</bdi>) تتراوح بين المركزية المطلقة واللامركزية الكاملة، وميّزوا بدقة بين من يمتلك <strong>حق المدخلات (<bdi dir="ltr">Input Rights</bdi>)</strong> في صياغة الخيارات ومن يمتلك <strong>حق القرار النهائي (<bdi dir="ltr">Decision Rights</bdi>)</strong> والمساءلة عنه.
+        </p>
+        <p>
+          تُطبَّق هذه النماذج على خمسة مجالات قرار أساسية لا يجوز تركها للصدفة: (1) <strong>مبادئ تقنية المعلومات</strong> (دور التقنية في العمل)، (2) <strong>البنية المعمارية</strong> (المعايير الفنية وتكامل البيانات)، (3) <strong>البنية التحتية</strong> (الشبكات والحوسبة السحابية والخدمات المشتركة)، (4) <strong>احتياجات تطبيقات الأعمال</strong> (تحديد الأنظمة اللازمة للأقسام)، و(5) <strong>الاستثمار وتحديد الأولويات</strong> (حجم الإنفاق وتوزيع الميزانية).
+        </p>
+      </div>
+
+      <!-- Interactive Anchor 2A: 6 Archetypes Explorer -->
+      <div class="interactive-panel">
+        <div class="panel-header">
+          <h3>مستكشف نماذج صلاحيات القرار الستة (<bdi dir="ltr">Weill &amp; Ross Archetypes</bdi>)</h3>
+          <span class="stamp-tag">اختر نموذجاً لتحليل توزيع السلطة</span>
+        </div>
+
+        <div class="btn-row" role="group" aria-label="نماذج توزيع صلاحيات القرار">
+          <button type="button" class="btn-choice" id="arch-btn-business" onclick="selectArchetype('business')" aria-pressed="true">الملكية التجارية (<bdi dir="ltr">Business Monarchy</bdi>)</button>
+          <button type="button" class="btn-choice" id="arch-btn-it" onclick="selectArchetype('it')" aria-pressed="false">الملكية التقنية (<bdi dir="ltr">IT Monarchy</bdi>)</button>
+          <button type="button" class="btn-choice" id="arch-btn-feudal" onclick="selectArchetype('feudal')" aria-pressed="false">النموذج الإقطاعي (<bdi dir="ltr">Feudal</bdi>)</button>
+          <button type="button" class="btn-choice" id="arch-btn-federal" onclick="selectArchetype('federal')" aria-pressed="false">النموذج الفيدرالي (<bdi dir="ltr">Federal</bdi>)</button>
+          <button type="button" class="btn-choice" id="arch-btn-duopoly" onclick="selectArchetype('duopoly')" aria-pressed="false">الثنائية (<bdi dir="ltr">IT Duopoly</bdi>)</button>
+          <button type="button" class="btn-choice" id="arch-btn-anarchy" onclick="selectArchetype('anarchy')" aria-pressed="false">الفوضوية / الفردية (<bdi dir="ltr">Anarchy</bdi>)</button>
+        </div>
+
+        <div class="editorial-split">
+          <div class="detail-box" id="arch-detail" aria-live="polite">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+              <h4 class="panel-title" id="arch-title" style="margin:0;">الملكية التجارية (<bdi dir="ltr">Business Monarchy</bdi>)</h4>
+              <span class="stamp-tag" id="arch-central-tag">مركزية تنفيذية عالية</span>
+            </div>
+            <p id="arch-summary" style="margin:0;">
+              يتولى كبار المديرين التنفيذيين للأعمال (مثل الرئيس التنفيذي واللجنة التنفيذية) اتخاذ القرارات الاستراتيجية المتعلقة بتقنية المعلومات، مع استشارة قادة التقنية في الجوانب الفنية.
+            </p>
+            <ul class="ruled-list">
+              <li><span class="list-term">صاحب القرار النهائي:</span> <span id="arch-owners">الإدارة العليا / لجنة المديرين التنفيذيين للأعمال.</span></li>
+              <li><span class="list-term">أفضل مجالات القرار استخداماً:</span> <span id="arch-domains">مبادئ تقنية المعلومات، الاستثمارات الكبرى وتحديد الأولويات.</span></li>
+              <li><span class="list-term">نقطة القوة:</span> <span id="arch-pro">ضمان توجيه الميزانيات مباشرة نحو الأولويات الاستراتيجية للمؤسسة وتوحيد الرؤية.</span></li>
+              <li><span class="list-term">المخاطرة المحتملة:</span> <span id="arch-risk">احتمال إغفال التعقيدات الفنية أو بطء الاستجابة للاحتياجات الميدانية لوحدات الأعمال.</span></li>
+            </ul>
+          </div>
+
+          <div class="viz-frame" aria-label="تمثيل مرئي لتوازن المركزية واللامركزية والمشاركة">
+            <svg viewBox="0 0 420 245" role="img" aria-label="مؤشر توازن السلطة بين المركز ووحدات الأعمال وقادة التقنية">
+              <!-- Spectrum Bar -->
+              <text x="210" y="24" text-anchor="middle" font-size="13" font-weight="700" fill="var(--primary)">طيف المركزية والمشاركة في صنع القرار</text>
+              <rect x="35" y="42" width="350" height="14" rx="2" fill="var(--surface-container)" stroke="var(--outline-variant)" />
+              <rect id="arch-spectrum-fill" x="35" y="42" width="70" height="14" rx="2" fill="var(--data-1)" />
+              <text x="45" y="74" text-anchor="start" font-size="11" fill="var(--on-surface-variant)">مركزية مشددة</text>
+              <text x="210" y="74" text-anchor="middle" font-size="11" fill="var(--tertiary)" font-weight="700">توازن فيدرالي / ثنائي</text>
+              <text x="375" y="74" text-anchor="end" font-size="11" fill="var(--on-surface-variant)">لامركزية تامة</text>
+
+              <!-- Role Boxes -->
+              <g transform="translate(30, 100)">
+                <rect id="box-exec" x="0" y="0" width="106" height="58" rx="2" fill="var(--primary)" stroke="var(--outline)" stroke-width="2" />
+                <text id="txt-exec" x="53" y="25" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-primary)">الإدارة العليا</text>
+                <text id="sub-exec" x="53" y="44" text-anchor="middle" font-size="10.5" fill="var(--title-brass-ink)">صاحب القرار</text>
+
+                <rect id="box-it" x="127" y="0" width="106" height="58" rx="2" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.5" />
+                <text id="txt-it" x="180" y="25" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-surface)">قيادة التقنية</text>
+                <text id="sub-it" x="180" y="44" text-anchor="middle" font-size="10.5" fill="var(--on-surface-variant)">تقديم مدخلات</text>
+
+                <rect id="box-bu" x="254" y="0" width="106" height="58" rx="2" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.5" />
+                <text id="txt-bu" x="307" y="25" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-surface)">وحدات الأعمال</text>
+                <text id="sub-bu" x="307" y="44" text-anchor="middle" font-size="10.5" fill="var(--on-surface-variant)">تقديم مدخلات</text>
+              </g>
+
+              <rect x="30" y="178" width="360" height="46" rx="2" fill="var(--surface-container)" />
+              <text id="arch-svg-caption" x="210" y="205" text-anchor="middle" font-size="12" font-weight="600" fill="var(--primary)">القرار مركزي لدى التنفيذيين لضمان توحيد الأولويات المالية</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Anchor 2B: Contingency Factors Simulator -->
+      <div class="interactive-panel">
+        <div class="panel-header">
+          <h3>محلل العوامل الظرفية (<bdi dir="ltr">Contingency Factors</bdi>): صمّم مصفوفة القرار لمؤسستك</h3>
+          <span class="stamp-tag positive">أبحاث التوافق الظرفي</span>
+        </div>
+        <p style="margin:0; color:var(--on-surface-variant);">
+          تؤكد البحوث الأكاديمية (مثل دراسات براون وماغيل، وسامبامورثي وزمود) أن فعالية نموذج الحوكمة تتأثر مباشرة بأربعة عوامل ظرفية رئيسية. عدّل المعطيات التالية لترى كيف يتغير التوزيع الأمثل لصلاحيات القرار عبر المجالات الخمسة:
+        </p>
+
+        <div class="controls-grid">
+          <div class="field-group">
+            <label for="cf-size">1. حجم المؤسسة وتعقيدها</label>
+            <select id="cf-size" class="charter-select" onchange="updateContingencyMatrix()">
+              <option value="small">صغيرة / متوسطة (بنية محدودة)</option>
+              <option value="medium" selected>متوسطة إلى كبيرة (عديدة الأقسام)</option>
+              <option value="enterprise">مؤسسة كبرى متعددة الفروع والدول</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="cf-strategy">2. الاستراتيجية التنافسية</label>
+            <select id="cf-strategy" class="charter-select" onchange="updateContingencyMatrix()">
+              <option value="efficiency">خفض التكلفة والتميز التشغيلي</option>
+              <option value="balanced" selected>توازن بين الكفاءة والابتكار</option>
+              <option value="innovation">الريادة بالابتكار وسرعة الطرح</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="cf-structure">3. الهيكل التنظيمي السائد</label>
+            <select id="cf-structure" class="charter-select" onchange="updateContingencyMatrix()">
+              <option value="centralized">مركزي موحد</option>
+              <option value="hybrid" selected>هجين / مصفوفي</option>
+              <option value="decentralized">لامركزي متعدد الوحدات المستقلة</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="cf-reg">4. التنظيم والبيئة الرقابية</label>
+            <select id="cf-reg" class="charter-select" onchange="updateContingencyMatrix()">
+              <option value="high">تنظيم صارم (بنوك، صحة، طاقة)</option>
+              <option value="moderate" selected>متطلبات امتثال قياسية</option>
+              <option value="agile">بيئة ديناميكية مرنة التنظيم</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="detail-box positive-accent" id="cf-summary-banner" aria-live="polite">
+          <strong id="cf-profile-title">التوصية الظرفية العامة: نموذج هجين يوازن بين التوحيد المعماري ومرونة وحدات الأعمال</strong>
+          <span id="cf-profile-note">في المؤسسات المصفوفية متوسطة الحجم ذات التوجه المتوازن، يوصى بالثنائية التقنية-التجارية للمبادئ والاحتياجات، مع ملكية تقنية للمعمارية والبنية التحتية.</span>
+        </div>
+
+        <div class="table-scroll">
+          <table class="charter-table" aria-label="توصيات مصفوفة القرار حسب العوامل الظرفية">
+            <thead>
+              <tr>
+                <th>مجال القرار</th>
+                <th>النموذج المقترح لصاحب القرار</th>
+                <th>مبرر الاختيار الظرفي</th>
+              </tr>
+            </thead>
+            <tbody id="cf-table-body">
+              <!-- Populated by JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: Implementation Mechanisms (Structures, Processes, Relational) -->
+    <section id="sec-mechanisms" class="narrative-section reveal-item">
+      <div class="section-head">
+        <div class="section-kicker">
+          <span class="section-index">03</span>
+          <span>آليات التنفيذ الناجحة والتكامل الثلاثي</span>
+        </div>
+        <h2>تنجح حوكمة <bdi dir="ltr">EGIT</bdi> حين تتكامل الهياكل الرسمية والعمليات القياسية مع روابط التواصل الفعالة بين الأقسام</h2>
+        <p class="section-standfirst">
+          استناداً إلى إطار دي هايس وفان غريمبيرغن (<bdi dir="ltr">De Haes &amp; Van Grembergen</bdi>)، لا تكفي اللجان واللوائح وحدها ما لم تدعمها علاقات تواصل حيّة تبني الثقة والفهم المشترك.
+        </p>
+      </div>
+
+      <div class="editorial-split-wide">
+        <!-- Interactive Anchor 3A: Triangle Pillar Explorer -->
+        <div class="interactive-panel">
+          <div class="panel-header">
+            <h3>ركائز التنفيذ الثلاث: استكشف الآليات العملية</h3>
+            <span class="stamp-tag">انقر على أي ركيزة</span>
+          </div>
+
+          <div class="viz-frame">
+            <svg viewBox="0 0 420 260" role="img" aria-label="مثلث التكامل بين الهياكل والعمليات وآليات العلاقات">
+              <!-- Triangle edges -->
+              <polygon points="210,36 72,216 348,216" fill="var(--surface-container)" fill-opacity="0.45" stroke="var(--outline)" stroke-width="2" />
+              <!-- Center hub -->
+              <circle cx="210" cy="152" r="40" fill="var(--primary)" stroke="var(--outline)" stroke-width="2" />
+              <text x="210" y="148" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--on-primary)">مواءمة</text>
+              <text x="210" y="165" text-anchor="middle" font-size="11" fill="var(--title-brass-ink)">الأعمال والتقنية</text>
+
+              <!-- Node 1: Structures -->
+              <g id="tri-node-structures" style="cursor:pointer" onclick="selectPillar('structures')">
+                <rect x="130" y="14" width="160" height="44" rx="2" fill="var(--primary)" stroke="var(--outline)" stroke-width="2" />
+                <text x="210" y="41" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-primary)">الهياكل التنظيمية</text>
+              </g>
+
+              <!-- Node 2: Processes -->
+              <g id="tri-node-processes" style="cursor:pointer" onclick="selectPillar('processes')">
+                <rect x="16" y="196" width="150" height="44" rx="2" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="1.5" />
+                <text x="91" y="223" text-anchor="middle" font-size="13" font-weight="700" fill="var(--primary)">العمليات التشغيلية</text>
+              </g>
+
+              <!-- Node 3: Relational -->
+              <g id="tri-node-relational" style="cursor:pointer" onclick="selectPillar('relational')">
+                <rect x="254" y="196" width="150" height="44" rx="2" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="1.5" />
+                <text x="329" y="223" text-anchor="middle" font-size="13" font-weight="700" fill="var(--primary)">آليات العلاقات</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="btn-row" role="group" aria-label="اختيار ركيزة التنفيذ">
+            <button type="button" class="btn-choice" id="pil-btn-structures" onclick="selectPillar('structures')" aria-pressed="true">1. الهياكل التنظيمية</button>
+            <button type="button" class="btn-choice" id="pil-btn-processes" onclick="selectPillar('processes')" aria-pressed="false">2. العمليات التشغيلية</button>
+            <button type="button" class="btn-choice" id="pil-btn-relational" onclick="selectPillar('relational')" aria-pressed="false">3. آليات التواصل والعلاقات</button>
+          </div>
+
+          <div class="detail-box" id="pillar-detail" aria-live="polite">
+            <h4 class="panel-title" id="pillar-title" style="margin:0;">الهياكل التنظيمية (<bdi dir="ltr">Structures</bdi>)</h4>
+            <p id="pillar-desc" style="margin:0;">
+              تحدد الأدوار والمسؤوليات الرسمية واللجان التي تربط إدارة الأعمال بقادة التقنية لضمان قنوات قرار شرعية ومحددة الصلاحيات.
+            </p>
+            <ul class="ruled-list" id="pillar-list">
+              <!-- Populated by JS -->
+            </ul>
+          </div>
+        </div>
+
+        <!-- Interactive Anchor 3B: Balance & Maturity Gap Lab -->
+        <div class="interactive-panel">
+          <div class="panel-header">
+            <h3>مختبر توازن التنفيذ: اختبر تكامل الركائز</h3>
+            <span class="stamp-tag positive">تشخيص فوري</span>
+          </div>
+          <p style="margin:0; color:var(--on-surface-variant);">
+            اضبط مستوى النضج الفعلي لكل ركيزة في المؤسسة (من 1 إلى 5) لملاحظة كيف يؤثر الاختلال بين الهياكل والعمليات والتواصل البشري على فعالية الحوكمة:
+          </p>
+
+          <div>
+            <div class="slider-row">
+              <div class="slider-header">
+                <label for="sl-struct">نضج الهياكل واللجان (<bdi dir="ltr">Structures</bdi>)</label>
+                <span class="slider-val" id="val-struct">4 / 5</span>
+              </div>
+              <input type="range" id="sl-struct" min="1" max="5" step="1" value="4" oninput="updateBalanceFromStruct(this.value)">
+            </div>
+            <div class="slider-row">
+              <div class="slider-header">
+                <label for="sl-proc">نضج العمليات والمؤشرات (<bdi dir="ltr">Processes</bdi>)</label>
+                <span class="slider-val" id="val-proc">4 / 5</span>
+              </div>
+              <input type="range" id="sl-proc" min="1" max="5" step="1" value="4" oninput="updateBalanceFromProc(this.value)">
+            </div>
+            <div class="slider-row">
+              <div class="slider-header">
+                <label for="sl-rel">قوة العلاقات والتواصل (<bdi dir="ltr">Relational</bdi>)</label>
+                <span class="slider-val" id="val-rel">2 / 5</span>
+              </div>
+              <input type="range" id="sl-rel" min="1" max="5" step="1" value="2" oninput="updateBalanceFromRel(this.value)">
+            </div>
+          </div>
+
+          <div class="detail-box warning-accent" id="balance-diagnosis" aria-live="polite">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm); flex-wrap:wrap;">
+              <strong id="diag-headline">حوكمة ورقية معزولة: فجوة في التواصل البشري</strong>
+              <span class="stamp-tag" id="diag-score-tag">مؤشر التوازن: 67%</span>
+            </div>
+            <p id="diag-text" style="margin:0;">
+              تمتلك المؤسسة لجاناً وسياسات وإجراءات متقدمة، لكن ضعف التواصل المباشر والثقة المتبادلة بين إدارات الأعمال وفريق التقنية يحوّل الاجتماعات إلى تقارير شكلية وبطء في التنفيذ.
+            </p>
+            <div style="font-size:var(--label-size); font-weight:600; color:var(--primary);" id="diag-action">
+              الإجراء الموصى به: تفعيل التناوب الوظيفي، تعيين منسقي أعمال وتقنية (<bdi dir="ltr">BRMs</bdi>)، وإقامة جلسات تخطيط مشتركة بلغة أعمال واضحة.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: Barriers & Flexible Size-Contingent Approach -->
+    <section id="sec-barriers" class="narrative-section reveal-item">
+      <div class="section-head">
+        <div class="section-kicker">
+          <span class="section-index">04</span>
+          <span>عوائق التطبيق العملي والمقاربة المرنة</span>
+        </div>
+        <h2>الحوكمة الجامدة تتحول إلى عائق إداري؛ والنجاح العملي يتطلب تكييف الإطار مع حجم المؤسسة وقدرتها</h2>
+        <p class="section-standfirst">
+          تصطدم مشاريع <bdi dir="ltr">EGIT</bdi> غالباً بعقبات تنظيمية وتقنية متجذرة، مما يجعل تبني مقاربة مرنة متدرجة (<bdi dir="ltr">Tailored &amp; Agile Approach</bdi>) شرطاً لبقائها وفاعليتها.
+        </p>
+      </div>
+
+      <!-- Interactive Anchor 4A: Filterable Barriers Grid -->
+      <div class="interactive-panel">
+        <div class="panel-header">
+          <h3>خريطة العوائق الإدارية والتقنية وسبل معالجتها</h3>
+          <div class="btn-row" role="group" aria-label="تصفية العوائق">
+            <button type="button" class="btn-secondary" id="bar-filter-all" onclick="filterBarriers('all')" aria-pressed="true">جميع العوائق (6)</button>
+            <button type="button" class="btn-secondary" id="bar-filter-admin" onclick="filterBarriers('admin')" aria-pressed="false">إدارية وتنظيمية (3)</button>
+            <button type="button" class="btn-secondary" id="bar-filter-tech" onclick="filterBarriers('tech')" aria-pressed="false">تقنية وتشغيلية (3)</button>
+          </div>
+        </div>
+
+        <div class="card-grid" id="barriers-grid">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Interactive Anchor 4B: Flexible Approach Comparator by Organization Size -->
+      <div class="interactive-panel">
+        <div class="panel-header">
+          <h3>مقارن المقاربة المرنة: كيف تتكيف الحوكمة مع حجم المؤسسة؟</h3>
+          <span class="stamp-tag positive">المرونة حسب الحجم والاحتياج</span>
+        </div>
+        <p style="margin:0; color:var(--on-surface-variant);">
+          نسخ لجان وإجراءات الشركات متعددة الجنسيات داخل شركة صغيرة يخنق المرونة والابتكار، بينما يؤدي غياب الضوابط في المؤسسات الكبرى إلى فوضى ومخاطر جسيمة. قارن المقاربة الموصى بها حسب حجم المؤسسة:
+        </p>
+
+        <div class="btn-row" role="group" aria-label="اختر حجم المؤسسة للمقارنة">
+          <button type="button" class="btn-choice" id="size-btn-sme" onclick="selectOrgSize('sme')" aria-pressed="true">شركة صغيرة أو ناشئة</button>
+          <button type="button" class="btn-choice" id="size-btn-mid" onclick="selectOrgSize('mid')" aria-pressed="false">مؤسسة متوسطة نامية</button>
+          <button type="button" class="btn-choice" id="size-btn-large" onclick="selectOrgSize('large')" aria-pressed="false">مؤسسة كبرى متعددة الفروع</button>
+        </div>
+
+        <div class="card-wrapper">
+          <div class="card-inner split-ready" id="size-comparison-body" aria-live="polite">
+            <div class="detail-box positive-accent">
+              <span class="stamp-tag positive" id="size-badge">حوكمة خفيفة وسريعة الاستجابة</span>
+              <h4 class="panel-title" id="size-title" style="margin:0;">الشركات الصغيرة والناشئة (<bdi dir="ltr">SMEs</bdi>)</h4>
+              <ul class="ruled-list">
+                <li><span class="list-term">الهياكل واللجان:</span> <span id="size-struct">لا حاجة للجان معقدة؛ يكفي اجتماع أسبوعي مباشر بين المؤسسين ومسؤول التقنية.</span></li>
+                <li><span class="list-term">العمليات والسياسات:</span> <span id="size-proc">ميثاق عمل مختصر وقائمة أولويات ربع سنوية تركز على التدفق النقدي والأمن الأساسي.</span></li>
+                <li><span class="list-term">التواصل والعلاقات:</span> <span id="size-rel">العمل في فرق مشتركة مباشرة وتداخل يومي دون طبقات إدارية وسيطة.</span></li>
+              </ul>
+            </div>
+
+            <div class="aside-note">
+              <h4 class="aside-note-title">الموازنة الحرجة والخطر الواجب تجنبه</h4>
+              <p id="size-balance" style="margin:0;">
+                الهدف هنا حماية سرعة الابتكار وتقليص التكلفة الإدارية مع ضمان عدم التفرد بقرارات البنية السحابية أو الأمن السيبراني.
+              </p>
+              <div class="detail-box error-accent" style="margin-top:var(--space-sm);">
+                <strong style="color:var(--error);">الخطر الشائع:</strong>
+                <span id="size-pitfall">فرض وثائق <bdi dir="ltr">COBIT</bdi> الكاملة حرفياً مما يستهلك وقت الفريق الصغير في كتابة تقارير بدلاً من تطوير المنتج.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: Core Principles for Resource Efficiency & Transparency -->
+    <section id="sec-principles" class="narrative-section reveal-item">
+      <div class="section-head">
+        <div class="section-kicker">
+          <span class="section-index">05</span>
+          <span>المبادئ الأساسية وإدارة الموارد بشفافية</span>
+        </div>
+        <h2>المبادئ الستة ودورة التقييم والتوجيه والمراقبة تضمن توجيه الموارد التقنية بكفاءة ومساءلة كاملة</h2>
+        <p class="section-standfirst">
+          تُترجم حوكمة <bdi dir="ltr">EGIT</bdi> من خلال ستة مبادئ قياسية عالمية (<bdi dir="ltr">ISO/IEC 38500</bdi>) ومرتكزات <bdi dir="ltr">COBIT</bdi> لتنظيم دورة حياة الموارد التقنية وربط كل ريال يُنفق بعائد استراتيجي واضح.
+        </p>
+      </div>
+
+      <!-- Interactive Anchor 5A: 6 Principles + EDM Loop -->
+      <div class="interactive-panel">
+        <div class="panel-header">
+          <h3>مستكشف المبادئ الستة عبر دورة التقييم والتوجيه والمراقبة (<bdi dir="ltr">EDM</bdi>)</h3>
+          <span class="stamp-tag">اختر مبدأً لعرض تطبيقه العملي</span>
+        </div>
+
+        <div class="btn-row" role="group" aria-label="المبادئ الستة لحوكمة تكنولوجيا المعلومات">
+          <button type="button" class="btn-choice" id="prin-btn-resp" onclick="selectPrinciple('resp')" aria-pressed="true">1. المسؤولية (<bdi dir="ltr">Responsibility</bdi>)</button>
+          <button type="button" class="btn-choice" id="prin-btn-strat" onclick="selectPrinciple('strat')" aria-pressed="false">2. الاستراتيجية (<bdi dir="ltr">Strategy</bdi>)</button>
+          <button type="button" class="btn-choice" id="prin-btn-acq" onclick="selectPrinciple('acq')" aria-pressed="false">3. الاستحواذ (<bdi dir="ltr">Acquisition</bdi>)</button>
+          <button type="button" class="btn-choice" id="prin-btn-perf" onclick="selectPrinciple('perf')" aria-pressed="false">4. الأداء (<bdi dir="ltr">Performance</bdi>)</button>
+          <button type="button" class="btn-choice" id="prin-btn-conf" onclick="selectPrinciple('conf')" aria-pressed="false">5. الامتثال (<bdi dir="ltr">Conformance</bdi>)</button>
+          <button type="button" class="btn-choice" id="prin-btn-human" onclick="selectPrinciple('human')" aria-pressed="false">6. السلوك البشري (<bdi dir="ltr">Human Behavior</bdi>)</button>
+        </div>
+
+        <div class="editorial-split">
+          <div class="viz-frame">
+            <svg viewBox="0 0 420 250" role="img" aria-label="دورة التقييم والتوجيه والمراقبة EDM المرتبطة بالمبدأ المحدد">
+              <!-- Outer EDM cycle arrows -->
+              <rect x="30" y="24" width="360" height="48" rx="2" fill="var(--primary)" stroke="var(--outline)" stroke-width="2" />
+              <text x="210" y="53" text-anchor="middle" font-size="13" font-weight="700" fill="var(--on-primary)">مجلس الإدارة والإدارة التنفيذية</text>
+
+              <g transform="translate(30, 102)">
+                <rect x="0" y="0" width="108" height="62" rx="2" fill="var(--surface-container-low)" stroke="var(--data-1)" stroke-width="2" />
+                <text x="54" y="26" text-anchor="middle" font-size="13" font-weight="700" fill="var(--primary)">التقييم</text>
+                <text x="54" y="45" text-anchor="middle" font-size="10.5" fill="var(--tertiary)">Evaluate</text>
+
+                <path d="M 112 31 L 126 31" stroke="var(--outline)" stroke-width="2" />
+
+                <rect x="128" y="0" width="108" height="62" rx="2" fill="var(--surface-container-low)" stroke="var(--data-2)" stroke-width="2" />
+                <text x="182" y="26" text-anchor="middle" font-size="13" font-weight="700" fill="var(--primary)">التوجيه</text>
+                <text x="182" y="45" text-anchor="middle" font-size="10.5" fill="var(--tertiary)">Direct</text>
+
+                <path d="M 240 31 L 254 31" stroke="var(--outline)" stroke-width="2" />
+
+                <rect x="256" y="0" width="108" height="62" rx="2" fill="var(--surface-container-low)" stroke="var(--data-3)" stroke-width="2" />
+                <text x="310" y="26" text-anchor="middle" font-size="13" font-weight="700" fill="var(--primary)">المراقبة</text>
+                <text x="310" y="45" text-anchor="middle" font-size="10.5" fill="var(--secondary)">Monitor</text>
+              </g>
+
+              <rect x="30" y="190" width="360" height="40" rx="2" fill="var(--surface-container)" stroke="var(--outline-variant)" />
+              <text id="edm-principle-label" x="210" y="214" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--primary)">تطبيق مبدأ المسؤولية على إدارة الموارد التقنية</text>
+            </svg>
+          </div>
+
+          <div class="detail-box" id="principle-detail" aria-live="polite">
+            <h4 class="panel-title" id="prin-title" style="margin:0;">1. مبدأ المسؤولية (<bdi dir="ltr">Responsibility</bdi>)</h4>
+            <p id="prin-core" style="margin:0;">
+              يجب أن يفهم الأفراد والمجموعات داخل المؤسسة مسؤولياتهم تجاه العرض والطلب على تكنولوجيا المعلومات، مع منح من يتحمل المسؤولية الصلاحية الكافية لتنفيذها.
+            </p>
+            <ul class="ruled-list">
+              <li><span class="list-term">في مرحلة التقييم (<bdi dir="ltr">Evaluate</bdi>):</span> <span id="prin-eval">مراجعة وضوح توصيف الأدوار وتحديد أي تداخل أو فراغ في مساءلة الأنظمة الحرجة.</span></li>
+              <li><span class="list-term">في مرحلة التوجيه (<bdi dir="ltr">Direct</bdi>):</span> <span id="prin-dir">إصدار ميثاق صلاحيات ومصفوفة <bdi dir="ltr">RACI</bdi> معتمدة تربط القرارات بأصحابها.</span></li>
+              <li><span class="list-term">في مرحلة المراقبة (<bdi dir="ltr">Monitor</bdi>):</span> <span id="prin-mon">التحقق الدوري من التزام الملاك والمسؤولين بتنفيذ صلاحياتهم ومحاسبة التجاوزات.</span></li>
+              <li><span class="list-term">الأثر على الشفافية والكفاءة:</span> <span id="prin-impact">يلغي تضارب الصلاحيات والتهرب من المسؤولية عند تعثر المشاريع التقنية.</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Resource Efficiency & Transparency Table -->
+      <div class="interactive-panel">
+        <div class="panel-header">
+          <h3>مصفوفة إدارة الموارد التقنية بكفاءة وشفافية (<bdi dir="ltr">IT Resource Governance</bdi>)</h3>
+          <span class="stamp-tag positive">الأصول الأربعة في إطار <bdi dir="ltr">COBIT</bdi></span>
+        </div>
+        <div class="table-scroll">
+          <table class="charter-table" aria-label="حوكمة الموارد التقنية الأربعة">
+            <thead>
+              <tr>
+                <th>المورد التقني</th>
+                <th>هدف الكفاءة في الحوكمة</th>
+                <th>مؤشر الشفافية والمساءلة</th>
+                <th>المواءمة الاستراتيجية المطلوبة</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>الأفراد والمهارات</strong></td>
+                <td>تطوير الكفاءات التقنية والقيادية وسد فجوات المهارات المستقبلية.</td>
+                <td>نسبة التغطية الوظيفية للأدوار الحرجة وخطط التعاقب.</td>
+                <td>ربط خطط التدريب والتوظيف بخارطة التحول الرقمي للمؤسسة.</td>
+              </tr>
+              <tr>
+                <td><strong>التطبيقات والأنظمة</strong></td>
+                <td>تعظيم الاستفادة من البرمجيات الحالية ومنع التكرار والتشتت.</td>
+                <td>معدل استخدام الرخص والعائد المحقق مقابل تكلفة الملكية (<bdi dir="ltr">TCO</bdi>).</td>
+                <td>تحديث أو إيقاف الأنظمة وفق قيمتها المضافة لعمليات الأعمال.</td>
+              </tr>
+              <tr>
+                <td><strong>المعلومات والبيانات</strong></td>
+                <td>ضمان دقة البيانات وتوافرها وأمنها بوصفها أصلاً استراتيجياً.</td>
+                <td>مؤشرات جودة البيانات، والامتثال لخصوصية وحماية المعلومات.</td>
+                <td>تحويل البيانات التشغيلية إلى تقارير ذكاء أعمال تدعم القرار التنفيذي.</td>
+              </tr>
+              <tr>
+                <td><strong>البنية التحتية والتسهيلات</strong></td>
+                <td>تشغيل الخوادم والشبكات والسحابة بأعلى موثوقية وتكلفة مثلى.</td>
+                <td>نسبة التوافر (<bdi dir="ltr">SLA</bdi>) وكفاءة الإنفاق السحابي واستهلاك الطاقة.</td>
+                <td>ضمان مرونة البنية وقدرتها على التوسع عند إطلاق خدمات جديدة.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- COBIT 5 Core Enablers Summary Cards -->
+      <div class="aside-note">
+        <h3 class="aside-note-title">المرتكزات الخمسة الشاملة لحوكمة المؤسسة لتقنية المعلومات (<bdi dir="ltr">COBIT Principles</bdi>)</h3>
+        <div class="card-grid">
+          <div class="compare-box highlight">
+            <span class="num-cell" style="color:var(--tertiary);">01</span>
+            <div class="list-term">تلبية احتياجات أصحاب المصلحة</div>
+            <p style="margin:0;">الموازنة المستمرة بين تحقيق الفوائد، وتحسين المخاطر، واستخدام الموارد بكفاءة.</p>
+          </div>
+          <div class="compare-box highlight">
+            <span class="num-cell" style="color:var(--tertiary);">02</span>
+            <div class="list-term">تغطية المؤسسة من البداية للنهاية</div>
+            <p style="margin:0;">دمج حوكمة تقنية المعلومات في حوكمة الشركة الشاملة دون عزلها في قسم واحد.</p>
+          </div>
+          <div class="compare-box highlight">
+            <span class="num-cell" style="color:var(--tertiary);">03</span>
+            <div class="list-term">تطبيق إطار متكامل وموحد</div>
+            <p style="margin:0;">ربط المعايير المختلفة مثل <bdi dir="ltr">ISO 38500</bdi> و<bdi dir="ltr">ITIL</bdi> تحت مظلة لغة حوكمية واحدة.</p>
+          </div>
+          <div class="compare-box highlight">
+            <span class="num-cell" style="color:var(--tertiary);">04</span>
+            <div class="list-term">التمكين الشامل (<bdi dir="ltr">Holistic Approach</bdi>)</div>
+            <p style="margin:0;">مراعاة السياسات، والثقافة، والهياكل، والعمليات، والمهارات معاً كمنظومة متفاعلة.</p>
+          </div>
+          <div class="compare-box highlight">
+            <span class="num-cell" style="color:var(--tertiary);">05</span>
+            <div class="list-term">الفصل الواضح بين الحوكمة والإدارة</div>
+            <p style="margin:0;">مجلس الإدارة يقيّم ويوجه ويراقب، والإدارة التنفيذية تخطط وتبني وتنفذ.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="charter-footer">
+    <div class="charter-footer-inner">
+      <strong>مرجعية المحتوى العلمي</strong>
+      <span>
+        أُعدّ هذا الدليل التفاعلي استناداً إلى موضوعات المحاضرة الرابعة في حوكمة تكنولوجيا المعلومات المؤسسية (<bdi dir="ltr">ITG LEC04</bdi>)، والأطر والأدبيات الأكاديمية المعتمدة في المجال: مصفوفة صلاحيات القرار لويل وروس (<bdi dir="ltr">Weill &amp; Ross</bdi>)، ودراسات العوامل الظرفية، وإطار التنفيذ الثلاثي لدي هايس وفان غريمبيرغن (<bdi dir="ltr">De Haes &amp; Van Grembergen</bdi>)، ومعايير <bdi dir="ltr">ISO/IEC 38500</bdi> و<bdi dir="ltr">COBIT</bdi>.
+      </span>
+    </div>
+  </footer>
+
+  <script>
+    /* Data Stores using backtick template literals */
+    const evolutionStages = [
+      {
+        tag: `المرحلة الأولى · عصر الأتمتة`,
+        title: `أتمتة العمليات والدعم الفني`,
+        desc: `تُعامل التقنية هنا بوصفها أداة خلفية لتسريع المهام الروتينية وتقليل الأخطاء اليدوية في المحاسبة والسجلات. ينحصر القرار داخل قسم تقنية المعلومات بناءً على طلبات تشغيلية متفرقة.`,
+        view: `مركز تكلفة يجب ضبط نفقاته إلى الحد الأدنى.`,
+        owner: `مسؤول تقنية المعلومات بصلاحيات تنفيذية ضيقة.`,
+        kpi: `استقرار التشغيل وتوافر الأجهزة بأقل تكلفة ممكنة.`
+      },
+      {
+        tag: `المرحلة الثانية · عصر النظم`,
+        title: `نظم المعلومات الإدارية والتقارير`,
+        desc: `بدأت المؤسسات في بناء قواعد بيانات مركزية وتطبيقات موارد مؤسسية (<bdi dir="ltr">ERP</bdi>) لتوحيد المعلومات ودعم القرارات الإدارية، مع ظهور الحاجة لتنسيق أولي بين الأقسام.`,
+        view: `خدمة مساندة ضرورية لرفع إنتاجية الإدارات.`,
+        owner: `إدارة تقنية المعلومات بالتشاور المحدود مع مديري الإدارات.`,
+        kpi: `الالتزام بمواعيد تسليم الأنظمة ومستوى رضا المستخدم الداخلي.`
+      },
+      {
+        tag: `المرحلة الثالثة · عصر المواءمة`,
+        title: `المواءمة الاستراتيجية بين الأعمال والتقنية`,
+        desc: `أدركت القيادات التنفيذية أن المشروعات التقنية تفشل عند انفصالها عن خطط السوق، فظهرت اللجان التوجيهية وإدارة المحافظ لربط الإنفاق التقني بأهداف النمو.`,
+        view: `ممكّن استراتيجي يحسن الكفاءة التنافسية للمؤسسة.`,
+        owner: `لجان مشتركة تجمع مديري الأعمال مع كبير مسؤولي المعلومات (<bdi dir="ltr">CIO</bdi>).`,
+        kpi: `نسبة مساهمة المشاريع التقنية في تحقيق مستهدفات خطة العمل.`
+      },
+      {
+        tag: `المرحلة الرابعة · حوكمة EGIT`,
+        title: `الشريك الاستراتيجي وحوكمة مجلس الإدارة`,
+        desc: `تتحول التكنولوجيا إلى محرك رئيسي لنماذج الأعمال والابتكار الرقمي، وتصبح الحوكمة مسؤولية أصيلة لمجلس الإدارة لضمان تعظيم القيمة وحماية المؤسسة من المخاطر السيبرانية.`,
+        view: `شريك استراتيجي وأصل حاسم يصنع الميزة التنافسية.`,
+        owner: `مجلس الإدارة والإدارة التنفيذية عبر مصفوفة حقوق قرار واضحة.`,
+        kpi: `العائد الاستراتيجي المستدام، مرونة التحول الرقمي، والامتثال الشفاف.`
+      }
+    ];
+
+    const archetypesData = {
+      business: {
+        title: `الملكية التجارية (<bdi dir="ltr">Business Monarchy</bdi>)`,
+        tag: `مركزية تنفيذية عالية`,
+        summary: `يتولى كبار المديرين التنفيذيين للأعمال (مثل الرئيس التنفيذي واللجنة التنفيذية) اتخاذ القرارات الاستراتيجية المتعلقة بتقنية المعلومات، مع استشارة قادة التقنية في الجوانب الفنية.`,
+        owners: `الإدارة العليا / لجنة المديرين التنفيذيين للأعمال.`,
+        domains: `مبادئ تقنية المعلومات، الاستثمارات الكبرى وتحديد الأولويات.`,
+        pro: `ضمان توجيه الميزانيات مباشرة نحو الأولويات الاستراتيجية للمؤسسة وتوحيد الرؤية.`,
+        risk: `احتمال إغفال التعقيدات الفنية أو بطء الاستجابة للاحتياجات الميدانية لوحدات الأعمال.`,
+        spectrumWidth: 68,
+        execState: `صاحب القرار`,
+        itState: `تقديم مدخلات`,
+        buState: `تقديم مدخلات`,
+        execActive: true, itActive: false, buActive: false,
+        caption: `القرار مركزي لدى التنفيذيين لضمان توحيد الأولويات المالية`
+      },
+      it: {
+        title: `الملكية التقنية (<bdi dir="ltr">IT Monarchy</bdi>)`,
+        tag: `مركزية تخصصية تقنية`,
+        summary: `يتخذ قادة ومتخصصو تقنية المعلومات القرارات التقنية بشكل مستقل (أو ضمن لجنة معمارية تقنية)، لضمان التوحيد الفني وتقليل تشتت الأنظمة.`,
+        owners: `مدير المعلومات (<bdi dir="ltr">CIO</bdi>) ومجلس معماريي تقنية المعلومات.`,
+        domains: `البنية المعمارية التقنية (<bdi dir="ltr">IT Architecture</bdi>)، البنية التحتية المشتركة.`,
+        pro: `تماسك فني عالٍ، توحيد المعايير الأمنية، واستفادة قصوى من وفورات الحجم في البنية التحتية.`,
+        risk: `خطر انعزال قسم التقنية عن أولويات السوق أو فرض حلول معقدة لا تلائم المستخدمين.`,
+        spectrumWidth: 120,
+        execState: `اعتماد الميزانية`,
+        itState: `صاحب القرار`,
+        buState: `تقديم مدخلات`,
+        execActive: false, itActive: true, buActive: false,
+        caption: `صلاحية القرار بيد قادة التقنية لصون التماسك المعماري والأمني`
+      },
+      feudal: {
+        title: `النموذج الإقطاعي (<bdi dir="ltr">Feudal</bdi>)`,
+        tag: `لامركزية لوحدات الأعمال`,
+        summary: `تتخذ كل وحدة أعمال أو فرع مستقل قراراته التقنية الخاصة بناءً على أهدافه الربحية أو التشغيلية، دون التزام صارم بمعايير مركزية موحدة.`,
+        owners: `قادة وحدات الأعمال أو المديرون الإقليميون بشكل منفرد.`,
+        domains: `قد يظهر في احتياجات التطبيقات المحلية داخل التكتلات التجارية المتنوعة جداً.`,
+        pro: `سرعة استثنائية في الاستجابة لمتطلبات كل وحدة عمل وخصوصية سوقها المحلي.`,
+        risk: `تكرار الأنظمة وارتفاع التكاليف، وصعوبة تبادل البيانات الموحدة على مستوى المجموعة.`,
+        spectrumWidth: 280,
+        execState: `رقابة مالية عامة`,
+        itState: `دعم محلي محدود`,
+        buState: `صاحب القرار`,
+        execActive: false, itActive: false, buActive: true,
+        caption: `استقلالية شبه كاملة لوحدات الأعمال في تحديد تطبيقاتها وأنظمتها`
+      },
+      federal: {
+        title: `النموذج الفيدرالي (<bdi dir="ltr">Federal</bdi>)`,
+        tag: `حوكمة هجينة تشاركية`,
+        summary: `نموذج تفاوضي متوازن يجمع بين ممثلي المركز التنفيذي وممثلي وحدات الأعمال (مع مشاركة تقنية المعلومات أو بدونه) للوصول إلى قرارات تخدم الكل والجزء معاً.`,
+        owners: `تمثيل مشترك من الإدارة المركزية وقادة وحدات الأعمال وقيادة <bdi dir="ltr">IT</bdi>.`,
+        domains: `احتياجات تطبيقات الأعمال، المبادئ العامة، وأولويات الاستثمار المشترك.`,
+        pro: `يحقق أفضل توازن بين وفورات الحجم المركزية والمرونة المحلية لوحدات الأعمال.`,
+        risk: `يعد من أصعب النماذج إدارةً وقد يبطئ القرار إذا لم تتوافر آليات تواصل وحسم واضحة.`,
+        spectrumWidth: 195,
+        execState: `شريك بالقرار`,
+        itState: `تيسير ومشاركة`,
+        buState: `شريك بالقرار`,
+        execActive: true, itActive: false, buActive: true,
+        caption: `توافق تشاركي بين المركز ووحدات الأعمال لموازنة التوحيد والمرونة`
+      },
+      duopoly: {
+        title: `الثنائية التقنية-التجارية (<bdi dir="ltr">IT Duopoly</bdi>)`,
+        tag: `شراكة ثنائية مركّزة`,
+        summary: `اتفاق ثنائي مباشر يجمع قادة تقنية المعلومات مع طرف واحد من الأعمال (إما الإدارة التنفيذية المركزية أو قادة الوحدات) لصنع القرارات بالاتفاق المشترك.`,
+        owners: `قيادة تقنية المعلومات + مجموعة واحدة من قيادات الأعمال.`,
+        domains: `البنية المعمارية، احتياجات تطبيقات الأعمال، ومبادئ <bdi dir="ltr">IT</bdi>.`,
+        pro: `يبني شراكة قوية ويمنع القرارات الأحادية مع الحفاظ على سرعة تفوق النموذج الفيدرالي.`,
+        risk: `قد تشعر وحدات الأعمال غير الممثلة في الثنائية بالتهميش إذا غابت الشفافية.`,
+        spectrumWidth: 165,
+        execState: `شريك (في النمط 1)`,
+        itState: `شريك أساسي`,
+        buState: `شريك (في النمط 2)`,
+        execActive: false, itActive: true, buActive: true,
+        caption: `شراكة ثنائية مباشرة بين قيادة التقنية وقيادة الأعمال`
+      },
+      anarchy: {
+        title: `النموذج الفوضوي / الفردي (<bdi dir="ltr">Anarchy</bdi>)`,
+        tag: `استقلالية فردية عالية المخاطر`,
+        summary: `يتخذ كل فرد أو فريق صغير قرارات شراء واستخدام التقنية بنفسه دون تنسيق مؤسسي. نادر الاعتماد رسمياً، وقد يظهر مؤقتاً في فرق البحث والابتكار الجذري.`,
+        owners: `الأفراد أو المجموعات الصغيرة بصورة مستقلة.`,
+        domains: `التجارب البحثية المعزولة جداً (غير مناسب لأنظمة المؤسسة الأساسية).`,
+        pro: `مرونة قصوى في التجريب الفردي السريع دون أي قيود إدارية.`,
+        risk: `ثغرات أمنية خطيرة، ظاهرة تقنية الظل (<bdi dir="ltr">Shadow IT</bdi>)، وهدر مالي كبير.`,
+        spectrumWidth: 345,
+        execState: `دون تدخل`,
+        itState: `دون سيطرة`,
+        buState: `قرارات فردية`,
+        execActive: false, itActive: false, buActive: false,
+        caption: `غياب الضبط المؤسسي يرفع مخاطر الأمن السيبراني وتضاعف التكاليف`
+      }
+    };
+
+    const pillarsData = {
+      structures: {
+        title: `الهياكل التنظيمية (<bdi dir="ltr">Structures</bdi>)`,
+        desc: `تحدد الأدوار والمسؤوليات الرسمية واللجان التي تربط إدارة الأعمال بقادة التقنية لضمان قنوات قرار شرعية ومحددة الصلاحيات.`,
+        items: [
+          { term: `لجنة استراتيجية تقنية المعلومات بمجلس الإدارة`, text: `تضمن بقاء قضايا المخاطر والعائد الرقمي على أجندة مجلس الإدارة بصفة دورية.` },
+          { term: `اللجنة التوجيهية لتقنية المعلومات (<bdi dir="ltr">IT Steering Committee</bdi>)`, text: `تضم كبار مديري الأعمال والتقنية للمصادقة على الأولويات وتوزيع الميزانيات وحل التعارضات.` },
+          { term: `عضوية <bdi dir="ltr">CIO</bdi> في اللجنة التنفيذية`, text: `تمكّن قائد التقنية من المشاركة في صياغة استراتيجية الشركة منذ لحظتها الأولى.` },
+          { term: `مكتب إدارة المشاريع (<bdi dir="ltr">PMO</bdi>) ولجان المعمارية`, text: `تضمن انضباط تنفيذ المشاريع التقنية والتزامها بالمعايير الهندسية المعتمدة.` }
+        ]
+      },
+      processes: {
+        title: `العمليات التشغيلية (<bdi dir="ltr">Processes</bdi>)`,
+        desc: `تمثل الأساليب والمنهجيات والأدوات النظامية التي تُتخذ عبرها القرارات الاستراتيجية وتُراقب بها نتائج التنفيذ وأداء الأنظمة.`,
+        items: [
+          { term: `التخطيط الاستراتيجي لنظم المعلومات (<bdi dir="ltr">SISP</bdi>)`, text: `عملية دورية لترجمة أهداف العمل طويلة الأمد إلى خارطة طريق تقنية واضحة.` },
+          { term: `بطاقة الأداء المتوازن لتقنية المعلومات (<bdi dir="ltr">IT BSC</bdi>)`, text: `قياس القيمة المؤسسية، رضا المستخدمين، التميز التشغيلي، والجاهزية المستقبلية.` },
+          { term: `إدارة المحافظ الاستثمارية ودراسات الجدوى`, text: `تقييم مشاريع التقنية وفق العائد والمخاطر قبل اعتماد التمويل وبعد الإطلاق.` },
+          { term: `أطر <bdi dir="ltr">COBIT</bdi> و<bdi dir="ltr">ITIL</bdi> واتفاقيات <bdi dir="ltr">SLA</bdi>`, text: `توحيد ضوابط الرقابة وإدارة الخدمات ومستويات الأداء المتفق عليها مع الأقسام.` }
+        ]
+      },
+      relational: {
+        title: `آليات التواصل والعلاقات (<bdi dir="ltr">Relational Mechanisms</bdi>)`,
+        desc: `الجسر البشري الأهم في الحوكمة؛ تركز على بناء الشراكة الفكرية واللغة المشتركة بين إدارات الأعمال والتقنية، وهي الحاسمة لاستدامة الحوكمة.`,
+        items: [
+          { term: `التناوب الوظيفي (<bdi dir="ltr">Job Rotation</bdi>)`, text: `تبادل مؤقت للكوادر بين أقسام الأعمال وتقنية المعلومات لبناء فهم متبادل للواقع الميداني.` },
+          { term: `مديرو علاقات الأعمال (<bdi dir="ltr">BRMs</bdi>) والموقع المشترك`, text: `تخصيص وسطاء فهم ومقار عمل مشتركة لتسريع الترجمة بين المتطلبات والحلول.` },
+          { term: `التدريب المشترك واللغة غير التقنية`, text: `تدريب قيادات الأعمال على مخاطر وقيمة التقنية، وتدريب التقنيين على لغة الأعمال والمالية.` },
+          { term: `الحوار التنفيذي المفتوح وبرامج التوعية`, text: `ترسيخ ثقافة الشفافية والمساءلة المشتركة بدلاً من إلقاء اللوم المتبادل عند الأزمات.` }
+        ]
+      }
+    };
+
+    const barriersData = [
+      {
+        cat: `admin`,
+        catLabel: `عائق إداري وتنظيمي`,
+        title: `غياب الرعاية الفاعلة من القيادة العليا`,
+        impact: `يتعامل الموظفون مع الحوكمة بوصفها مبادرة ثانوية تخص قسم التقنية فقط، فتتوقف القرارات عند أول تضارب للمصالح.`,
+        fix: `ربط مؤشرات أداء التنفيذيين بنتائج التحول الرقمي ومشاريع الأعمال الممكّنة تقنياً، وتفعيل لجنة توجيهية عليا.`
+      },
+      {
+        cat: `admin`,
+        catLabel: `عائق إداري وتنظيمي`,
+        title: `مقاومة التغيير وصراع الصلاحيات`,
+        impact: `تخشى بعض الإدارات فقدان استقلاليتها في شراء الأنظمة أو تعديل إجراءاتها، فتظهر ظاهرة تقنية الظل (<bdi dir="ltr">Shadow IT</bdi>).`,
+        fix: `إشراك وحدات الأعمال مبكراً عبر نماذج تشاركية (الثنائية أو الفيدرالية) وتوضيح المنافع المباشرة لها.`
+      },
+      {
+        cat: `admin`,
+        catLabel: `عائق إداري وتنظيمي`,
+        title: `البيروقراطية المفرطة وبطء الموافقات`,
+        impact: `تؤدي اللجان المتعددة والنماذج الورقية الطويلة إلى شلل الابتكار وتأخر الاستجابة لتغيرات السوق.`,
+        fix: `تصنيف القرارات حسب حجم المخاطر والتكلفة لمنح مساراً سريعاً (<bdi dir="ltr">Fast-Track</bdi>) للمشاريع الصغيرة والمحدودة الأثر.`
+      },
+      {
+        cat: `tech`,
+        catLabel: `عائق تقني وتشغيلي`,
+        title: `تشتت الأنظمة القديمة (<bdi dir="ltr">Legacy Systems</bdi>)`,
+        impact: `صعوبة استخراج بيانات موحدة وموثوقة للقياس والرقابة، وارتفاع تكلفة الصيانة التي تلتهم ميزانية الابتكار.`,
+        fix: `وضع خطة معمارية مرحلية للتحديث التدريجي وفرض معايير تكامل البيانات (<bdi dir="ltr">APIs</bdi>) في أي استحواذ جديد.`
+      },
+      {
+        cat: `tech`,
+        catLabel: `عائق تقني وتشغيلي`,
+        title: `نقص الكفاءات المزدوجة (الأعمال + الحوكمة)`,
+        impact: `تطبيق الأطر المعيارية بصورة حرفية جامدة دون فهم سياق العمل أو قياس المخاطر الفعلية.`,
+        fix: `الاستثمار في تأهيل مديري علاقات الأعمال وبناء قدرات داخلية في حوكمة البيانات والأمن السيبراني.`
+      },
+      {
+        cat: `tech`,
+        catLabel: `عائق تقني وتشغيلي`,
+        title: `غياب مقاييس القيمة وارتفاع تكلفة الامتثال`,
+        impact: `صعوبة إثبات العائد المالي لحوكمة التقنية للإدارة المالية، مما يضعف استمرارية التمويل.`,
+        fix: `البدء بمؤشرات أداء محدودة ومرتبطة مباشرة بوفورات التكلفة، وتقليل الانقطاعات، وسرعة الإطلاق.`
+      }
+    ];
+
+    const orgSizeData = {
+      sme: {
+        badge: `حوكمة خفيفة وسريعة الاستجابة`,
+        title: `الشركات الصغيرة والناشئة (<bdi dir="ltr">SMEs</bdi>)`,
+        struct: `لا حاجة للجان معقدة؛ يكفي اجتماع أسبوعي مباشر بين المؤسسين ومسؤول التقنية لتحديد الأولويات.`,
+        proc: `ميثاق عمل مختصر وقائمة أولويات ربع سنوية تركز على التدفق النقدي، النسخ الاحتياطي، والأمن الأساسي.`,
+        rel: `العمل في فرق مشتركة مباشرة وتداخل يومي دون طبقات إدارية وسيطة.`,
+        balance: `الهدف هنا حماية سرعة الابتكار وتقليص التكلفة الإدارية مع ضمان عدم التفرد بقرارات البنية السحابية أو الأمن السيبراني.`,
+        pitfall: `فرض وثائق <bdi dir="ltr">COBIT</bdi> الكاملة حرفياً مما يستهلك وقت الفريق الصغير في كتابة تقارير بدلاً من تطوير المنتج.`
+      },
+      mid: {
+        badge: `حوكمة متدرجة قابلة للتوسع`,
+        title: `المؤسسات المتوسطة النامية`,
+        struct: `تشكيل لجنة توجيهية واحدة لتقنية المعلومات وتحديد ممثل تقني لكل قطاع أعمال رئيسي (<bdi dir="ltr">BRM</bdi>).`,
+        proc: `اعتماد إجراءات موحدة لإدارة المشاريع، ودراسات جدوى للمشتريات التي تتجاوز سقفاً مالياً محدداً، واتفاقيات <bdi dir="ltr">SLA</bdi> واضحة.`,
+        rel: `ورش عمل ربع سنوية للمواءمة بين خطط التوسع التجاري والقدرة الاستيعابية للأنظمة.`,
+        balance: `موازنة النمو المتسارع مع إغلاق فجوات تقنية الظل وبناء معمارية تمنع تشتت البيانات بين الأقسام الجديدة.`,
+        pitfall: `الاعتماد على العلاقات الشخصية غير الموثقة مع كبر حجم الشركة، مما يسبب فراغاً عند مغادرة الموظفين الرئيسيين.`
+      },
+      large: {
+        badge: `حوكمة مؤسسية شاملة ومتعددة المستويات`,
+        title: `المؤسسات الكبرى ومتعددة الفروع`,
+        struct: `لجنة حوكمة ومخاطر تقنية بمجلس الإدارة، ولجان تنفيذية فيدرالية، ومجلس معمارية، ومكتب إدارة محافظ مؤسسي.`,
+        proc: `تطبيق متكامل لأطر <bdi dir="ltr">COBIT</bdi> و<bdi dir="ltr">ISO 38500</bdi>، وبطاقات أداء متوازن، ومراجعات امتثال وتدقيق داخلي دوري.`,
+        rel: `برامج تناوب وظيفي منهجية، وأكاديمية تدريب داخلية، ومؤتمرات تواصل سنوية لقيادات الأعمال والتقنية.`,
+        balance: `تحقيق وفورات الحجم والامتثال التنظيمي عبر الأقطار والوحدات، مع تفويض مرن لتطبيقات الابتكار المحلية.`,
+        pitfall: `تحول الهياكل إلى جزر بيروقراطية بطيئة تنفصل عن احتياجات العملاء، وهو ما تعالجه الحوكمة المرنة بالتفويض المنضبط.`
+      }
+    };
+
+    const principlesData = {
+      resp: {
+        title: `1. مبدأ المسؤولية (<bdi dir="ltr">Responsibility</bdi>)`,
+        label: `تطبيق مبدأ المسؤولية على إدارة الموارد التقنية`,
+        core: `يجب أن يفهم الأفراد والمجموعات داخل المؤسسة مسؤولياتهم تجاه العرض والطلب على تكنولوجيا المعلومات، مع منح من يتحمل المسؤولية الصلاحية الكافية لتنفيذها.`,
+        eval: `مراجعة وضوح توصيف الأدوار وتحديد أي تداخل أو فراغ في مساءلة الأنظمة الحرجة.`,
+        dir: `إصدار ميثاق صلاحيات ومصفوفة <bdi dir="ltr">RACI</bdi> معتمدة تربط القرارات بأصحابها.`,
+        mon: `التحقق الدوري من التزام الملاك والمسؤولين بتنفيذ صلاحياتهم ومحاسبة التجاوزات.`,
+        impact: `يلغي تضارب الصلاحيات والتهرب من المسؤولية عند تعثر المشاريع التقنية.`
+      },
+      strat: {
+        title: `2. مبدأ الاستراتيجية (<bdi dir="ltr">Strategy</bdi>)`,
+        label: `تطبيق مبدأ الاستراتيجية على إدارة الموارد التقنية`,
+        core: `تأخذ استراتيجية الأعمال في الحسبان القدرات الحالية والمستقبلية لتكنولوجيا المعلومات، كما تدعم الخطط التقنية احتياجات المؤسسة المستمرة والمتطورة.`,
+        eval: `تقييم مدى توافق المحفظة التقنية الحالية مع التوجهات السوقية والتحول الرقمي المستقبلي.`,
+        dir: `توجيه الاستثمارات التقنية نحو المبادرات المولدة للقيمة والميزة التنافسية طويلة الأجل.`,
+        mon: `مراقبة تقدم تنفيذ المشاريع الاستراتيجية وقياس أثرها الفعلي على نمو الأعمال.`,
+        impact: `يمنع هدر الموارد في أنظمة معزولة لا تخدم الرؤية الاستراتيجية للمؤسسة.`
+      },
+      acq: {
+        title: `3. مبدأ الاستحواذ والاستثمار (<bdi dir="ltr">Acquisition</bdi>)`,
+        label: `تطبيق مبدأ الاستحواذ على إدارة الموارد التقنية`,
+        core: `تُتخذ قرارات شراء وتطوير تكنولوجيا المعلومات لأسباب واضحة ومبررة، بعد تحليل مستمر وموضوعي للتوازن بين المنافع والفرص والتكاليف والمخاطر.`,
+        eval: `فحص دراسات الجدوى والتكلفة الإجمالية للملكية (<bdi dir="ltr">TCO</bdi>) والبدائل السحابية والمحلية.`,
+        dir: `وضع سياسات مشتريات وتعاقد شفاف تضمن المنافسة العادلة والمرونة التعاقدية.`,
+        mon: `متابعة أداء الموردين ومقارنة التكاليف الفعلية والمنافع المحققة بما ورد في دراسة الجدوى.`,
+        impact: `يرفع كفاءة الإنفاق الرأسمالي والتشغيلي ويمنع الارتهان لمورد واحد.`
+      },
+      perf: {
+        title: `4. مبدأ الأداء (<bdi dir="ltr">Performance</bdi>)`,
+        label: `تطبيق مبدأ الأداء على إدارة الموارد التقنية`,
+        core: `أن تكون تكنولوجيا المعلومات ملائمة للغرض في دعم المؤسسة، من خلال توفير الخدمات ومستويات الخدمة والجودة اللازمة لتلبية متطلبات العمل الحالية والمستقبلية.`,
+        eval: `تحليل فجوات السعة والموثوقية واستمرارية الأعمال في الأنظمة الحيوية.`,
+        dir: `تحديد مستهدفات دقيقة لمستوى الخدمة (<bdi dir="ltr">SLA</bdi>) ومؤشرات كفاءة الأداء التشغيلي.`,
+        mon: `مراقبة لوحات القياس وتقارير الأعطال وزمن الاستجابة بصورة دورية وشفافة.`,
+        impact: `يضمن استقرار العمليات الحيوية ويحول جودة الخدمة التقنية إلى رقم قابل للقياس.`
+      },
+      conf: {
+        title: `5. مبدأ الامتثال (<bdi dir="ltr">Conformance</bdi>)`,
+        label: `تطبيق مبدأ الامتثال على إدارة الموارد التقنية`,
+        core: `امتثال تكنولوجيا المعلومات لجميع التشريعات واللوائح التنظيمية الإلزامية، والالتزام الصارم بالسياسات والممارسات الداخلية المحددة بوضوح.`,
+        eval: `تقييم مخاطر عدم الامتثال، ومتطلبات حماية البيانات، وتراخيص البرمجيات، والأمن السيبراني.`,
+        dir: `اعتماد سياسات حوكمة وأمن معلومات ملزمة وتكليف جهات مستقلة بالتحقق.`,
+        mon: `إجراء عمليات تدقيق دوري ومراجعة تقارير الحوادث ومعالجة الثغرات فوراً.`,
+        impact: `يحمي المؤسسة من الغرامات القانونية والاختراقات ويعزز ثقة الجهات الرقابية والشركاء.`
+      },
+      human: {
+        title: `6. مبدأ السلوك البشري (<bdi dir="ltr">Human Behavior</bdi>)`,
+        label: `تطبيق مبدأ السلوك البشري على إدارة الموارد التقنية`,
+        core: `احترام سياسات تكنولوجيا المعلومات وممارساتها للسلوك البشري، بما يشمل الاحتياجات الحالية والمتطورة لجميع الأفراد المشاركين في العملية الرقمية.`,
+        eval: `قياس أثر الأنظمة الجديدة على بيئة العمل، والأعباء الوظيفية، وثقافة المستخدمين.`,
+        dir: `توجيه فرق العمل نحو التصميم المتمحور حول الإنسان، وإدارة التغيير، وبرامج التوعية.`,
+        mon: `متابعة معدلات التبني الفعلي للأنظمة، واستطلاعات رضا الموظفين والعملاء، والالتزام الأخلاقي.`,
+        impact: `يحوّل الموظفين من مقاومين للتقنية إلى مستخدمين فاعلين يحمون أمن البيانات.`
+      }
+    };
+
+    /* Section 1: Evolution Stepper */
+    function selectEvolutionStage(idx) {
+      const data = evolutionStages[idx];
+      if (!data) return;
+
+      for (let i = 0; i < 4; i++) {
+        const btn = document.getElementById(`evo-btn-${i}`);
+        if (btn) btn.setAttribute(`aria-pressed`, i === idx ? `true` : `false`);
+
+        const nodeGroup = document.getElementById(`evo-node-${i}`);
+        if (nodeGroup) {
+          const circle = nodeGroup.querySelector(`circle`);
+          if (circle) {
+            if (i === idx) {
+              circle.setAttribute(`r`, `10`);
+              circle.setAttribute(`fill`, `var(--primary)`);
+              circle.setAttribute(`stroke`, `var(--outline)`);
+              circle.setAttribute(`stroke-width`, `2.5`);
+            } else {
+              circle.setAttribute(`r`, `7.5`);
+              circle.setAttribute(`fill`, `var(--surface-container-low)`);
+              circle.setAttribute(`stroke`, `var(--data-1)`);
+              circle.setAttribute(`stroke-width`, `2`);
+            }
+          }
+        }
+      }
+
+      const tag = document.getElementById(`evo-stage-tag`);
+      const title = document.getElementById(`evo-stage-title`);
+      const desc = document.getElementById(`evo-stage-desc`);
+      const view = document.getElementById(`evo-stage-view`);
+      const owner = document.getElementById(`evo-stage-owner`);
+      const kpi = document.getElementById(`evo-stage-kpi`);
+
+      if (tag) tag.innerHTML = data.tag;
+      if (title) title.innerHTML = data.title;
+      if (desc) desc.innerHTML = data.desc;
+      if (view) view.innerHTML = data.view;
+      if (owner) owner.innerHTML = data.owner;
+      if (kpi) kpi.innerHTML = data.kpi;
+    }
+
+    /* Section 2A: Archetypes Explorer */
+    function setSvgRoleBox(boxId, txtId, subId, label, active) {
+      const box = document.getElementById(boxId);
+      const txt = document.getElementById(txtId);
+      const sub = document.getElementById(subId);
+      if (box) {
+        box.setAttribute(`fill`, active ? `var(--primary)` : `var(--surface-container-low)`);
+        box.setAttribute(`stroke`, active ? `var(--outline)` : `var(--outline-variant)`);
+        box.setAttribute(`stroke-width`, active ? `2` : `1.5`);
+      }
+      if (txt) {
+        txt.setAttribute(`fill`, active ? `var(--on-primary)` : `var(--on-surface)`);
+      }
+      if (sub) {
+        sub.textContent = label;
+        sub.setAttribute(`fill`, active ? `var(--title-brass-ink)` : `var(--on-surface-variant)`);
+      }
+    }
+
+    function selectArchetype(key) {
+      const data = archetypesData[key];
+      if (!data) return;
+
+      const keys = Object.keys(archetypesData);
+      for (let i = 0; i < keys.length; i++) {
+        const k = keys[i];
+        const btn = document.getElementById(`arch-btn-${k}`);
+        if (btn) btn.setAttribute(`aria-pressed`, k === key ? `true` : `false`);
+      }
+
+      const title = document.getElementById(`arch-title`);
+      const tag = document.getElementById(`arch-central-tag`);
+      const summary = document.getElementById(`arch-summary`);
+      const owners = document.getElementById(`arch-owners`);
+      const domains = document.getElementById(`arch-domains`);
+      const pro = document.getElementById(`arch-pro`);
+      const risk = document.getElementById(`arch-risk`);
+      const fill = document.getElementById(`arch-spectrum-fill`);
+      const caption = document.getElementById(`arch-svg-caption`);
+
+      if (title) title.innerHTML = data.title;
+      if (tag) tag.innerHTML = data.tag;
+      if (summary) summary.innerHTML = data.summary;
+      if (owners) owners.innerHTML = data.owners;
+      if (domains) domains.innerHTML = data.domains;
+      if (pro) pro.innerHTML = data.pro;
+      if (risk) risk.innerHTML = data.risk;
+      if (fill) fill.setAttribute(`width`, String(data.spectrumWidth));
+      if (caption) caption.textContent = data.caption;
+
+      setSvgRoleBox(`box-exec`, `txt-exec`, `sub-exec`, data.execState, data.execActive);
+      setSvgRoleBox(`box-it`, `txt-it`, `sub-it`, data.itState, data.itActive);
+      setSvgRoleBox(`box-bu`, `txt-bu`, `sub-bu`, data.buState, data.buActive);
+    }
+
+    /* Section 2B: Contingency Simulator */
+    function updateContingencyMatrix() {
+      const sizeEl = document.getElementById(`cf-size`);
+      const stratEl = document.getElementById(`cf-strategy`);
+      const structEl = document.getElementById(`cf-structure`);
+      const regEl = document.getElementById(`cf-reg`);
+      const tbody = document.getElementById(`cf-table-body`);
+      const profTitle = document.getElementById(`cf-profile-title`);
+      const profNote = document.getElementById(`cf-profile-note`);
+
+      if (!sizeEl || !stratEl || !structEl || !regEl || !tbody) return;
+
+      const size = sizeEl.value;
+      const strat = stratEl.value;
+      const struct = structEl.value;
+      const reg = regEl.value;
+
+      let principlesRec = `الثنائية التقنية-التجارية (<bdi dir="ltr">IT Duopoly</bdi>)`;
+      let principlesWhy = `توحيد الرؤية بين قادة التقنية والإدارة دون تعقيد اللجان الكبرى.`;
+
+      let archRec = `الملكية التقنية (<bdi dir="ltr">IT Monarchy</bdi>)`;
+      let archWhy = `حماية التماسك المعماري والأمن السيبراني عبر معايير فنية موحدة.`;
+
+      let infraRec = `الملكية التقنية (<bdi dir="ltr">IT Monarchy</bdi>)`;
+      let infraWhy = `تحقيق وفورات الحجم في البنية المشتركة والخدمات السحابية.`;
+
+      let appsRec = `النموذج الفيدرالي (<bdi dir="ltr">Federal</bdi>)`;
+      let appsWhy = `موازنة احتياجات الأقسام المحلية مع التكامل المؤسسي العام.`;
+
+      let invRec = `الملكية التجارية (<bdi dir="ltr">Business Monarchy</bdi>)`;
+      let invWhy = `ضمان توجيه الميزانيات الكبرى لأولويات الربحية والنمو الاستراتيجي.`;
+
+      let headline = `التوصية الظرفية العامة: نموذج هجين يوازن بين التوحيد المعماري ومرونة وحدات الأعمال`;
+      let note = `المعطيات المختارة تدعم تركز القرارات المعمارية لدى قادة التقنية مع شراكة وثيقة مع الأعمال في التطبيقات والأولويات.`;
+
+      if (struct === `centralized` || strat === `efficiency` || reg === `high`) {
+        principlesRec = `الملكية التجارية (<bdi dir="ltr">Business Monarchy</bdi>)`;
+        principlesWhy = `فرض التزام صارم بالتكاليف أو التشريعات التنظيمية من قمة الهرم.`;
+        invRec = `الملكية التجارية (<bdi dir="ltr">Business Monarchy</bdi>)`;
+        invWhy = `ضبط الإنفاق الرأسمالي ومنع ازدواجية المشاريع في البيئات عالية الضبط.`;
+        if (reg === `high`) {
+          appsRec = `الثنائية التقنية-التجارية (<bdi dir="ltr">IT Duopoly</bdi>)`;
+          appsWhy = `تقييد تطوير التطبيقات بمراجعة أمنية وتنظيمية إلزامية قبل الاعتماد.`;
+        }
+        headline = `التوصية الظرفية العامة: حوكمة مركزية منضبطة تركّز على الامتثال والكفاءة`;
+        note = `ارتفاع المتطلبات الرقابية أو استراتيجية خفض التكلفة والهيكل الموحد يبرر مركزية قرارات المبادئ والاستثمار والمعمارية.`;
+      }
+
+      if (struct === `decentralized` && size === `enterprise`) {
+        principlesRec = `النموذج الفيدرالي (<bdi dir="ltr">Federal</bdi>)`;
+        principlesWhy = `إشراك الوحدات المستقلة في صياغة المبادئ لضمان التزامها الطوعي.`;
+        appsRec = `النموذج الإقطاعي أو الفيدرالي (<bdi dir="ltr">Feudal / Federal</bdi>)`;
+        appsWhy = `تنوع الأسواق والأنشطة يتطلب استقلالية عالية في اختيار التطبيقات التخصصية.`;
+        invRec = `النموذج الفيدرالي (<bdi dir="ltr">Federal</bdi>)`;
+        invWhy = `تقسيم الاستثمار بين مشاريع مركزية للبنية التحتية ومشاريع محلية لوحدات الأعمال.`;
+        headline = `التوصية الظرفية العامة: حوكمة فيدرالية تمنح الوحدات مرونة تطبيقية تحت مظلة معمارية`;
+        note = `في المؤسسات الكبرى اللامركزية، يؤدي التشدد المركزي إلى مقاومة عالية، لذا يحافظ النموذج الفيدرالي على التناغم.`;
+      }
+
+      if (size === `small` && strat === `innovation` && reg === `agile`) {
+        principlesRec = `الثنائية التقنية-التجارية (<bdi dir="ltr">IT Duopoly</bdi>)`;
+        principlesWhy = `قرارات سريعة مباشرة بين المؤسسين ومسؤول التقنية دون طبقات إدارية.`;
+        archRec = `الثنائية التقنية-التجارية (<bdi dir="ltr">IT Duopoly</bdi>)`;
+        archWhy = `المرونة المعمارية المرتبطة مباشرة بسرعة إطلاق المنتجات الجديدة.`;
+        appsRec = `الثنائية أو التفويض المنضبط للفرق`;
+        appsWhy = `تمكين فرق المنتج من اختيار أدواتها السريعة مع مراجعة أمنية خفيفة.`;
+        invRec = `الملكية التجارية (<bdi dir="ltr">Business Monarchy</bdi>)`;
+        invWhy = `مراقبة السيولة والتدفق النقدي بيد الإدارة التنفيذية الصغيرة.`;
+        headline = `التوصية الظرفية العامة: حوكمة رشيقة ثنائية القرار تدعم الابتكار السريع`;
+        note = `الشركات الصغيرة سريعة الابتكار تحتاج أقل قدر من البيروقراطية مع الحفاظ على شراكة ثنائية واضحة في الأولويات.`;
+      }
+
+      if (profTitle) profTitle.innerHTML = headline;
+      if (profNote) profNote.innerHTML = note;
+
+      const rows = [
+        { domain: `1. مبادئ تقنية المعلومات`, rec: principlesRec, why: principlesWhy },
+        { domain: `2. البنية المعمارية (<bdi dir="ltr">Architecture</bdi>)`, rec: archRec, why: archWhy },
+        { domain: `3. البنية التحتية (<bdi dir="ltr">Infrastructure</bdi>)`, rec: infraRec, why: infraWhy },
+        { domain: `4. احتياجات تطبيقات الأعمال`, rec: appsRec, why: appsWhy },
+        { domain: `5. الاستثمار وتحديد الأولويات`, rec: invRec, why: invWhy }
+      ];
+
+      tbody.innerHTML = rows.map(r => `
+        <tr>
+          <td><strong>${r.domain}</strong></td>
+          <td><span class="stamp-tag">${r.rec}</span></td>
+          <td>${r.why}</td>
+        </tr>
+      `).join(``);
+    }
+
+    /* Section 3A: 3-Pillar Explorer */
+    function selectPillar(key) {
+      const data = pillarsData[key];
+      if (!data) return;
+
+      const keys = [`structures`, `processes`, `relational`];
+      for (let i = 0; i < keys.length; i++) {
+        const k = keys[i];
+        const btn = document.getElementById(`pil-btn-${k}`);
+        if (btn) btn.setAttribute(`aria-pressed`, k === key ? `true` : `false`);
+
+        const node = document.getElementById(`tri-node-${k}`);
+        if (node) {
+          const rect = node.querySelector(`rect`);
+          const txt = node.querySelector(`text`);
+          if (rect) {
+            rect.setAttribute(`fill`, k === key ? `var(--primary)` : `var(--surface-container-low)`);
+            rect.setAttribute(`stroke`, k === key ? `var(--outline)` : `var(--primary)`);
+            rect.setAttribute(`stroke-width`, k === key ? `2` : `1.5`);
+          }
+          if (txt) {
+            txt.setAttribute(`fill`, k === key ? `var(--on-primary)` : `var(--primary)`);
+          }
+        }
+      }
+
+      const title = document.getElementById(`pillar-title`);
+      const desc = document.getElementById(`pillar-desc`);
+      const list = document.getElementById(`pillar-list`);
+
+      if (title) title.innerHTML = data.title;
+      if (desc) desc.innerHTML = data.desc;
+      if (list) {
+        list.innerHTML = data.items.map(it => `
+          <li>
+            <span class="list-term">${it.term}</span>
+            <span>${it.text}</span>
+          </li>
+        `).join(``);
+      }
+    }
+
+    /* Section 3B: Balance Sliders (Dedicated Handlers) */
+    function updateBalanceDiagnosis() {
+      const sEl = document.getElementById(`sl-struct`);
+      const pEl = document.getElementById(`sl-proc`);
+      const rEl = document.getElementById(`sl-rel`);
+      const box = document.getElementById(`balance-diagnosis`);
+      const head = document.getElementById(`diag-headline`);
+      const tag = document.getElementById(`diag-score-tag`);
+      const txt = document.getElementById(`diag-text`);
+      const act = document.getElementById(`diag-action`);
+
+      if (!sEl || !pEl || !rEl || !box || !head || !tag || !txt || !act) return;
+
+      const s = Number(sEl.value);
+      const p = Number(pEl.value);
+      const r = Number(rEl.value);
+
+      const avgPct = Math.round(((s + p + r) / 15) * 100);
+      tag.textContent = `مؤشر التكامل: ${avgPct}%`;
+
+      box.className = `detail-box`;
+
+      if (s >= 4 && p >= 4 && r >= 4) {
+        box.classList.add(`positive-accent`);
+        head.innerHTML = `توازن تنفيذي ناضج: حوكمة متكاملة ومستدامة`;
+        txt.innerHTML = `تعمل اللجان الرسمية والعمليات القياسية بانسجام تام مع بيئة تواصل ثرية بين الأقسام، مما يرفع سرعة المواءمة الاستراتيجية ويقلص ظاهرة تقنية الظل.`;
+        act.innerHTML = `الإجراء الموصى به: الحفاظ على المراجعة السنوية للركائز وتحديث مؤشرات القيمة باستمرار.`;
+      } else if (r <= 2 && (s >= 3 || p >= 3)) {
+        box.classList.add(`warning-accent`);
+        head.innerHTML = `حوكمة ورقية معزولة: فجوة في التواصل البشري`;
+        txt.innerHTML = `تمتلك المؤسسة لجاناً وسياسات وإجراءات متقدمة، لكن ضعف التواصل المباشر والثقة المتبادلة بين إدارات الأعمال وفريق التقنية يحوّل الاجتماعات إلى تقارير شكلية وبطء في التنفيذ.`;
+        act.innerHTML = `الإجراء الموصى به: تفعيل التناوب الوظيفي، تعيين منسقي أعمال وتقنية (<bdi dir="ltr">BRMs</bdi>)، وإقامة جلسات تخطيط مشتركة بلغة أعمال واضحة.`;
+      } else if (r >= 4 && (s <= 2 || p <= 2)) {
+        box.classList.add(`warning-accent`);
+        head.innerHTML = `تنفيذ ارتجالي يعتمد على العلاقات الشخصية`;
+        txt.innerHTML = `العلاقات الودية تسير العمل مؤقتاً، لكن غياب الهياكل الرسمية أو العمليات الموثقة يخلق مخاطر عند تغير القيادات ويجعل المساءلة غير منضبطة.`;
+        act.innerHTML = `الإجراء الموصى به: توثيق حقوق القرار في مصفوفة معتمدة وتأسيس عمليات تقييم موحدة للاستثمارات ومستوى الخدمة.`;
+      } else if (s <= 2 && p <= 2 && r <= 2) {
+        box.classList.add(`error-accent`);
+        head.innerHTML = `فجوة حوكمية شاملة: ارتفاع مخاطر الهدر والتعثر`;
+        txt.innerHTML = `تعمل التقنية كجزيرة معزولة أو بردود أفعال عشوائية دون لجان موجهة، أو معايير قياس، أو شراكة حقيقية مع الأعمال.`;
+        act.innerHTML = `الإجراء الموصى به: البدء فوراً بتشكيل لجنة توجيهية مبسطة، حصر المحفظة الحالية، وفتح قنوات تواصل دورية مع قيادات الأقسام.`;
+      } else {
+        box.classList.add(`warning-accent`);
+        head.innerHTML = `نموذج انتقالي غير متكافئ يحتاج لتقوية الركيزة الأضعف`;
+        txt.innerHTML = `توجد نواة حوكمية جيدة، غير أن التفاوت بين الركائز يقلص الأثر النهائي؛ فالحوكمة تتعثر بقدر ضعف أضعف حلقاتها.`;
+        act.innerHTML = `الإجراء الموصى به: توجيه الجهود خلال الربع القادم لرفع نضج الركيزة الأدنى درجة لتحقيق التناغم المؤسسي.`;
+      }
+    }
+
+    function updateBalanceFromStruct(val) {
+      const lbl = document.getElementById(`val-struct`);
+      if (lbl) lbl.textContent = `${val} / 5`;
+      updateBalanceDiagnosis();
+    }
+
+    function updateBalanceFromProc(val) {
+      const lbl = document.getElementById(`val-proc`);
+      if (lbl) lbl.textContent = `${val} / 5`;
+      updateBalanceDiagnosis();
+    }
+
+    function updateBalanceFromRel(val) {
+      const lbl = document.getElementById(`val-rel`);
+      if (lbl) lbl.textContent = `${val} / 5`;
+      updateBalanceDiagnosis();
+    }
+
+    /* Section 4A: Barriers Filter */
+    function filterBarriers(cat) {
+      const keys = [`all`, `admin`, `tech`];
+      for (let i = 0; i < keys.length; i++) {
+        const k = keys[i];
+        const btn = document.getElementById(`bar-filter-${k}`);
+        if (btn) btn.setAttribute(`aria-pressed`, k === cat ? `true` : `false`);
+      }
+
+      const grid = document.getElementById(`barriers-grid`);
+      if (!grid) return;
+
+      const filtered = cat === `all` ? barriersData : barriersData.filter(b => b.cat === cat);
+      grid.innerHTML = filtered.map(b => `
+        <article class="figure-card" style="gap:var(--space-sm);">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-xs);">
+            <span class="stamp-tag ${b.cat === `admin` ? `` : `positive`}">${b.catLabel}</span>
+          </div>
+          <h4 class="panel-title" style="margin:0;">${b.title}</h4>
+          <p style="margin:0; font-size:0.95rem; color:var(--on-surface-variant);"><strong>الأثر:</strong> ${b.impact}</p>
+          <p style="margin:0; font-size:0.95rem; color:var(--secondary);"><strong>المعالجة:</strong> ${b.fix}</p>
+        </article>
+      `).join(``);
+    }
+
+    /* Section 4B: Flexible Approach by Size */
+    function selectOrgSize(key) {
+      const data = orgSizeData[key];
+      if (!data) return;
+
+      const keys = [`sme`, `mid`, `large`];
+      for (let i = 0; i < keys.length; i++) {
+        const k = keys[i];
+        const btn = document.getElementById(`size-btn-${k}`);
+        if (btn) btn.setAttribute(`aria-pressed`, k === key ? `true` : `false`);
+      }
+
+      const badge = document.getElementById(`size-badge`);
+      const title = document.getElementById(`size-title`);
+      const struct = document.getElementById(`size-struct`);
+      const proc = document.getElementById(`size-proc`);
+      const rel = document.getElementById(`size-rel`);
+      const bal = document.getElementById(`size-balance`);
+      const pit = document.getElementById(`size-pitfall`);
+
+      if (badge) badge.innerHTML = data.badge;
+      if (title) title.innerHTML = data.title;
+      if (struct) struct.innerHTML = data.struct;
+      if (proc) proc.innerHTML = data.proc;
+      if (rel) rel.innerHTML = data.rel;
+      if (bal) bal.innerHTML = data.balance;
+      if (pit) pit.innerHTML = data.pitfall;
+    }
+
+    /* Section 5: 6 Principles Explorer */
+    function selectPrinciple(key) {
+      const data = principlesData[key];
+      if (!data) return;
+
+      const keys = Object.keys(principlesData);
+      for (let i = 0; i < keys.length; i++) {
+        const k = keys[i];
+        const btn = document.getElementById(`prin-btn-${k}`);
+        if (btn) btn.setAttribute(`aria-pressed`, k === key ? `true` : `false`);
+      }
+
+      const title = document.getElementById(`prin-title`);
+      const core = document.getElementById(`prin-core`);
+      const evalEl = document.getElementById(`prin-eval`);
+      const dirEl = document.getElementById(`prin-dir`);
+      const monEl = document.getElementById(`prin-mon`);
+      const impEl = document.getElementById(`prin-impact`);
+      const svgLbl = document.getElementById(`edm-principle-label`);
+
+      if (title) title.innerHTML = data.title;
+      if (core) core.innerHTML = data.core;
+      if (evalEl) evalEl.innerHTML = data.eval;
+      if (dirEl) dirEl.innerHTML = data.dir;
+      if (monEl) monEl.innerHTML = data.mon;
+      if (impEl) impEl.innerHTML = data.impact;
+      if (svgLbl) svgLbl.textContent = data.label;
+    }
+
+    /* Initialization & Scroll Reveal */
+    document.addEventListener(`DOMContentLoaded`, function () {
+      selectEvolutionStage(0);
+      selectArchetype(`business`);
+      updateContingencyMatrix();
+      selectPillar(`structures`);
+      updateBalanceDiagnosis();
+      filterBarriers(`all`);
+      selectOrgSize(`sme`);
+      selectPrinciple(`resp`);
+
+      const reveals = document.querySelectorAll(`.reveal-item`);
+      if (`IntersectionObserver` in window) {
+        const obs = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add(`is-visible`);
+              obs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.1 });
+
+        reveals.forEach(function (el) {
+          obs.observe(el);
+        });
+      } else {
+        reveals.forEach(function (el) {
+          el.classList.add(`is-visible`);
+        });
+      }
+    });
+  </script>
+<div id="itg-pdf-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="itg-pdf-title">
+  <div class="itg-pdf-modal">
+    <div class="itg-pdf-head">
+      <h3 class="itg-pdf-title" id="itg-pdf-title">معاينة ملف PDF</h3>
+      <div class="itg-pdf-actions">
+        <a class="itg-pdf-btn itg-pdf-btn-gold" id="itg-pdf-newtab" href="#" target="_blank" rel="noopener">↗ فتح في علامة تبويب جديدة</a>
+        <a class="itg-pdf-btn" id="itg-pdf-download" href="#" download>↓ تنزيل PDF</a>
+        <button type="button" class="itg-pdf-btn" id="itg-pdf-close" aria-label="إغلاق المعاينة">✕ إغلاق</button>
+      </div>
+    </div>
+    <iframe class="itg-pdf-frame" id="itg-pdf-frame" title="عارض ملف PDF"></iframe>
+    <div class="itg-pdf-foot">
+      <span>إذا لم يظهر الملف داخل الإطار على متصفح الهاتف، استخدم <a id="itg-pdf-foot-tab" href="#" target="_blank" rel="noopener">فتح في علامة تبويب جديدة</a> أو <a id="itg-pdf-foot-dl" href="#" download>تنزيل الملف</a>.</span>
+      <span dir="ltr" id="itg-pdf-fname"></span>
+    </div>
+  </div>
+</div>
+<script id="itg-pdf-modal-script">
+  (function () {
+    const backdrop = document.getElementById('itg-pdf-modal-backdrop');
+    if (!backdrop) return;
+    const frame = document.getElementById('itg-pdf-frame');
+    const titleEl = document.getElementById('itg-pdf-title');
+    const fnameEl = document.getElementById('itg-pdf-fname');
+    const newTabBtn = document.getElementById('itg-pdf-newtab');
+    const dlBtn = document.getElementById('itg-pdf-download');
+    const footTab = document.getElementById('itg-pdf-foot-tab');
+    const footDl = document.getElementById('itg-pdf-foot-dl');
+    const closeBtn = document.getElementById('itg-pdf-close');
+
+    function openPdf(href, title) {
+      let decoded = href;
+      try { decoded = decodeURIComponent(href.split('/').pop() || href); } catch (e) {}
+      titleEl.textContent = title || decoded;
+      fnameEl.textContent = decoded;
+      frame.src = href;
+      newTabBtn.href = href;
+      dlBtn.href = href;
+      footTab.href = href;
+      footDl.href = href;
+      backdrop.classList.add('is-open');
+      document.body.classList.add('itg-pdf-open');
+      closeBtn.focus();
+    }
+
+    function closePdf() {
+      backdrop.classList.remove('is-open');
+      document.body.classList.remove('itg-pdf-open');
+      frame.src = 'about:blank';
+    }
+
+    document.addEventListener('click', function (e) {
+      const link = e.target.closest('a[href]');
+      if (!link || link.hasAttribute('download')) return;
+      if (link.closest('#itg-pdf-modal-backdrop')) return;
+      const href = link.getAttribute('href') || '';
+      if (!/\.pdf($|[?#])/i.test(href)) return;
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.button === 1) return;
+      e.preventDefault();
+      openPdf(href, link.getAttribute('title') || document.title);
+    });
+
+    closeBtn.addEventListener('click', closePdf);
+    backdrop.addEventListener('click', function (e) {
+      if (e.target === backdrop) closePdf();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && backdrop.classList.contains('is-open')) closePdf();
+    });
+  })();
+</script>
+</body>
+</html>
